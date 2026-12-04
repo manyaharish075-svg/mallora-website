@@ -108,24 +108,24 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
   return (
     <div className="space-y-8 pb-20 pt-2">
       {/* Banner Strip */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl bg-[#0B1228] p-6 text-white sm:flex-row sm:items-center sm:p-7">
+      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[#B9C9FF]/70 bg-gradient-to-br from-[#DDF3FF] via-[#F3F0FF] to-[#FFE0EC] p-6 text-[#243B70] shadow-xs sm:flex-row sm:items-center sm:p-7">
         <div>
-          <p className="text-xs font-semibold text-cyan-300">
+          <p className="text-xs font-bold text-[#4F46E5]">
             Multi-Store Order Tracking · Live Store Updates
           </p>
-          <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h1 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-[#243B70] sm:text-3xl">
             My Mall Orders ({orders.length})
           </h1>
-          <p className="mt-1 text-xs text-slate-300 max-w-xl">
+          <p className="mt-1 text-xs text-[#243B70]/80 max-w-xl">
             Track individual store preparation, view unique pickup codes, inspect store counter locations, and monitor real handoffs.
           </p>
         </div>
         <button
           type="button"
           onClick={onRefreshOrders}
-          className="flex shrink-0 items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
+          className="flex shrink-0 items-center gap-2 rounded-xl border border-[#B9C9FF] bg-white/90 px-4 py-2.5 text-xs font-bold text-[#243B70] hover:bg-white transition-colors shadow-xs"
         >
-          <RotateCcw className="h-3.5 w-3.5 text-cyan-300" />
+          <RotateCcw className="h-3.5 w-3.5 text-[#4F46E5]" />
           <span>Refresh Status</span>
         </button>
       </div>
@@ -135,14 +135,14 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
             <Package className="h-8 w-8 text-slate-400" />
           </div>
-          <h3 className="mt-4 font-display text-lg font-bold text-[#0B1228]">No Orders Found</h3>
+          <h3 className="mt-4 font-display text-lg font-bold text-[#243B70]">No Orders Found</h3>
           <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-slate-500">
             You haven&apos;t placed any orders yet. Browse our 155+ products catalogue or use the AI Assistant to build a shopping list.
           </p>
           <button
             type="button"
             onClick={onContinueShopping}
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0B1228] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#1E293B]"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#243B70] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#1b2d56]"
           >
             <span>Start Shopping</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -157,7 +157,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
               onClick={() => setFilterTab('ALL')}
               className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 filterTab === 'ALL'
-                  ? 'bg-[#0B1228] text-white'
+                  ? 'bg-[#243B70] text-white'
                   : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
               }`}
             >
@@ -168,7 +168,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
               onClick={() => setFilterTab('ACTIVE')}
               className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 filterTab === 'ACTIVE'
-                  ? 'bg-[#0B1228] text-white'
+                  ? 'bg-[#243B70] text-white'
                   : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
               }`}
             >
@@ -179,7 +179,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
               onClick={() => setFilterTab('COMPLETED')}
               className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 filterTab === 'COMPLETED'
-                  ? 'bg-[#0B1228] text-white'
+                  ? 'bg-[#243B70] text-white'
                   : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
               }`}
             >
@@ -190,7 +190,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
               onClick={() => setFilterTab('CANCELLED')}
               className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 filterTab === 'CANCELLED'
-                  ? 'bg-[#0B1228] text-white'
+                  ? 'bg-[#243B70] text-white'
                   : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
               }`}
             >
@@ -223,7 +223,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-mono-tabular text-xs font-bold text-[#0B1228]">
+                          <span className="font-mono-tabular text-xs font-bold text-[#243B70]">
                             {order.id}
                           </span>
                           <span
@@ -251,7 +251,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                         </p>
                       </div>
 
-                      <span className="font-mono-tabular text-sm font-bold text-[#0B1228]">
+                      <span className="font-mono-tabular text-sm font-bold text-[#243B70]">
                         {formatINR(order.totalAmount)}
                       </span>
                     </div>
@@ -288,7 +288,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                     <div>
                       <div className="flex items-center gap-2">
-                        <h2 className="font-display text-lg font-bold text-[#0B1228]">
+                        <h2 className="font-display text-lg font-bold text-[#243B70]">
                           Order #{selectedOrder.id}
                         </h2>
                         <span
@@ -331,7 +331,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                   {/* Visual 5-Step Order Tracking Timeline */}
                   {selectedOrder.overallStatus !== 'CANCELLED' ? (
                     <div className="rounded-xl bg-slate-50 p-4">
-                      <h3 className="text-xs font-bold text-[#0B1228] mb-3">Order Fulfilment Timeline</h3>
+                      <h3 className="text-xs font-bold text-[#243B70] mb-3">Order Fulfilment Timeline</h3>
                       <div className="relative flex flex-col sm:flex-row justify-between gap-4 sm:gap-2">
                         {TIMELINE_STEPS.map((step, idx) => {
                           const currentIdx = getTimelineIndex(selectedOrder.overallStatus);
@@ -343,14 +343,14 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                               <div
                                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-all ${
                                   isDone
-                                    ? 'bg-[#0B1228] text-cyan-300 shadow-xs'
+                                    ? 'bg-[#243B70] text-cyan-300 shadow-xs'
                                     : 'border border-slate-300 bg-white text-slate-400'
                                 } ${isCurrent ? 'ring-4 ring-cyan-400/30' : ''}`}
                               >
                                 {isDone ? <CheckCircle2 className="h-4 w-4" /> : idx + 1}
                               </div>
                               <div>
-                                <p className={`text-xs font-bold ${isDone ? 'text-[#0B1228]' : 'text-slate-400'}`}>
+                                <p className={`text-xs font-bold ${isDone ? 'text-[#243B70]' : 'text-slate-400'}`}>
                                   {step.label}
                                 </p>
                                 <p className="text-[10px] text-slate-500 leading-tight hidden sm:block">
@@ -371,7 +371,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
 
                   {/* Store-Wise Sub-Orders & Unique Pickup Codes */}
                   <div className="space-y-4">
-                    <h3 className="font-display text-sm font-bold text-[#0B1228]">
+                    <h3 className="font-display text-sm font-bold text-[#243B70]">
                       Store-Wise Fulfilment & Pickup Codes ({selectedOrder.storeOrders.length} Stores)
                     </h3>
                     {selectedOrder.storeOrders.map((subOrder) => {
@@ -388,7 +388,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                             <div>
                               <div className="flex items-center gap-2">
                                 <StoreIcon className="h-4 w-4 text-violet-700" />
-                                <h4 className="font-display text-sm font-bold text-[#0B1228]">
+                                <h4 className="font-display text-sm font-bold text-[#243B70]">
                                   {subOrder.storeName}
                                 </h4>
                                 <span
@@ -413,7 +413,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                               <p className="text-[10px] font-bold uppercase tracking-wider text-violet-700">
                                 Store Pickup Code
                               </p>
-                              <p className="font-mono-tabular text-sm font-extrabold text-[#0B1228]">
+                              <p className="font-mono-tabular text-sm font-extrabold text-[#243B70]">
                                 {subOrder.pickupCode}
                               </p>
                             </div>
@@ -423,7 +423,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                           <div className="border-b border-slate-100 bg-white px-4 py-2.5 text-xs text-slate-600 flex items-start gap-2">
                             <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-600" />
                             <div>
-                              <p className="font-medium text-[#0B1228]">Pickup Desk Directions:</p>
+                              <p className="font-medium text-[#243B70]">Pickup Desk Directions:</p>
                               <p className="text-[11px] text-slate-500">{subOrder.pickupInstructions}</p>
                             </div>
                           </div>
@@ -436,19 +436,19 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                                   <ProductVisual
                                     image={item.image}
                                     artworkType={item.artworkType}
-                                    colorHex="#0B1228"
+                                    colorHex="#243B70"
                                     secondaryHex="#38BDF8"
                                     alt={item.name}
                                     className="h-12 w-12 shrink-0 rounded-lg border border-slate-100"
                                   />
                                   <div className="min-w-0">
-                                    <p className="truncate text-xs font-bold text-[#0B1228]">{item.name}</p>
+                                    <p className="truncate text-xs font-bold text-[#243B70]">{item.name}</p>
                                     <p className="text-[11px] text-slate-500">
                                       {item.brand} · Variant: {item.variant} · Qty: {item.quantity}
                                     </p>
                                   </div>
                                 </div>
-                                <span className="font-mono-tabular text-xs font-bold text-[#0B1228] shrink-0">
+                                <span className="font-mono-tabular text-xs font-bold text-[#243B70] shrink-0">
                                   {formatINR(item.price * item.quantity)}
                                 </span>
                               </div>
@@ -476,7 +476,7 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
 
                   {/* Payment & Invoice Summary */}
                   <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-xs">
-                    <h4 className="font-bold text-[#0B1228]">Payment & Invoice Summary</h4>
+                    <h4 className="font-bold text-[#243B70]">Payment & Invoice Summary</h4>
                     <div className="flex justify-between text-slate-600">
                       <span>Items Subtotal</span>
                       <span className="font-mono-tabular">{formatINR(selectedOrder.subtotal)}</span>
@@ -489,18 +489,18 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
                     )}
                     <div className="flex justify-between text-slate-600">
                       <span>Fulfilment Method</span>
-                      <span className="font-semibold text-[#0B1228]">
+                      <span className="font-semibold text-[#243B70]">
                         {selectedOrder.fulfilmentType === 'STORE_PICKUP' ? 'In-Mall Store Pickup (FREE)' : 'City Express Delivery'}
                       </span>
                     </div>
                     <div className="flex justify-between text-slate-600">
                       <span>Payment Method & Status</span>
-                      <span className="font-semibold text-[#0B1228]">
+                      <span className="font-semibold text-[#243B70]">
                         {selectedOrder.paymentMethod === 'ONLINE_GATEWAY' ? 'Online Verified' : 'Pay at Counter'} ·{' '}
                         <span className="text-emerald-700">{selectedOrder.paymentStatus}</span>
                       </span>
                     </div>
-                    <div className="flex justify-between border-t border-slate-200 pt-2 text-sm font-bold text-[#0B1228]">
+                    <div className="flex justify-between border-t border-slate-200 pt-2 text-sm font-bold text-[#243B70]">
                       <span>Total Amount</span>
                       <span className="font-mono-tabular">{formatINR(selectedOrder.totalAmount)}</span>
                     </div>
@@ -518,9 +518,9 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
 
       {/* Cancel Order Modal */}
       {cancelModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#243B70]/35 p-4 backdrop-blur-xs">
           <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl space-y-4">
-            <h3 className="font-display text-base font-bold text-[#0B1228]">
+            <h3 className="font-display text-base font-bold text-[#243B70]">
               Cancel Order #{cancellingId}?
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -528,13 +528,13 @@ export const MyOrdersView: React.FC<MyOrdersViewProps> = ({
             </p>
             {cancelError && <p className="text-xs font-semibold text-rose-600">{cancelError}</p>}
             <div>
-              <label className="block text-xs font-bold text-[#0B1228] mb-1">Reason for Cancellation (Optional)</label>
+              <label className="block text-xs font-bold text-[#243B70] mb-1">Reason for Cancellation (Optional)</label>
               <textarea
                 rows={2}
                 value={cancelReason}
                 onChange={(e) => setCancelReason(e.target.value)}
                 placeholder="e.g., Change of mind, duplicate order, wrong variant..."
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs text-[#0B1228] focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs text-[#243B70] focus:border-violet-500 focus:outline-none"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">

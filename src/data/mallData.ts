@@ -138,31 +138,117 @@ export interface SmartOffer {
   minSpend?: number;
 }
 
+export type DiningBrandKey =
+  | 'mcdonalds'
+  | 'kfc'
+  | 'dominos'
+  | 'pizza-hut'
+  | 'burger-king'
+  | 'starbucks'
+  | 'subway'
+  | 'ccd'
+  | 'haldirams'
+  | 'barbeque-nation'
+  | 'chaayos'
+  | 'pvr-inox'
+  | 'cinepolis'
+  | 'timezone'
+  | 'bowling-alley'
+  | 'kids-zone';
+
+export type DiningFilterCategory =
+  | 'Restaurants'
+  | 'Cafés'
+  | 'Fast Food'
+  | 'Cinema'
+  | 'Entertainment';
+
+export interface DiningMenuPreviewItem {
+  item: string;
+  category: string;
+  sampleNote: string;
+}
+
 export interface DiningVenue {
   id: string;
   storeId: string;
+  brandKey: DiningBrandKey;
   name: string;
   type: 'Restaurants' | 'Cafes' | 'Cinemas' | 'Entertainment';
+  filterCategories: DiningFilterCategory[];
   floor: FloorNumber;
   wing: string;
+  unitLabel: string;
   cuisineOrExperience: string;
   priceForTwo: number;
+  priceNote: string;
   rating: number;
   waitTimeMins: number;
   vegFriendly: boolean;
   highlights: string[];
+  menuPreview: DiningMenuPreviewItem[];
   description: string;
-  image?: string;
+  image: string;
   showtimes?: string[];
+  experienceFormats?: string[];
+  isSampleListing?: boolean;
+}
+
+export interface SampleMovie {
+  id: string;
+  title: string;
+  genre: string;
+  duration: string;
+  language: string;
+  ratingLabel: string;
+  formatLabel: string;
+  formats: string[];
+  status: 'now_showing' | 'coming_soon';
+  releaseLabel: string;
+  posterImage: string;
+  director: string;
+  cast: string[];
+  sampleTicketPrice: number;
+  theatreIds: string[];
+  sampleShowtimes: string[];
+  cinemaShowtimes: Record<string, string[]>;
+  gradient: string;
+  accent: string;
+  synopsis: string;
 }
 
 export const GENERATED_IMAGES = {
   heroMall: '/src/assets/images/hero_smartcity_mall_1796305845522.jpg',
+  heroPastelMall: '/src/assets/images/hero_pastel_mall_1796386262859.jpg',
+  storeFashionPastel: '/src/assets/images/store_fashion_pastel_1796386263695.jpg',
+  storeBeautyPastel: '/src/assets/images/store_beauty_pastel_1796386263963.jpg',
+  storeLifestylePastel: '/src/assets/images/store_lifestyle_pastel_1796386264296.jpg',
   headphones: '/src/assets/images/product_audio_headphones_1796305846021.jpg',
   perfume: '/src/assets/images/product_fragrance_bottle_1796305845373.jpg',
   watch: '/src/assets/images/product_chronograph_watch_1796305846640.jpg',
   sneakers: '/src/assets/images/product_artisan_sneakers_1796305846568.jpg',
   dining: '/src/assets/images/dining_rooftop_bistro_1796305846483.jpg',
+  diningBurger: '/src/assets/images/dining_burger_meal_1796375073237.jpg',
+  diningChicken: '/src/assets/images/dining_fried_chicken_1796375076214.jpg',
+  diningPizza: '/src/assets/images/dining_woodfired_pizza_1796375075480.jpg',
+  diningIndian: '/src/assets/images/dining_indian_feast_1796375074862.jpg',
+  cinemaImax: '/src/assets/images/cinema_luxury_imax_1796375077241.jpg',
+  arcadeZone: '/src/assets/images/arcade_bowling_zone_1796375080366.jpg',
+  coverPizzaHut: '/src/assets/images/cover_pizza_hut_1796385649534.jpg',
+  coverBurgerKing: '/src/assets/images/cover_burger_king_1796385648868.jpg',
+  coverSubway: '/src/assets/images/cover_subway_1796385649679.jpg',
+  coverCafeCoffeeDay: '/src/assets/images/cover_cafe_coffee_day_1796385649143.jpg',
+  coverHaldirams: '/src/assets/images/cover_haldirams_1796385650471.jpg',
+  coverChaayos: '/src/assets/images/cover_chaayos_1796385708687.jpg',
+  coverCinepolis: '/src/assets/images/cover_cinepolis_1796385709007.jpg',
+  coverBowlingAlley: '/src/assets/images/cover_bowling_alley_1796385709123.jpg',
+  coverFunCity: '/src/assets/images/cover_fun_city_1796385710263.jpg',
+  posterStellar: '/src/assets/images/poster_stellar_horizon_1796384639246.jpg',
+  posterMonsoon: '/src/assets/images/poster_monsoon_indiranagar_1796384640477.jpg',
+  posterShadow: '/src/assets/images/poster_shadow_protocol_1796384640259.jpg',
+  posterPuffin: '/src/assets/images/poster_puffin_sky_kingdom_1796384641809.jpg',
+  posterNeonRaga: '/src/assets/images/poster_neon_raga_1796384641649.jpg',
+  posterSaffron: '/src/assets/images/poster_saffron_express_1796384643047.jpg',
   fashion: '/src/assets/images/mallora_fashion_apparel_1796307187112.jpg',
   smartphones: '/src/assets/images/mallora_smartphone_tech_1796307186952.jpg',
   skincare: '/src/assets/images/mallora_beauty_skincare_1796307187509.jpg',
@@ -1177,114 +1263,687 @@ export const MALL_OFFERS: SmartOffer[] = [
 
 export const DINING_VENUES: DiningVenue[] = [
   {
-    id: 'dine-starbucks',
-    storeId: 'starbucks',
-    name: 'Starbucks',
-    type: 'Cafes',
-    floor: 3,
-    wing: 'South Promenade',
-    cuisineOrExperience: 'Reserve Espresso, Cold Brew & Bakery',
-    priceForTwo: 950,
-    rating: 4.9,
-    waitTimeMins: 5,
-    vegFriendly: true,
-    highlights: ['Single-Origin Pour Over', 'Iced Caramel Macchiato', 'Butter Croissant'],
-    description: 'Sunlit specialty coffee house overlooking the central atrium with espresso and bakery pairings.',
-    image: GENERATED_IMAGES.dining,
-  },
-  {
     id: 'dine-mcdonalds',
     storeId: 'mcdonalds',
+    brandKey: 'mcdonalds',
     name: "McDonald's",
     type: 'Restaurants',
+    filterCategories: ['Restaurants', 'Fast Food'],
     floor: 3,
-    wing: 'South Promenade',
-    cuisineOrExperience: 'Classic Burgers, Fries & McCafe',
+    wing: 'South Promenade · SkyDeck Food Court',
+    unitLabel: 'Unit F3-08 · SkyDeck Food Court',
+    cuisineOrExperience: 'Burgers, Crispy Fries & McCafé Beverages',
     priceForTwo: 650,
+    priceNote: 'Sample ~₹650 for two',
     rating: 4.7,
     waitTimeMins: 4,
     vegFriendly: true,
-    highlights: ['McSpicy Paneer Meal', 'Peri-Peri Fries', 'McCafe Iced Americano'],
-    description: 'Fast and family-friendly SkyDeck Food Court counter serving classic burgers, wraps, and McCafe drinks.',
+    highlights: ['McSpicy Paneer Meal', 'Peri-Peri Fries', 'McFlurry Oreo'],
+    menuPreview: [
+      { item: 'McSpicy Paneer Burger Meal', category: 'Signature Burger', sampleNote: 'Combo w/ Fries & Drink' },
+      { item: 'McVeggie & Peri-Peri Fries', category: 'Classic Value', sampleNote: 'Vegetarian Favourite' },
+      { item: 'McCafé Iced Americano', category: 'McCafé Bar', sampleNote: 'Freshly Brewed' },
+      { item: 'McFlurry Oreo Crunch', category: 'Desserts', sampleNote: 'Soft Serve Swirl' },
+    ],
+    description:
+      'Family-friendly quick-service counter on the SkyDeck Food Court serving signature burgers, golden fries, wraps, and McCafé espresso drinks.',
+    image: GENERATED_IMAGES.diningBurger,
   },
   {
     id: 'dine-kfc',
     storeId: 'kfc',
+    brandKey: 'kfc',
     name: 'KFC',
     type: 'Restaurants',
+    filterCategories: ['Restaurants', 'Fast Food'],
     floor: 3,
-    wing: 'South Promenade',
-    cuisineOrExperience: 'Crispy Chicken Buckets & Zinger Meals',
+    wing: 'South Promenade · SkyDeck Food Court',
+    unitLabel: 'Unit F3-09 · SkyDeck Food Court',
+    cuisineOrExperience: 'Crispy Chicken Buckets, Zinger Burgers & Bowls',
     priceForTwo: 780,
+    priceNote: 'Sample ~₹780 for two',
     rating: 4.7,
     waitTimeMins: 6,
     vegFriendly: false,
     highlights: ['Hot & Crispy Bucket', 'Classic Zinger Box', 'Smoky Red Rice Bowl'],
-    description: 'Lively quick-dining spot in the SkyDeck Food Court with family buckets and Zinger combos.',
+    menuPreview: [
+      { item: 'Hot & Crispy 8-Piece Bucket', category: 'Sharing Bucket', sampleNote: 'Group Favourite' },
+      { item: 'Classic Chicken Zinger Box', category: 'Combo Meal', sampleNote: 'Burger, Wings & Fries' },
+      { item: 'Smoky Red Grilled Chicken', category: 'Signature Roast', sampleNote: 'Spice-Glazed' },
+      { item: 'Popcorn Chicken & Rice Bowl', category: 'Quick Bowl', sampleNote: 'All-Day Dining' },
+    ],
+    description:
+      'Lively fried-chicken counter in the SkyDeck Food Court offering signature 11-herb buckets, spicy Zinger meals, and quick rice bowls.',
+    image: GENERATED_IMAGES.diningChicken,
   },
   {
     id: 'dine-dominos',
     storeId: 'dominos',
+    brandKey: 'dominos',
     name: "Domino's",
     type: 'Restaurants',
+    filterCategories: ['Restaurants', 'Fast Food'],
     floor: 3,
-    wing: 'South Promenade',
-    cuisineOrExperience: 'Fresh Pan Pizzas, Garlic Bread & Desserts',
+    wing: 'South Promenade · SkyDeck Food Court',
+    unitLabel: 'Unit F3-10 · SkyDeck Food Court',
+    cuisineOrExperience: 'Cheese Burst Pizzas, Garlic Bread & Pasta',
     priceForTwo: 850,
+    priceNote: 'Sample ~₹850 for two',
     rating: 4.7,
     waitTimeMins: 8,
     vegFriendly: true,
-    highlights: ['Farmhouse Thin Crust', 'Stuffed Garlic Bread', 'Choco Lava Cake'],
-    description: 'Hot oven-baked pizzas and cheesy sides ready between shopping runs and movie showtimes.',
+    highlights: ['Farmhouse Cheese Burst', 'Stuffed Garlic Bread', 'Choco Lava Cake'],
+    menuPreview: [
+      { item: 'Farmhouse Cheese Burst Pizza', category: 'Hand-Tossed', sampleNote: 'Crisp Bell Peppers & Olives' },
+      { item: 'Peppy Paneer Pan Pizza', category: 'Indian Twist', sampleNote: 'Spiced Paneer & Paprika' },
+      { item: 'Stuffed Cheesy Garlic Bread', category: 'Oven Sides', sampleNote: 'Jalapeño & Corn' },
+      { item: 'Warm Choco Lava Cake', category: 'Desserts', sampleNote: 'Molten Dark Chocolate' },
+    ],
+    description:
+      'Hot oven-baked pizzas, stuffed garlic breads, and molten chocolate desserts served fast between shopping runs and cinema showtimes.',
+    image: GENERATED_IMAGES.diningPizza,
   },
   {
-    id: 'dine-pvr-cinemas',
-    storeId: 'pvr-cinemas',
-    name: 'PVR Cinemas',
-    type: 'Cinemas',
+    id: 'dine-pizza-hut',
+    storeId: 'food-court',
+    brandKey: 'pizza-hut',
+    name: 'Pizza Hut',
+    type: 'Restaurants',
+    filterCategories: ['Restaurants', 'Fast Food'],
     floor: 3,
-    wing: 'Sky Deck',
-    cuisineOrExperience: 'Dual-Laser IMAX & Gold Class Recliners',
-    priceForTwo: 1400,
-    rating: 4.9,
-    waitTimeMins: 0,
+    wing: 'SkyDeck Food Court · Central Zone',
+    unitLabel: 'Sample Zone FC-04 · SkyDeck Food Court',
+    cuisineOrExperience: 'Pan Pizzas, Melts, Pastas & Family Combos',
+    priceForTwo: 900,
+    priceNote: 'Sample ~₹900 for two',
+    rating: 4.6,
+    waitTimeMins: 9,
     vegFriendly: true,
-    highlights: ['Heated Recliners', '4K Dual-Laser IMAX', 'Caramel & Cheese Popcorn'],
-    description: 'Six-screen flagship multiplex featuring heated leather recliners, Dolby Atmos, and gourmet snacks.',
-    showtimes: ['1:15 PM', '4:30 PM', '7:45 PM', '10:40 PM'],
+    isSampleListing: true,
+    highlights: ['Tandoori Paneer Pan Pizza', 'Loaded Cheesy Melts', 'Baked Masala Penne'],
+    menuPreview: [
+      { item: 'Signature Pan Margherita', category: 'Classic Pan', sampleNote: 'Golden Crispy Crust' },
+      { item: 'Tandoori Paneer & Red Paprika', category: 'Desi Feast', sampleNote: 'Vegetarian Choice' },
+      { item: 'Cheesy Momo Mia / Melts', category: 'Hot Sides', sampleNote: 'Crispy Folded Crust' },
+      { item: 'Oven-Baked Alfredo Pasta', category: 'Italian Sides', sampleNote: 'Garlic Bread Pair' },
+    ],
+    description:
+      'Signature deep-pan pizzas, crispy cheesy melts, and family sharing boxes in the central SkyDeck dining pavilion.',
+    image: GENERATED_IMAGES.coverPizzaHut,
+  },
+  {
+    id: 'dine-burger-king',
+    storeId: 'food-court',
+    brandKey: 'burger-king',
+    name: 'Burger King',
+    type: 'Restaurants',
+    filterCategories: ['Restaurants', 'Fast Food'],
+    floor: 3,
+    wing: 'SkyDeck Food Court · West Counter',
+    unitLabel: 'Sample Zone FC-05 · SkyDeck Food Court',
+    cuisineOrExperience: 'Flame-Grilled Whoppers, Crispy Veg & Shakes',
+    priceForTwo: 620,
+    priceNote: 'Sample ~₹620 for two',
+    rating: 4.6,
+    waitTimeMins: 5,
+    vegFriendly: true,
+    isSampleListing: true,
+    highlights: ['Crispy Veg Whopper', 'Fiery Chicken Burger', 'Chocolate Thick Shake'],
+    menuPreview: [
+      { item: 'Veg Whopper Jr. Meal', category: 'Flame-Grilled', sampleNote: 'Signature Sesame Bun' },
+      { item: 'Crispy Chicken Royale', category: 'Crispy Classic', sampleNote: 'Lettuce & Mayo' },
+      { item: 'Cheesy Loaded King Fries', category: 'Sides', sampleNote: 'Jalapeño Cheese Dip' },
+      { item: 'Belgian Chocolate Shake', category: 'Beverages', sampleNote: 'Chilled Thick Shake' },
+    ],
+    description:
+      'Home of the Whopper with flame-grilled patties, crunchy veg burgers, cheesy fries, and chilled thick shakes.',
+    image: GENERATED_IMAGES.coverBurgerKing,
+  },
+  {
+    id: 'dine-starbucks',
+    storeId: 'starbucks',
+    brandKey: 'starbucks',
+    name: 'Starbucks',
+    type: 'Cafes',
+    filterCategories: ['Cafés'],
+    floor: 3,
+    wing: 'South Promenade · Atrium Terrace',
+    unitLabel: 'Unit F3-07 · Atrium Terrace',
+    cuisineOrExperience: 'Reserve Espresso, Cold Brew & Artisan Bakery',
+    priceForTwo: 950,
+    priceNote: 'Sample ~₹950 for two',
+    rating: 4.9,
+    waitTimeMins: 5,
+    vegFriendly: true,
+    highlights: ['Single-Origin Pour Over', 'Java Chip Frappuccino', 'Butter Croissant'],
+    menuPreview: [
+      { item: 'Iced Caramel Macchiato', category: 'Espresso Classics', sampleNote: 'Arabica Roast' },
+      { item: 'Java Chip Frappuccino', category: 'Blended Cold', sampleNote: 'Mocha & Choco Chips' },
+      { item: 'Vanilla Sweet Cream Cold Brew', category: 'Cold Brew', sampleNote: '20-Hour Steeped' },
+      { item: 'French Butter Croissant', category: 'Bakery Case', sampleNote: 'Freshly Warmed' },
+    ],
+    description:
+      'Sunlit specialty coffee house overlooking the central atrium with handcrafted espresso beverages, cold brews, and warm bakery pairings.',
+    image: GENERATED_IMAGES.dining,
+  },
+  {
+    id: 'dine-subway',
+    storeId: 'food-court',
+    brandKey: 'subway',
+    name: 'Subway',
+    type: 'Restaurants',
+    filterCategories: ['Restaurants', 'Fast Food'],
+    floor: 3,
+    wing: 'SkyDeck Food Court · Fresh Counter',
+    unitLabel: 'Sample Zone FC-06 · SkyDeck Food Court',
+    cuisineOrExperience: 'Fresh Toasted Subs, Wraps & Garden Salads',
+    priceForTwo: 600,
+    priceNote: 'Sample ~₹600 for two',
+    rating: 4.5,
+    waitTimeMins: 4,
+    vegFriendly: true,
+    isSampleListing: true,
+    highlights: ['Paneer Tikka Sub', 'Roasted Chicken Strip', 'Double Choco Cookie'],
+    menuPreview: [
+      { item: 'Paneer Tikka 6-Inch Sub', category: 'Fresh Subs', sampleNote: 'Multigrain Honey Oat' },
+      { item: 'Peri-Peri Chicken Wrap', category: 'Signature Wraps', sampleNote: 'Grilled & Customised' },
+      { item: 'Aloo Patty Garden Salad', category: 'Fresh Bowls', sampleNote: 'Crisp Veggies & Mint Mayo' },
+      { item: 'Double Chocolate Chip Cookie', category: 'Bakery Sweet', sampleNote: 'Freshly Baked' },
+    ],
+    description:
+      'Made-to-order toasted subs, protein wraps, and customisable garden salads baked on five gourmet artisan breads.',
+    image: GENERATED_IMAGES.coverSubway,
+  },
+  {
+    id: 'dine-ccd',
+    storeId: 'food-court',
+    brandKey: 'ccd',
+    name: 'Café Coffee Day',
+    type: 'Cafes',
+    filterCategories: ['Cafés'],
+    floor: 3,
+    wing: 'SkyDeck Promenade · East Lounge',
+    unitLabel: 'Sample Zone FC-07 · SkyDeck Lounge',
+    cuisineOrExperience: 'Indian Estate Espresso, Cold Coffee & Sandwiches',
+    priceForTwo: 550,
+    priceNote: 'Sample ~₹550 for two',
+    rating: 4.6,
+    waitTimeMins: 4,
+    vegFriendly: true,
+    isSampleListing: true,
+    highlights: ['Devil’s Own Cold Coffee', 'Classic Cappuccino', 'Tandoori Paneer Sandwich'],
+    menuPreview: [
+      { item: 'Devil’s Own Iced Coffee', category: 'Signature Cold', sampleNote: 'Whipped Cream & Fudge' },
+      { item: 'Chikmagalur Classic Cappuccino', category: 'Hot Espresso', sampleNote: '100% Indian Arabica' },
+      { item: 'Smoked Chicken / Paneer Toastie', category: 'Cafe Bites', sampleNote: 'Grilled Ciabatta' },
+      { item: 'Sizzling Chocolate Brownie', category: 'Desserts', sampleNote: 'Vanilla Ice Cream' },
+    ],
+    description:
+      'Relaxed mall café lounge pouring Chikmagalur estate espresso, signature Devil’s Own cold coffee, and toasted café bites.',
+    image: GENERATED_IMAGES.coverCafeCoffeeDay,
+  },
+  {
+    id: 'dine-haldirams',
+    storeId: 'food-court',
+    brandKey: 'haldirams',
+    name: "Haldiram's",
+    type: 'Restaurants',
+    filterCategories: ['Restaurants', 'Fast Food'],
+    floor: 3,
+    wing: 'SkyDeck Food Court · Heritage Pavilion',
+    unitLabel: 'Sample Zone FC-08 · SkyDeck Food Court',
+    cuisineOrExperience: 'North Indian Thalis, Chaat & Traditional Sweets',
+    priceForTwo: 700,
+    priceNote: 'Sample ~₹700 for two',
+    rating: 4.8,
+    waitTimeMins: 6,
+    vegFriendly: true,
+    isSampleListing: true,
+    highlights: ['Raj Kachori Chaat', 'Chole Bhature', 'Kaju Katli & Gulab Jamun'],
+    menuPreview: [
+      { item: 'Special Royal Raj Kachori', category: 'Street Chaat', sampleNote: '100% Pure Vegetarian' },
+      { item: 'Purani Dilli Chole Bhature', category: 'All-Day Meals', sampleNote: 'Served w/ Pickle & Lassi' },
+      { item: 'Deluxe North Indian Thali', category: 'Full Platter', sampleNote: 'Dal Makhani, Paneer & Naan' },
+      { item: 'Warm Gulab Jamun & Kaju Katli', category: 'Mithai Bar', sampleNote: 'Ghee-Crafted Sweets' },
+    ],
+    description:
+      'Beloved 100% vegetarian Indian dining destination serving crisp street chaat, hot chole bhature, royal thalis, and heritage mithai.',
+    image: GENERATED_IMAGES.coverHaldirams,
+  },
+  {
+    id: 'dine-barbeque-nation',
+    storeId: 'food-court',
+    brandKey: 'barbeque-nation',
+    name: 'Barbeque Nation',
+    type: 'Restaurants',
+    filterCategories: ['Restaurants'],
+    floor: 3,
+    wing: 'Sky Deck · Fine Dining Terrace',
+    unitLabel: 'Sample Zone SD-03 · SkyDeck Terrace',
+    cuisineOrExperience: 'Live Table Grill, Kebabs & Grand Buffet',
+    priceForTwo: 1850,
+    priceNote: 'Sample ~₹1,850 for two',
+    rating: 4.8,
+    waitTimeMins: 12,
+    vegFriendly: true,
+    isSampleListing: true,
+    highlights: ['Live Coal Table Grill', 'Cajun Spiced Potatoes', 'Kulfi & Gulab Jamun Bar'],
+    menuPreview: [
+      { item: 'Cajun Spiced Baby Potatoes', category: 'Live Grill Veg', sampleNote: 'Unlimited Starters' },
+      { item: 'Angara Chicken & Seekh Kebabs', category: 'Live Grill Non-Veg', sampleNote: 'Smoky Table Skewers' },
+      { item: 'Dum Biryani & Curry Buffet', category: 'Main Course', sampleNote: '40+ Buffet Spread' },
+      { item: 'Assorted Kulfi & Dessert Bar', category: 'Live Desserts', sampleNote: '6 Flavours' },
+    ],
+    description:
+      'Celebratory dine-in restaurant featuring interactive live table grills, unlimited smoky kebabs, rich Indian buffets, and live kulfi stations.',
+    image: GENERATED_IMAGES.diningIndian,
   },
   {
     id: 'dine-chaayos',
     storeId: 'chaayos',
+    brandKey: 'chaayos',
     name: 'Chaayos',
     type: 'Cafes',
+    filterCategories: ['Cafés'],
     floor: 3,
     wing: 'South Promenade',
-    cuisineOrExperience: 'Customised Chai & Indian Cafe Snacks',
+    unitLabel: 'Unit F3-11 · South Promenade',
+    cuisineOrExperience: 'Meri Wali Chai & Desi Café Snacks',
     priceForTwo: 480,
+    priceNote: 'Sample ~₹480 for two',
     rating: 4.8,
     waitTimeMins: 3,
     vegFriendly: true,
     highlights: ['Kulhad Masala Chai', 'Bun Maska', 'Modi Nagar Shikanji'],
-    description: 'Warm tea bar serving 12+ customized Indian chai blends alongside crispy snacks and all-day bites.',
+    menuPreview: [
+      { item: 'Kulhad Adrak Tulsi Chai', category: 'Hot Chai', sampleNote: '12+ Customisations' },
+      { item: 'Warm Butter Bun Maska', category: 'Bakery Classic', sampleNote: 'Chai-Time Favourite' },
+      { item: 'Keema / Paneer Pav', category: 'Hot Bites', sampleNote: 'Toasted Brioche Pav' },
+    ],
+    description:
+      'Warm tea bar serving 12+ customised Indian chai blends alongside crispy snacks, bun maska, and all-day bites.',
+    image: GENERATED_IMAGES.coverChaayos,
+  },
+  {
+    id: 'dine-pvr-cinemas',
+    storeId: 'pvr-cinemas',
+    brandKey: 'pvr-inox',
+    name: 'PVR INOX',
+    type: 'Cinemas',
+    filterCategories: ['Cinema', 'Entertainment'],
+    floor: 3,
+    wing: 'Sky Deck · North Cinema Wing',
+    unitLabel: 'Unit F3-13 · Sky Deck Multiplex',
+    cuisineOrExperience: 'Dual-Laser IMAX, 4DX & Gold Class Recliners',
+    priceForTwo: 1400,
+    priceNote: 'Sample ~₹700 / seat',
+    rating: 4.9,
+    waitTimeMins: 0,
+    vegFriendly: true,
+    highlights: ['4K Dual-Laser IMAX', 'Heated Leather Recliners', 'Gourmet Caramel Popcorn'],
+    experienceFormats: ['IMAX Laser', 'INSIGNIA Gold', 'Dolby Atmos', '4DX Motion'],
+    menuPreview: [
+      { item: 'Large Tub Caramel & Cheese Popcorn', category: 'Cinema Concessions', sampleNote: 'Combo Upgrade' },
+      { item: 'Crispy Cheese Nachos w/ Salsa', category: 'Lounge Dining', sampleNote: 'In-Seat Service' },
+      { item: 'Artisan Iced Latte & Brownie', category: 'PVR Café', sampleNote: 'Interval Delivery' },
+    ],
+    description:
+      'Six-screen flagship multiplex with 4K Dual-Laser IMAX projection, heated plush recliners, Dolby Atmos acoustics, and in-seat gourmet dining.',
+    image: GENERATED_IMAGES.cinemaImax,
+    showtimes: ['12:45 PM', '3:50 PM', '7:15 PM', '10:30 PM'],
+  },
+  {
+    id: 'dine-cinepolis',
+    storeId: 'pvr-cinemas',
+    brandKey: 'cinepolis',
+    name: 'Cinépolis',
+    type: 'Cinemas',
+    filterCategories: ['Cinema', 'Entertainment'],
+    floor: 3,
+    wing: 'Sky Deck · East Cinema Atrium',
+    unitLabel: 'Sample Zone SD-04 · Sky Deck Cinema',
+    cuisineOrExperience: 'VIP Luxury Screens, MacroXE & Dolby 7.1',
+    priceForTwo: 1300,
+    priceNote: 'Sample ~₹650 / seat',
+    rating: 4.8,
+    waitTimeMins: 0,
+    vegFriendly: true,
+    isSampleListing: true,
+    highlights: ['MacroXE Giant Screen', 'VIP Plush Recliners', 'Coffee Tree Lounge'],
+    experienceFormats: ['MacroXE', 'VIP Recliner', '3D Digital', 'Dolby 7.1'],
+    menuPreview: [
+      { item: 'Zebra Choco-Caramel Popcorn', category: 'Cinépolis Café', sampleNote: 'Signature Treat' },
+      { item: 'Peri-Peri Fries & Mojito', category: 'VIP Lounge', sampleNote: 'Served at Seat' },
+      { item: 'Coffee Tree Cold Brew', category: 'Café Bar', sampleNote: 'Pre-Show Lounge' },
+    ],
+    description:
+      'Premium international multiplex offering MacroXE wall-to-wall screens, VIP recliner auditoriums, and the Coffee Tree gourmet lounge.',
+    image: GENERATED_IMAGES.coverCinepolis,
+    showtimes: ['1:30 PM', '4:45 PM', '8:00 PM', '11:00 PM'],
   },
   {
     id: 'dine-timezone',
     storeId: 'timezone-arcade',
-    name: 'Timezone Arcade',
+    brandKey: 'timezone',
+    name: 'Timezone Gaming Zone',
     type: 'Entertainment',
+    filterCategories: ['Entertainment'],
     floor: 3,
-    wing: 'South Promenade',
-    cuisineOrExperience: 'Bowling Lanes, VR Sims & Family Arcade',
+    wing: 'South Promenade · Play Arena',
+    unitLabel: 'Unit F3-12 · South Promenade',
+    cuisineOrExperience: 'VR Arenas, Racing Sims & Prize Arcade',
     priceForTwo: 1500,
+    priceNote: 'Sample ~₹750 / player card',
     rating: 4.8,
     waitTimeMins: 5,
     vegFriendly: true,
-    highlights: ['Social Bowling Lanes', 'VR Motion Simulators', 'Prize Claw Zone'],
-    description: 'Vibrant entertainment hub with boutique bowling, arcade racing rigs, and multiplayer VR quests.',
+    highlights: ['4-Player VR Co-Op', 'F1 Motion Racing Rigs', 'Claw & Redemption Shop'],
+    experienceFormats: ['VR Arena', 'Arcade Sims', 'Bumper Cars', 'Prize Vault'],
+    menuPreview: [
+      { item: 'Power Card · 60 Min Unlimited Blue Games', category: 'Play Pass', sampleNote: 'Sample Demo Pass' },
+      { item: 'VR Motion Quest Session', category: 'Virtual Reality', sampleNote: '2–4 Players' },
+      { item: 'Family Arcade & Prize Bundle', category: 'Weekend Deal', sampleNote: 'Bonus Tickets' },
+    ],
+    description:
+      'Vibrant neon gaming hub packed with multiplayer VR simulators, motion racing cockpits, basketball hoops, and an expansive prize shop.',
+    image: GENERATED_IMAGES.arcadeZone,
     showtimes: ['Open Walk-In 11 AM – 11 PM'],
   },
+  {
+    id: 'dine-bowling-alley',
+    storeId: 'timezone-arcade',
+    brandKey: 'bowling-alley',
+    name: 'SkyDeck Strike Bowling Alley',
+    type: 'Entertainment',
+    filterCategories: ['Entertainment'],
+    floor: 3,
+    wing: 'Sky Deck · Neon Social Wing',
+    unitLabel: 'Sample Zone SD-05 · Sky Deck',
+    cuisineOrExperience: '8-Lane Boutique Cosmic Bowling & Mocktail Lounge',
+    priceForTwo: 1200,
+    priceNote: 'Sample ~₹600 / game',
+    rating: 4.8,
+    waitTimeMins: 10,
+    vegFriendly: true,
+    isSampleListing: true,
+    highlights: ['Glow-in-Dark Lanes', 'Auto Bumper Kids Mode', 'Trackside Finger Food'],
+    experienceFormats: ['8 Cosmic Lanes', 'VIP Party Bay', 'Bumper Lanes'],
+    menuPreview: [
+      { item: 'Single Game Per Player + Shoe Rental', category: 'Lane Session', sampleNote: 'Sample Rate' },
+      { item: 'Cosmic Hour Group Lane (Up to 6)', category: 'Party Booking', sampleNote: 'Private Seating' },
+      { item: 'Loaded Nachos & Berry Mocktail', category: 'Lane Side Bites', sampleNote: 'Served to Lane' },
+    ],
+    description:
+      'Boutique cosmic bowling alley featuring 8 glowing lanes, digital scoring, optional kids bumpers, and trackside snack platters.',
+    image: GENERATED_IMAGES.coverBowlingAlley,
+    showtimes: ['11:30 AM – 11:00 PM (Hourly Slots)'],
+  },
+  {
+    id: 'dine-kids-zone',
+    storeId: 'timezone-arcade',
+    brandKey: 'kids-zone',
+    name: "Fun City Kids' Adventure Zone",
+    type: 'Entertainment',
+    filterCategories: ['Entertainment'],
+    floor: 3,
+    wing: 'South Promenade · Family Corner',
+    unitLabel: 'Sample Zone F3-14 · Family Corner',
+    cuisineOrExperience: 'Soft-Play Castle, Trampolines & Toddler Rides',
+    priceForTwo: 900,
+    priceNote: 'Sample ~₹450 / child pass',
+    rating: 4.9,
+    waitTimeMins: 0,
+    vegFriendly: true,
+    isSampleListing: true,
+    highlights: ['3-Level Soft Play Castle', 'Toddler Sensory Park', 'Supervised Drop-In Care'],
+    experienceFormats: ['Ages 2–10', 'Soft Play', 'Trampoline Deck', 'Birthday Pods'],
+    menuPreview: [
+      { item: '90-Minute Soft Play Explorer Pass', category: 'Play Zone', sampleNote: 'Includes Grip Socks' },
+      { item: 'Toddler Carousel & Mini Train', category: 'Little Kids', sampleNote: 'Ages 2–5 Safe Zone' },
+      { item: 'Parent Lounge Espresso & Muffin', category: 'Parent Deck', sampleNote: 'Clear Sightlines' },
+    ],
+    description:
+      'Bright padded adventure castle with slides, ball pits, mini trampolines, and supervised toddler zones so parents can relax comfortably.',
+    image: GENERATED_IMAGES.coverFunCity,
+    showtimes: ['10:30 AM – 9:30 PM Daily'],
+  },
 ];
+
+export const SAMPLE_MOVIES: SampleMovie[] = [
+  {
+    id: 'movie-stellar-odyssey',
+    title: 'Stellar Horizon: Beyond Orbit',
+    genre: 'Sci-Fi',
+    duration: '2h 28m',
+    language: 'English · Hindi',
+    ratingLabel: 'UA 13+',
+    formatLabel: 'IMAX · DOLBY ATMOS · 4K',
+    formats: ['IMAX', 'Dolby Atmos', '4K'],
+    status: 'now_showing',
+    releaseLabel: 'Now Showing (Demo)',
+    posterImage: GENERATED_IMAGES.posterStellar,
+    director: 'Vikramaditya Nair (Demo)',
+    cast: ['Rohan Deshmukh', 'Elena Vance', 'Kabir Sethi', 'Dr. Maya Rao'],
+    sampleTicketPrice: 520,
+    theatreIds: ['dine-pvr-cinemas', 'dine-cinepolis'],
+    sampleShowtimes: ['12:45 PM', '3:50 PM', '7:15 PM', '10:30 PM'],
+    cinemaShowtimes: {
+      'dine-pvr-cinemas': ['12:45 PM', '3:50 PM', '7:15 PM', '10:30 PM'],
+      'dine-cinepolis': ['1:20 PM', '4:35 PM', '8:10 PM'],
+    },
+    gradient: 'from-indigo-950 via-purple-900 to-fuchsia-900',
+    accent: 'linear-gradient(135deg, #f59e0b, #ec4899)',
+    synopsis:
+      'Original Demo Film: Deep-space salvage commander Arjun Rao boards a drifting orbital sanctuary around Kepler-186f and uncovers Earth’s lost deep-cosmos archive before a solar storm closes the jump window.',
+  },
+  {
+    id: 'movie-monsoon-rhapsody',
+    title: 'Monsoon in Indiranagar',
+    genre: 'Romance',
+    duration: '2h 12m',
+    language: 'Hindi · English Sub',
+    ratingLabel: 'U',
+    formatLabel: 'DOLBY ATMOS · 4K',
+    formats: ['Dolby Atmos', '4K'],
+    status: 'now_showing',
+    releaseLabel: 'Now Showing (Demo)',
+    posterImage: GENERATED_IMAGES.posterMonsoon,
+    director: 'Ananya Kulkarni (Demo)',
+    cast: ['Siddharth Menon', 'Tara Krishnan', 'Devika Bose', 'Kunal Kapoor'],
+    sampleTicketPrice: 380,
+    theatreIds: ['dine-pvr-cinemas', 'dine-cinepolis'],
+    sampleShowtimes: ['1:30 PM', '4:45 PM', '8:00 PM'],
+    cinemaShowtimes: {
+      'dine-pvr-cinemas': ['1:30 PM', '4:45 PM', '8:00 PM'],
+      'dine-cinepolis': ['12:15 PM', '3:30 PM', '6:50 PM', '9:45 PM'],
+    },
+    gradient: 'from-violet-950 via-fuchsia-900 to-rose-800',
+    accent: 'linear-gradient(135deg, #fb7185, #fbbf24)',
+    synopsis:
+      'Original Demo Film: Across rain-washed Bengaluru boulevards and late-night filter coffee cafés, two indie sound designers collaborate on a stage musical that turns fleeting monsoon evenings into an unforgettable love story.',
+  },
+  {
+    id: 'movie-shadow-protocol',
+    title: 'Shadow Protocol: Zero Hour',
+    genre: 'Action Thriller',
+    duration: '2h 19m',
+    language: 'English · Hindi · Tamil',
+    ratingLabel: 'UA 16+',
+    formatLabel: 'IMAX · 4DX · 4K',
+    formats: ['IMAX', '4K', 'Dolby Atmos'],
+    status: 'now_showing',
+    releaseLabel: 'Now Showing (Demo)',
+    posterImage: GENERATED_IMAGES.posterShadow,
+    director: 'Marcus Chen (Demo)',
+    cast: ['Arjun Malhotra', 'Nadia Sterling', 'Vikram Rathore', 'Kenji Sato'],
+    sampleTicketPrice: 490,
+    theatreIds: ['dine-pvr-cinemas', 'dine-cinepolis'],
+    sampleShowtimes: ['2:15 PM', '5:30 PM', '9:15 PM', '11:00 PM'],
+    cinemaShowtimes: {
+      'dine-pvr-cinemas': ['2:15 PM', '5:30 PM', '9:15 PM'],
+      'dine-cinepolis': ['1:00 PM', '4:15 PM', '7:45 PM', '11:00 PM'],
+    },
+    gradient: 'from-slate-950 via-blue-950 to-cyan-900',
+    accent: 'linear-gradient(135deg, #06b6d4, #6366f1)',
+    synopsis:
+      'Original Demo Film: When an encrypted blackout threatens Asia’s smart transit grid, an ex-intelligence specialist has 90 rain-drenched minutes across neon skyscrapers to intercept the rogue cipher key.',
+  },
+  {
+    id: 'movie-sky-kingdom',
+    title: 'Puffin & The Sky Kingdom',
+    genre: 'Animation',
+    duration: '1h 44m',
+    language: 'English · Hindi',
+    ratingLabel: 'U',
+    formatLabel: 'REALD 3D · 4K',
+    formats: ['4K', 'Dolby Atmos'],
+    status: 'now_showing',
+    releaseLabel: 'Now Showing (Demo)',
+    posterImage: GENERATED_IMAGES.posterPuffin,
+    director: 'Meera & Liam Varma (Demo)',
+    cast: ['Zoya Akhtar (Voice)', 'Rishi Varma (Voice)', 'Aditi Sharma (Voice)'],
+    sampleTicketPrice: 340,
+    theatreIds: ['dine-pvr-cinemas', 'dine-cinepolis'],
+    sampleShowtimes: ['11:15 AM', '1:45 PM', '4:15 PM'],
+    cinemaShowtimes: {
+      'dine-pvr-cinemas': ['11:15 AM', '1:45 PM', '4:15 PM'],
+      'dine-cinepolis': ['10:45 AM', '1:15 PM', '3:45 PM'],
+    },
+    gradient: 'from-emerald-950 via-teal-800 to-amber-700',
+    accent: 'linear-gradient(135deg, #10b981, #facc15)',
+    synopsis:
+      'Original Demo Film: A spirited young puffin with brass aviator goggles glides above emerald waterfall islands to rescue the floating Sky Kingdom’s glowing sun lantern before dusk.',
+  },
+  {
+    id: 'movie-neon-raga',
+    title: 'Neon Raga: Cyber Symphony',
+    genre: 'Musical',
+    duration: '2h 06m',
+    language: 'Hindi · English',
+    ratingLabel: 'UA 13+',
+    formatLabel: 'DOLBY ATMOS · 4K',
+    formats: ['Dolby Atmos', '4K'],
+    status: 'coming_soon',
+    releaseLabel: 'Demo Release · Dec 18, 2026',
+    posterImage: GENERATED_IMAGES.posterNeonRaga,
+    director: 'Rhea Deshpande (Demo)',
+    cast: ['Aisha Kapoor', 'Neil Chatterjee', 'Zayn Khan'],
+    sampleTicketPrice: 440,
+    theatreIds: ['dine-pvr-cinemas', 'dine-cinepolis'],
+    sampleShowtimes: ['Coming Soon · Demo Preview'],
+    cinemaShowtimes: {
+      'dine-pvr-cinemas': ['Advance Demo Alert'],
+      'dine-cinepolis': ['Advance Demo Alert'],
+    },
+    gradient: 'from-fuchsia-950 via-purple-900 to-cyan-900',
+    accent: 'linear-gradient(135deg, #ec4899, #06b6d4)',
+    synopsis:
+      'Original Demo Preview: In 2048 New Delhi, a rebel classical guitarist blends holographic ragas with electronic synth waves to reignite a silent metropolis.',
+  },
+  {
+    id: 'movie-saffron-express',
+    title: 'The Saffron Express',
+    genre: 'Adventure',
+    duration: '2h 15m',
+    language: 'English · Hindi',
+    ratingLabel: 'UA 13+',
+    formatLabel: 'IMAX · 4K',
+    formats: ['IMAX', '4K'],
+    status: 'coming_soon',
+    releaseLabel: 'Demo Release · Jan 09, 2027',
+    posterImage: GENERATED_IMAGES.posterSaffron,
+    director: 'Kabir Bedi Jr. (Demo)',
+    cast: ['Ishaan Verma', 'Clara Montgomery', 'Raghavendra Rao'],
+    sampleTicketPrice: 460,
+    theatreIds: ['dine-pvr-cinemas', 'dine-cinepolis'],
+    sampleShowtimes: ['Coming Soon · Demo Preview'],
+    cinemaShowtimes: {
+      'dine-pvr-cinemas': ['Advance Demo Alert'],
+      'dine-cinepolis': ['Advance Demo Alert'],
+    },
+    gradient: 'from-amber-950 via-stone-900 to-emerald-950',
+    accent: 'linear-gradient(135deg, #f59e0b, #10b981)',
+    synopsis:
+      'Original Demo Preview: Aboard a vintage steam locomotive crossing misty Himalayan stone viaducts, seven strangers race to decode a century-old royal compass.',
+  },
+];
+
+export function getStoreCoverImage(storeId: string, sector?: StoreSector): string {
+  switch (storeId) {
+    case 'mcdonalds':
+      return GENERATED_IMAGES.diningBurger;
+    case 'kfc':
+      return GENERATED_IMAGES.diningChicken;
+    case 'dominos':
+      return GENERATED_IMAGES.diningPizza;
+    case 'starbucks':
+      return GENERATED_IMAGES.dining;
+    case 'chaayos':
+      return GENERATED_IMAGES.coverChaayos;
+    case 'pvr-cinemas':
+      return GENERATED_IMAGES.cinemaImax;
+    case 'timezone-arcade':
+      return GENERATED_IMAGES.arcadeZone;
+    case 'nykaa':
+      return GENERATED_IMAGES.storeBeautyPastel;
+    case 'sephora':
+      return GENERATED_IMAGES.perfume;
+    case 'forest-essentials':
+      return GENERATED_IMAGES.skincare;
+    case 'croma':
+      return GENERATED_IMAGES.headphones;
+    case 'reliance-digital':
+    case 'samsung-store':
+    case 'oneplus-store':
+      return GENERATED_IMAGES.smartphones;
+    case 'titan':
+      return GENERATED_IMAGES.watch;
+    case 'tanishq':
+    case 'malabar-gold':
+    case 'kalyan-jewellers':
+      return GENERATED_IMAGES.storeBeautyPastel;
+    case 'home-centre':
+    case 'reliance-smart':
+      return GENERATED_IMAGES.homeKitchen;
+    case 'crossword':
+      return GENERATED_IMAGES.lifestyleBooks;
+    case 'hamleys':
+    case 'miniso':
+      return GENERATED_IMAGES.storeLifestylePastel;
+    case 'shoppers-stop':
+    case 'lifestyle':
+      return GENERATED_IMAGES.bagsLuggage;
+    case 'westside':
+    case 'zudio':
+    case 'hm':
+    case 'aurelia':
+    case 'biba':
+    case 'allen-solly':
+      return GENERATED_IMAGES.storeFashionPastel;
+    case 'max-fashion':
+    case 'reliance-trends':
+    case 'pantaloons':
+    case 'manyavar':
+      return GENERATED_IMAGES.fashion;
+    case 'nike':
+    case 'adidas':
+    case 'puma':
+    case 'skechers':
+    case 'bata':
+    case 'campus':
+    case 'decathlon':
+      return GENERATED_IMAGES.sneakers;
+    default:
+      if (sector === 'Beauty & Fragrance') return GENERATED_IMAGES.storeBeautyPastel;
+      if (sector === 'Electronics & Mobile') return GENERATED_IMAGES.smartphones;
+      if (sector === 'Footwear & Sports') return GENERATED_IMAGES.sneakers;
+      if (sector === 'Home & Kitchen' || sector === 'Supermarket') return GENERATED_IMAGES.homeKitchen;
+      if (sector === 'Books, Toys & Gifts') return GENERATED_IMAGES.storeLifestylePastel;
+      if (sector === 'Cinema & Entertainment') return GENERATED_IMAGES.cinemaImax;
+      if (sector === 'Restaurants & Cafes') return GENERATED_IMAGES.dining;
+      return GENERATED_IMAGES.storeFashionPastel;
+  }
+}
 
 export function formatINR(amount: number): string {
   return new Intl.NumberFormat('en-IN', {

@@ -603,19 +603,19 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
   return (
     <div className="space-y-8 pb-16 pt-2">
       {/* Banner Header */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl bg-[#0B1228] p-6 text-white sm:flex-row sm:items-end sm:p-8">
+      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[#B9C9FF]/70 bg-gradient-to-br from-[#D7F7E8] via-[#DDF3FF] to-[#DCD5FF] p-6 text-[#243B70] shadow-xs sm:flex-row sm:items-end sm:p-8">
         <div>
-          <p className="text-xs font-semibold text-cyan-300">
+          <p className="text-xs font-bold text-[#4F46E5]">
             Smart Budget Guard + Exact JavaScript Billing · 155+ Products
           </p>
-          <h1 className="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-[#243B70] sm:text-3xl">
             MALLORA Smart Budget Planner
           </h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-slate-300">
+          <p className="mt-1.5 max-w-2xl text-sm text-[#243B70]/80">
             Enter your rupee budget and shopping list—get verified in-budget matches, category-wise picks, live quantity controls, and one-click cheaper swaps.
           </p>
         </div>
-        <span className="shrink-0 rounded-xl border border-white/15 bg-white/10 px-3.5 py-2 font-mono-tabular text-xs font-semibold text-cyan-200">
+        <span className="shrink-0 rounded-xl border border-[#B9C9FF] bg-white/85 px-3.5 py-2 font-mono-tabular text-xs font-bold text-[#243B70]">
           42 Stores · Floor 1–3
         </span>
       </div>
@@ -632,7 +632,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
             <div>
               <label
                 htmlFor="budget-planner-amount"
-                className="block text-xs font-bold text-[#0B1228]"
+                className="block text-xs font-bold text-[#243B70]"
               >
                 Total Shopping Budget (₹)
               </label>
@@ -647,7 +647,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                   value={budgetInput}
                   onChange={(e) => setBudgetInput(e.target.value)}
                   placeholder="Enter budget (e.g. 4000)"
-                  className={`h-11 w-full rounded-xl border bg-slate-50 pl-8 pr-4 font-mono-tabular text-sm font-semibold text-[#0B1228] focus:outline-none ${
+                  className={`h-11 w-full rounded-xl border bg-slate-50 pl-8 pr-4 font-mono-tabular text-sm font-semibold text-[#243B70] focus:outline-none ${
                     !summary.isValidBudget
                       ? 'border-rose-400 focus:border-rose-500'
                       : 'border-slate-200 focus:border-violet-500'
@@ -671,7 +671,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                     }}
                     className={`rounded-lg px-2.5 py-1 font-mono-tabular text-xs font-semibold transition-colors ${
                       summary.budget === preset && summary.isValidBudget
-                        ? 'bg-[#0B1228] text-white'
+                        ? 'bg-[#243B70] text-white'
                         : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                     }`}
                   >
@@ -685,7 +685,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
             <div>
               <label
                 htmlFor="budget-planner-req"
-                className="block text-xs font-bold text-[#0B1228]"
+                className="block text-xs font-bold text-[#243B70]"
               >
                 What do you want to purchase?
               </label>
@@ -695,7 +695,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                 value={requirements}
                 onChange={(e) => setRequirements(e.target.value)}
                 placeholder='e.g., "I have ₹4,000. I want sneakers, perfume and a gift."'
-                className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-[#0B1228] placeholder:text-slate-400 focus:border-violet-500 focus:outline-none"
+                className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-[#243B70] placeholder:text-slate-400 focus:border-violet-500 focus:outline-none"
               />
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {SCENARIO_PRESETS.map((preset) => (
@@ -728,7 +728,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                 type="button"
                 disabled={loading}
                 onClick={() => applyLocalCataloguePlan(null)}
-                className="flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold text-[#0B1228] hover:border-violet-400 hover:bg-violet-50 disabled:opacity-60"
+                className="flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold text-[#243B70] hover:border-violet-400 hover:bg-violet-50 disabled:opacity-60"
               >
                 <Search className="h-3.5 w-3.5 text-violet-700" />
                 Instant Match
@@ -739,7 +739,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
           {/* Live Budget Meter & Summary Card */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h2 className="flex items-center gap-2 font-display text-base font-bold text-[#0B1228]">
+              <h2 className="flex items-center gap-2 font-display text-base font-bold text-[#243B70]">
                 <Wallet className="h-4 w-4 text-cyan-600" />
                 Live Budget Summary
               </h2>
@@ -752,13 +752,13 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
             <div className="mt-4 grid grid-cols-3 gap-3 text-center">
               <div className="rounded-xl bg-slate-50 p-3">
                 <p className="text-[11px] font-medium text-slate-500">Budget</p>
-                <p className="mt-1 font-mono-tabular text-sm font-bold text-[#0B1228]">
+                <p className="mt-1 font-mono-tabular text-sm font-bold text-[#243B70]">
                   {summary.isValidBudget ? formatINR(summary.budget) : '—'}
                 </p>
               </div>
               <div className="rounded-xl bg-slate-50 p-3">
                 <p className="text-[11px] font-medium text-slate-500">Total Cost</p>
-                <p className="mt-1 font-mono-tabular text-sm font-bold text-[#0B1228]">
+                <p className="mt-1 font-mono-tabular text-sm font-bold text-[#243B70]">
                   {formatINR(summary.totalSpending)}
                 </p>
               </div>
@@ -794,7 +794,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                 <span className="font-medium text-slate-600">Budget Usage</span>
                 <span
                   className={`font-mono-tabular font-bold ${
-                    summary.isOverBudget ? 'text-rose-600' : 'text-[#0B1228]'
+                    summary.isOverBudget ? 'text-rose-600' : 'text-[#243B70]'
                   }`}
                 >
                   {summary.isValidBudget ? `${summary.usagePercent}%` : '0%'}
@@ -816,7 +816,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
             </div>
 
             {floorRoutePreview && (
-              <div className="mt-4 flex items-start gap-2 rounded-xl border border-violet-200 bg-violet-50/70 px-3 py-2.5 text-xs text-[#0B1228]">
+              <div className="mt-4 flex items-start gap-2 rounded-xl border border-violet-200 bg-violet-50/70 px-3 py-2.5 text-xs text-[#243B70]">
                 <Route className="mt-0.5 h-3.5 w-3.5 shrink-0 text-violet-700" />
                 <span>
                   <strong>Mall Route:</strong> {floorRoutePreview}
@@ -839,12 +839,12 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                   value={planNameInput}
                   onChange={(e) => setPlanNameInput(e.target.value)}
                   placeholder="Plan name (optional)..."
-                  className="h-9 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-[#0B1228] focus:border-violet-500 focus:outline-none"
+                  className="h-9 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-[#243B70] focus:border-violet-500 focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={planItems.length === 0}
-                  className="flex h-9 items-center gap-1.5 rounded-xl bg-[#0B1228] px-3.5 text-xs font-semibold text-white hover:bg-[#1E293B] disabled:opacity-40 whitespace-nowrap"
+                  className="flex h-9 items-center gap-1.5 rounded-xl bg-[#243B70] px-3.5 text-xs font-semibold text-white hover:bg-[#1b2d56] disabled:opacity-40 whitespace-nowrap"
                 >
                   <Bookmark className="h-3.5 w-3.5 text-cyan-300" />
                   Save Plan
@@ -862,7 +862,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
           {/* Saved Shopping Plans */}
           {savedPlans.length > 0 && (
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-              <h3 className="flex items-center gap-2 font-display text-sm font-bold text-[#0B1228]">
+              <h3 className="flex items-center gap-2 font-display text-sm font-bold text-[#243B70]">
                 <FolderOpen className="h-4 w-4 text-violet-600" />
                 Saved Shopping Plans ({savedPlans.length})
               </h3>
@@ -873,7 +873,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                     className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs"
                   >
                     <div className="min-w-0">
-                      <p className="truncate font-semibold text-[#0B1228]">{plan.name}</p>
+                      <p className="truncate font-semibold text-[#243B70]">{plan.name}</p>
                       <p className="text-[11px] text-slate-500">
                         Budget {formatINR(plan.budget)} ·{' '}
                         {plan.items.reduce((s, i) => s + i.quantity, 0)} items · {plan.savedAt}
@@ -883,7 +883,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleLoadSavedPlan(plan)}
-                        className="rounded-lg bg-[#0B1228] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#1E293B]"
+                        className="rounded-lg bg-[#243B70] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#1b2d56]"
                       >
                         Load
                       </button>
@@ -907,7 +907,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
         <div className="space-y-6 lg:col-span-7">
           {/* Calm Non-Technical Fallback Notice + Retry Countdown */}
           {fallbackNotice && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cyan-200 bg-cyan-50/80 p-4 text-xs text-[#0B1228]">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cyan-200 bg-cyan-50/80 p-4 text-xs text-[#243B70]">
               <div className="flex items-center gap-2.5">
                 <Info className="h-4 w-4 shrink-0 text-cyan-700" />
                 <span className="leading-relaxed">{fallbackNotice}</span>
@@ -916,7 +916,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                 type="button"
                 disabled={loading || cooldownSeconds > 0}
                 onClick={() => handleGeneratePlan(undefined, true)}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-cyan-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#0B1228] transition-colors hover:bg-cyan-100 disabled:opacity-50"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-cyan-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#243B70] transition-colors hover:bg-cyan-100 disabled:opacity-50"
               >
                 <RotateCcw className="h-3.5 w-3.5 text-cyan-700" />
                 {cooldownSeconds > 0 ? `Retry AI (${cooldownSeconds}s)` : 'Retry AI'}
@@ -962,7 +962,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                   {aiResult.recommendations.length} in-budget matches
                 </span>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-[#0B1228]">{aiResult.summary}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#243B70]">{aiResult.summary}</p>
               {aiResult.tips.length > 0 && (
                 <ul className="mt-3 space-y-1 border-t border-slate-100 pt-2.5 text-xs text-slate-600">
                   {aiResult.tips.map((tip) => (
@@ -977,7 +977,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div>
-                <h2 className="font-display text-lg font-bold text-[#0B1228]">
+                <h2 className="font-display text-lg font-bold text-[#243B70]">
                   Active Shopping Plan ({summary.totalItemCount})
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -995,7 +995,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                         }
                       });
                     }}
-                    className="flex items-center gap-1.5 rounded-xl bg-[#0B1228] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1E293B]"
+                    className="flex items-center gap-1.5 rounded-xl bg-[#243B70] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1b2d56]"
                   >
                     <ShoppingBag className="h-3.5 w-3.5 text-cyan-300" />
                     Add All to Cart
@@ -1017,14 +1017,14 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
             {loading ? (
               <div className="flex min-h-[220px] flex-col items-center justify-center py-8 text-center">
                 <div className="h-8 w-8 animate-spin rounded-full border-2 border-violet-600 border-t-transparent" />
-                <p className="mt-3 font-display text-sm font-bold text-[#0B1228]">
+                <p className="mt-3 font-display text-sm font-bold text-[#243B70]">
                   Matching real MALLORA products to your budget...
                 </p>
               </div>
             ) : planItems.length === 0 ? (
               <div className="py-10 text-center">
                 <Wallet className="mx-auto h-9 w-9 text-slate-300" />
-                <p className="mt-3 font-display text-base font-bold text-[#0B1228]">
+                <p className="mt-3 font-display text-base font-bold text-[#243B70]">
                   Your shopping plan is empty
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
@@ -1062,7 +1062,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                           <button
                             type="button"
                             onClick={() => onSelectProduct(item.product)}
-                            className="mt-0.5 text-left font-display text-sm font-bold text-[#0B1228] hover:text-violet-700"
+                            className="mt-0.5 text-left font-display text-sm font-bold text-[#243B70] hover:text-violet-700"
                           >
                             {item.product.name}
                           </button>
@@ -1083,7 +1083,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
 
                       <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-2.5 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
                         <div className="text-left sm:text-right">
-                          <p className="font-mono-tabular text-sm font-bold text-[#0B1228]">
+                          <p className="font-mono-tabular text-sm font-bold text-[#243B70]">
                             {formatINR(lineTotal)}
                           </p>
                           {item.quantity > 1 && (
@@ -1102,7 +1102,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
-                          <span className="w-6 text-center font-mono-tabular text-xs font-bold text-[#0B1228]">
+                          <span className="w-6 text-center font-mono-tabular text-xs font-bold text-[#243B70]">
                             {item.quantity}
                           </span>
                           <button
@@ -1119,7 +1119,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                             onClick={() =>
                               onLocateStore(item.product.storeId, item.product.floor, item.product.id)
                             }
-                            className="ml-1 flex h-7 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-[11px] font-semibold text-[#0B1228] hover:border-cyan-500"
+                            className="ml-1 flex h-7 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-[11px] font-semibold text-[#243B70] hover:border-cyan-500"
                             title="Find in Mall"
                           >
                             <MapPin className="h-3 w-3 text-cyan-600" />
@@ -1171,12 +1171,12 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                         <span className="inline-block rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-900">
                           Alternative · Exceeds Budget
                         </span>
-                        <p className="mt-0.5 truncate text-xs font-bold text-[#0B1228]">
+                        <p className="mt-0.5 truncate text-xs font-bold text-[#243B70]">
                           {alt.product.name}
                         </p>
                         <p className="truncate text-[11px] text-slate-500">
                           {alt.product.storeName} · Floor {alt.product.floor} ·{' '}
-                          <span className="font-mono-tabular font-bold text-[#0B1228]">
+                          <span className="font-mono-tabular font-bold text-[#243B70]">
                             {formatINR(alt.product.price)}
                           </span>
                         </p>
@@ -1206,7 +1206,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 className="flex items-center gap-2 font-display text-base font-bold text-[#0B1228]">
+                  <h3 className="flex items-center gap-2 font-display text-base font-bold text-[#243B70]">
                     <ArrowRightLeft className="h-4 w-4 text-violet-600" />
                     {summary.isOverBudget
                       ? 'Cheaper Catalogue Alternatives to Fit Your Budget'
@@ -1238,12 +1238,12 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                           Save {formatINR(alt.savingsPerUnit)} vs {alt.targetProduct.name.slice(0, 22)}
                           ...
                         </p>
-                        <p className="mt-0.5 line-clamp-2 text-xs font-bold text-[#0B1228]">
+                        <p className="mt-0.5 line-clamp-2 text-xs font-bold text-[#243B70]">
                           {alt.alternative.name}
                         </p>
                         <p className="mt-0.5 text-[11px] text-slate-500">
                           {alt.alternative.storeName} · Floor {alt.alternative.floor} ·{' '}
-                          <span className="font-mono-tabular font-bold text-[#0B1228]">
+                          <span className="font-mono-tabular font-bold text-[#243B70]">
                             {formatINR(alt.alternative.price)}
                           </span>
                         </p>
@@ -1262,7 +1262,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                         onClick={() =>
                           swapWithCheaperAlternative(alt.targetProduct.id, alt.alternative)
                         }
-                        className="rounded-lg bg-[#0B1228] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#1E293B] whitespace-nowrap"
+                        className="rounded-lg bg-[#243B70] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#1b2d56] whitespace-nowrap"
                       >
                         Swap & Save
                       </button>
@@ -1277,7 +1277,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
               <div>
-                <h3 className="flex items-center gap-2 font-display text-base font-bold text-[#0B1228]">
+                <h3 className="flex items-center gap-2 font-display text-base font-bold text-[#243B70]">
                   <Layers className="h-4 w-4 text-cyan-600" />
                   Category-Wise Recommendations Within Budget
                 </h3>
@@ -1310,7 +1310,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                       onClick={() => setActiveCategoryTab(group.category)}
                       className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                         activeCategoryGroup?.category === group.category
-                          ? 'bg-[#0B1228] text-white'
+                          ? 'bg-[#243B70] text-white'
                           : 'border border-slate-200 bg-slate-50 text-slate-700 hover:border-violet-400'
                       }`}
                     >
@@ -1348,13 +1348,13 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                             <button
                               type="button"
                               onClick={() => onSelectProduct(prod)}
-                              className="truncate text-left text-xs font-bold text-[#0B1228] hover:text-violet-700"
+                              className="truncate text-left text-xs font-bold text-[#243B70] hover:text-violet-700"
                             >
                               {prod.name}
                             </button>
                             <p className="truncate text-[11px] text-slate-500">
                               {prod.storeName} · F{prod.floor} ·{' '}
-                              <span className="font-mono-tabular font-bold text-[#0B1228]">
+                              <span className="font-mono-tabular font-bold text-[#243B70]">
                                 {formatINR(prod.price)}
                               </span>
                             </p>
@@ -1368,7 +1368,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                               `Added from ${activeCategoryGroup.category} (${prod.storeName}, Floor ${prod.floor}).`
                             )
                           }
-                          className="flex shrink-0 items-center gap-1 rounded-lg bg-[#0B1228] px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#1E293B]"
+                          className="flex shrink-0 items-center gap-1 rounded-lg bg-[#243B70] px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#1b2d56]"
                         >
                           <Plus className="h-3.5 w-3.5 text-cyan-300" />
                           Add
@@ -1385,14 +1385,14 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
             <div className="flex flex-col justify-between gap-3 border-b border-slate-100 pb-4 sm:flex-row sm:items-center">
               <div>
-                <h3 className="font-display text-base font-bold text-[#0B1228]">
+                <h3 className="font-display text-base font-bold text-[#243B70]">
                   Add Products from MALLORA Catalogue
                 </h3>
                 <p className="text-xs text-slate-500">
                   Browse all 155 products across 42 stores to add directly to your budget plan.
                 </p>
               </div>
-              <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#0B1228]">
+              <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#243B70]">
                 <input
                   type="checkbox"
                   checked={withinRemainingOnly}
@@ -1411,14 +1411,14 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                   value={catalogSearch}
                   onChange={(e) => setCatalogSearch(e.target.value)}
                   placeholder="Search sneakers, perfume, watch, gift, store..."
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-xs text-[#0B1228] focus:border-violet-500 focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-xs text-[#243B70] focus:border-violet-500 focus:outline-none"
                 />
               </div>
               <select
                 value={catalogCategory}
                 onChange={(e) => setCatalogCategory(e.target.value)}
                 aria-label="Filter catalogue by category"
-                className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-[#0B1228] focus:border-violet-500 focus:outline-none"
+                className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-[#243B70] focus:border-violet-500 focus:outline-none"
               >
                 <option value="All">All Categories</option>
                 {ALL_PRODUCT_CATEGORIES.map((cat) => (
@@ -1464,13 +1464,13 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                           <button
                             type="button"
                             onClick={() => onSelectProduct(prod)}
-                            className="truncate text-left text-xs font-bold text-[#0B1228] hover:text-violet-700"
+                            className="truncate text-left text-xs font-bold text-[#243B70] hover:text-violet-700"
                           >
                             {prod.name}
                           </button>
                           <p className="truncate text-[11px] text-slate-500">
                             {prod.storeName} · F{prod.floor} ·{' '}
-                            <span className="font-mono-tabular font-bold text-[#0B1228]">
+                            <span className="font-mono-tabular font-bold text-[#243B70]">
                               {formatINR(prod.price)}
                             </span>
                           </p>
@@ -1480,7 +1480,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                       <button
                         type="button"
                         onClick={() => addProductToPlan(prod)}
-                        className="flex shrink-0 items-center gap-1 rounded-lg bg-[#0B1228] px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#1E293B]"
+                        className="flex shrink-0 items-center gap-1 rounded-lg bg-[#243B70] px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#1b2d56]"
                       >
                         <Plus className="h-3.5 w-3.5 text-cyan-300" />
                         {inPlan ? `Add (${inPlan.quantity})` : 'Add'}

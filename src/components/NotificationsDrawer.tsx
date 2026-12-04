@@ -35,38 +35,38 @@ export const NotificationsDrawer: React.FC<NotificationsDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs transition-opacity"
+      className="fixed inset-0 z-50 flex justify-end bg-[#243B70]/35 backdrop-blur-xs transition-opacity"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Customer Order Notifications"
     >
       <aside
-        className="flex h-full w-full max-w-md flex-col border-l border-slate-200 bg-white shadow-2xl"
+        className="flex h-full w-full max-w-md flex-col border-l border-[#B9C9FF] bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-white/10 bg-[#0B1228] px-6 py-4.5 text-white">
+        <div className="flex items-center justify-between border-b border-[#B9C9FF]/60 bg-gradient-to-r from-[#DDF3FF] via-[#DCD5FF] to-[#FFE0EC] px-6 py-4.5 text-[#243B70]">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-600 text-white font-bold">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#243B70] text-[#DDF3FF] font-bold">
               <Bell className="h-4 w-4" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="font-display text-base font-bold text-white">Order Notifications</h2>
+                <h2 className="font-display text-base font-extrabold text-[#243B70]">Order Notifications</h2>
                 {unreadCount > 0 && (
-                  <span className="rounded-full bg-cyan-400 px-2 py-0.2 font-mono-tabular text-[10px] font-extrabold text-slate-950">
+                  <span className="rounded-full bg-white/90 border border-[#B9C9FF] px-2 py-0.5 font-mono-tabular text-[10px] font-extrabold text-[#4F46E5]">
                     {unreadCount} new
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-slate-300">Live multi-store preparation alerts</p>
+              <p className="text-[11px] text-[#243B70]/75">Live multi-store preparation alerts</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#B9C9FF] bg-white/85 text-[#243B70] hover:bg-white"
             aria-label="Close notifications"
           >
             <X className="h-4 w-4" />
@@ -95,7 +95,7 @@ export const NotificationsDrawer: React.FC<NotificationsDrawerProps> = ({
           {notifications.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center p-6 text-slate-400">
               <Bell className="h-10 w-10 text-slate-300 mb-2" />
-              <p className="font-display text-sm font-bold text-[#0B1228]">No Notifications Yet</p>
+              <p className="font-display text-sm font-bold text-[#243B70]">No Notifications Yet</p>
               <p className="mt-1 text-xs text-slate-500">
                 You will receive alerts here when stores accept your orders or mark items ready for pickup.
               </p>
@@ -143,7 +143,7 @@ export const NotificationsDrawer: React.FC<NotificationsDrawerProps> = ({
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-1">
-                        <h4 className="font-display text-xs font-bold text-[#0B1228] line-clamp-1">
+                        <h4 className="font-display text-xs font-bold text-[#243B70] line-clamp-1">
                           {notif.title}
                         </h4>
                         {isUnread && (
@@ -154,7 +154,7 @@ export const NotificationsDrawer: React.FC<NotificationsDrawerProps> = ({
                         {notif.message}
                       </p>
                       {notif.pickupCode && (
-                        <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#0B1228] px-2.5 py-1 text-[11px] font-mono-tabular font-bold text-white">
+                        <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#243B70] px-2.5 py-1 text-[11px] font-mono-tabular font-bold text-white">
                           <span>Code: {notif.pickupCode}</span>
                         </div>
                       )}

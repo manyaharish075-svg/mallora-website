@@ -10,8 +10,8 @@
 
   html {
     font-family: var(--font-sans);
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: #ffffff;
+    color: #243b70;
     scroll-behavior: smooth;
   }
 
@@ -43,16 +43,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f4f7ff;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+  background: #b9c9ff;
+  border-radius: 6px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #8fa6ff;
 }
 
 @keyframes route-flow {

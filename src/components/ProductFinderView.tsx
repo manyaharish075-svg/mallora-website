@@ -216,13 +216,13 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
   return (
     <div className="space-y-6 pb-16 pt-2">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 md:flex-row md:items-end">
+      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[#B9C9FF]/70 bg-gradient-to-r from-[#DDF3FF]/75 via-[#F3F0FF]/80 to-[#FFE0EC]/75 p-6 shadow-xs md:flex-row md:items-center">
         <div>
-          <p className="text-xs font-semibold text-violet-700">
+          <p className="text-xs font-bold text-[#4F46E5]">
             MALLORA Demo Catalogue · {MALL_PRODUCTS.length} Products Across 19 Categories
           </p>
-          <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#0B1228] sm:text-3xl">
-            Product Finder & Visual AI Search
+          <h1 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-[#243B70] sm:text-3xl">
+            Product Finder &amp; Visual AI Search
           </h1>
         </div>
         <button
@@ -230,25 +230,25 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
           onClick={() => setVisualOpen((v) => !v)}
           className={`flex min-h-[42px] items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
             visualOpen
-              ? 'bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-sm'
-              : 'border border-violet-300 bg-violet-50 text-violet-800 hover:bg-violet-100'
+              ? 'bg-[#243B70] text-white shadow-sm'
+              : 'border border-[#B9C9FF] bg-white text-[#243B70] hover:bg-[#DCD5FF]/40'
           }`}
         >
-          <Camera className="h-4 w-4" />
+          <Camera className="h-4 w-4 text-[#4F46E5]" />
           {visualOpen ? 'Hide Visual AI Search' : 'Visual AI Photo Search'}
         </button>
       </div>
 
       {/* Store Filter Banner */}
       {activeStore && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cyan-300 bg-cyan-50 px-4 py-3 text-xs font-medium text-[#0B1228]">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#B9C9FF] bg-[#DDF3FF]/60 px-4 py-3 text-xs font-medium text-[#243B70]">
           <span>
             Showing demo catalogue from <strong>{activeStore.name}</strong> · Floor {activeStore.floor} ({activeStore.unit})
           </span>
           <button
             type="button"
             onClick={onClearInitialFilters}
-            className="flex items-center gap-1 font-bold text-cyan-800 hover:underline"
+            className="flex items-center gap-1 font-bold text-[#4F46E5] hover:underline"
           >
             <X className="h-3.5 w-3.5" /> Show all 42 stores
           </button>
@@ -257,11 +257,11 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
 
       {/* Visual AI Search Panel */}
       {visualOpen && (
-        <section className="rounded-2xl border border-violet-200 bg-gradient-to-br from-white via-violet-50/40 to-cyan-50/40 p-5 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+        <section className="rounded-3xl border border-[#B9C9FF] bg-gradient-to-br from-white via-[#DCD5FF]/35 to-[#DDF3FF]/45 p-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#B9C9FF]/50 pb-3">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-violet-600" />
-              <h2 className="font-display text-base font-bold text-[#0B1228]">
+              <Sparkles className="h-4 w-4 text-[#4F46E5]" />
+              <h2 className="font-display text-base font-bold text-[#243B70]">
                 Gemini Visual AI Product Finder
               </h2>
             </div>
@@ -273,7 +273,7 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
                   setVisualResult(null);
                   setVisualError(null);
                 }}
-                className="text-xs font-medium text-slate-500 hover:text-[#0B1228]"
+                className="text-xs font-semibold text-[#243B70]/65 hover:text-[#243B70]"
               >
                 Clear Photo
               </button>
@@ -301,7 +301,7 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') fileInputRef.current?.click();
                 }}
-                className="flex min-h-[170px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-violet-300 bg-white p-4 text-center transition-colors hover:border-cyan-500"
+                className="flex min-h-[170px] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#B9C9FF] bg-white p-4 text-center transition-colors hover:border-[#4F46E5]"
               >
                 {previewDataUrl ? (
                   <img
@@ -311,11 +311,11 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
                   />
                 ) : (
                   <>
-                    <Upload className="h-7 w-7 text-violet-600" />
-                    <p className="mt-2 text-xs font-semibold text-[#0B1228]">
+                    <Upload className="h-7 w-7 text-[#4F46E5]" />
+                    <p className="mt-2 text-xs font-bold text-[#243B70]">
                       Upload or drop any product image
                     </p>
-                    <p className="mt-0.5 text-[11px] text-slate-500">
+                    <p className="mt-0.5 text-[11px] text-[#243B70]/65">
                       Sneakers, watch, blazer, bag, headphones, or decor
                     </p>
                   </>
@@ -327,28 +327,28 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
                 value={visualNote}
                 onChange={(e) => setVisualNote(e.target.value)}
                 placeholder="Optional note: e.g., under ₹5,000 or matte navy"
-                className="h-9 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs text-[#0B1228] focus:border-violet-500 focus:outline-none"
+                className="h-9 w-full rounded-xl border border-[#B9C9FF] bg-white px-3 text-xs text-[#243B70] focus:border-[#4F46E5] focus:outline-none"
               />
 
               <div className="flex flex-wrap gap-1.5">
                 <button
                   type="button"
                   onClick={() => handleSampleImageSearch(GENERATED_IMAGES.sneakers, 'Slate grey suede sneakers')}
-                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:border-cyan-500"
+                  className="rounded-lg border border-[#B9C9FF]/70 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#243B70] hover:bg-[#DDF3FF]/50"
                 >
                   Try Sneakers Photo
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSampleImageSearch(GENERATED_IMAGES.bagsLuggage, 'Leather tote & cabin suitcase')}
-                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:border-cyan-500"
+                  className="rounded-lg border border-[#B9C9FF]/70 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#243B70] hover:bg-[#FFE0EC]/50"
                 >
                   Try Bags Photo
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSampleImageSearch(GENERATED_IMAGES.watch, 'Blue dial chronograph watch')}
-                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:border-cyan-500"
+                  className="rounded-lg border border-[#B9C9FF]/70 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#243B70] hover:bg-[#DCD5FF]/50"
                 >
                   Try Watch Photo
                 </button>
@@ -357,9 +357,9 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
 
             <div className="flex flex-col justify-center lg:col-span-7">
               {visualLoading && (
-                <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-                  <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-violet-600 border-t-transparent" />
-                  <p className="mt-3 text-xs font-semibold text-[#0B1228]">
+                <div className="rounded-xl border border-[#B9C9FF]/60 bg-white p-8 text-center">
+                  <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-[#4F46E5] border-t-transparent" />
+                  <p className="mt-3 text-xs font-semibold text-[#243B70]">
                     Gemini AI is matching visual features across {MALL_PRODUCTS.length} demo items...
                   </p>
                 </div>
@@ -379,19 +379,19 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
 
               {visualResult && (
                 <div className="space-y-3">
-                  <div className="rounded-xl border border-cyan-200 bg-white p-3.5">
-                    <p className="text-xs font-bold text-violet-700">
+                  <div className="rounded-xl border border-[#B9C9FF] bg-white p-3.5">
+                    <p className="text-xs font-bold text-[#4F46E5]">
                       Detected: {visualResult.detectedItem}
                     </p>
-                    <p className="mt-1 text-xs text-[#0B1228]">{visualResult.matchReason}</p>
-                    <p className="mt-0.5 text-[11px] text-slate-500">{visualResult.styleSummary}</p>
+                    <p className="mt-1 text-xs text-[#243B70]">{visualResult.matchReason}</p>
+                    <p className="mt-0.5 text-[11px] text-[#243B70]/65">{visualResult.styleSummary}</p>
                   </div>
 
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     {visualMatchedProducts.map((p) => (
                       <div
                         key={p.id}
-                        className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-2.5"
+                        className="flex items-center gap-3 rounded-xl border border-[#B9C9FF]/60 bg-white p-2.5"
                       >
                         <ProductVisual
                           image={p.image}
@@ -402,17 +402,17 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
                           className="h-14 w-14 shrink-0 rounded-lg"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[10px] font-medium text-slate-500">
+                          <p className="truncate text-[10px] font-medium text-[#243B70]/60">
                             {p.storeName} · Floor {p.floor}
                           </p>
                           <button
                             type="button"
                             onClick={() => onSelectProduct(p)}
-                            className="truncate text-left text-xs font-bold text-[#0B1228] hover:text-violet-700"
+                            className="truncate text-left text-xs font-bold text-[#243B70] hover:text-[#4F46E5]"
                           >
                             {p.name}
                           </button>
-                          <p className="font-mono-tabular text-xs font-bold text-cyan-700">
+                          <p className="font-mono-tabular text-xs font-bold text-[#4F46E5]">
                             {formatINR(p.price)}
                           </p>
                         </div>
@@ -423,7 +423,7 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
               )}
 
               {!visualLoading && !visualError && !visualResult && (
-                <div className="rounded-xl border border-slate-200 bg-white/80 p-8 text-center text-xs text-slate-500">
+                <div className="rounded-xl border border-[#B9C9FF]/60 bg-white/85 p-8 text-center text-xs text-[#243B70]/70">
                   Upload a product photograph or click one of the sample buttons on the left to find visually similar mall items.
                 </div>
               )}
@@ -433,27 +433,27 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
       )}
 
       {/* Search & Filter Controls */}
-      <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+      <section className="space-y-3 rounded-2xl border border-[#B9C9FF]/70 bg-white p-4 shadow-xs">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#243B70]/50" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search products, brands, stores, specs..."
-              className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 text-sm text-[#0B1228] placeholder:text-slate-400 focus:border-violet-500 focus:outline-none"
+              className="h-10 w-full rounded-xl border border-[#B9C9FF] bg-[#F5F9FF] pl-10 pr-4 text-sm text-[#243B70] placeholder:text-[#243B70]/45 focus:border-[#4F46E5] focus:outline-none"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2">
-              <SlidersHorizontal className="h-4 w-4 text-slate-400" />
+              <SlidersHorizontal className="h-4 w-4 text-[#4F46E5]" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
                 aria-label="Sort products"
-                className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-[#0B1228] focus:border-violet-500 focus:outline-none"
+                className="h-10 rounded-xl border border-[#B9C9FF] bg-[#F5F9FF] px-3 text-xs font-semibold text-[#243B70] focus:border-[#4F46E5] focus:outline-none"
               >
                 <option value="featured">Sort: Featured</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -462,16 +462,16 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
               </select>
             </div>
 
-            <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">
+            <div className="flex items-center gap-1 rounded-xl border border-[#B9C9FF]/70 bg-[#F5F9FF] p-1">
               {(['all', 1, 2, 3] as const).map((fl) => (
                 <button
                   key={String(fl)}
                   type="button"
                   onClick={() => setFloorFilter(fl)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                  className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
                     floorFilter === fl
-                      ? 'bg-[#0B1228] text-white'
-                      : 'text-slate-600 hover:text-[#0B1228]'
+                      ? 'bg-[#243B70] text-white'
+                      : 'text-[#243B70]/75 hover:text-[#243B70]'
                   }`}
                 >
                   {fl === 'all' ? 'All Floors' : `Floor ${fl}`}
@@ -482,7 +482,7 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
         </div>
 
         {/* 19 Categories Scrollable Pills */}
-        <div className="no-scrollbar flex gap-1.5 overflow-x-auto border-t border-slate-100 pt-3 pb-1">
+        <div className="no-scrollbar flex gap-1.5 overflow-x-auto border-t border-[#B9C9FF]/40 pt-3 pb-1">
           {(['All', ...ALL_PRODUCT_CATEGORIES] as const).map((cat) => (
             <button
               key={cat}
@@ -491,10 +491,10 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
                 setSelectedCategory(cat);
                 setPageSize(24);
               }}
-              className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 selectedCategory === cat
-                  ? 'bg-[#0B1228] text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  ? 'bg-gradient-to-r from-[#DDF3FF] via-[#DCD5FF] to-[#FFE0EC] border border-[#B9C9FF] text-[#243B70]'
+                  : 'bg-[#F5F9FF] text-[#243B70]/80 hover:bg-[#DDF3FF]/60'
               }`}
             >
               {cat}
@@ -503,18 +503,18 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
         </div>
 
         {/* Budget Bands & Count */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#B9C9FF]/40 pt-3">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 text-xs font-medium text-slate-500">Budget:</span>
+            <span className="mr-1 text-xs font-semibold text-[#243B70]/65">Budget:</span>
             {BUDGET_BANDS.map((band) => (
               <button
                 key={band.id}
                 type="button"
                 onClick={() => setBudgetBand(band.id)}
-                className={`rounded-lg px-3 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
+                className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors whitespace-nowrap ${
                   budgetBand === band.id
-                    ? 'bg-violet-600 text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    ? 'bg-[#243B70] text-white'
+                    : 'bg-[#F5F9FF] text-[#243B70]/80 hover:bg-[#DCD5FF]/50'
                 }`}
               >
                 {band.label}
@@ -522,7 +522,7 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
             ))}
           </div>
 
-          <span className="font-mono-tabular text-xs font-medium text-slate-500">
+          <span className="font-mono-tabular text-xs font-semibold text-[#243B70]/70">
             Showing {visibleProducts.length} of {filteredProducts.length} items
           </span>
         </div>
@@ -530,13 +530,13 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
 
       {/* Product Grid */}
       {filteredProducts.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center">
-          <p className="font-display text-lg font-bold text-[#0B1228]">No matching products found</p>
-          <p className="mt-1 text-sm text-slate-500">Try clearing your search or widening your budget filter.</p>
+        <div className="rounded-2xl border border-[#B9C9FF]/70 bg-white p-12 text-center">
+          <p className="font-display text-lg font-bold text-[#243B70]">No matching products found</p>
+          <p className="mt-1 text-sm text-[#243B70]/70">Try clearing your search or widening your budget filter.</p>
           <button
             type="button"
             onClick={resetAllFilters}
-            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#0B1228] px-4 py-2 text-xs font-semibold text-white"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#243B70] px-4 py-2 text-xs font-semibold text-white"
           >
             <RotateCcw className="h-3.5 w-3.5" /> Reset Filters
           </button>
@@ -564,7 +564,7 @@ export const ProductFinderView: React.FC<ProductFinderViewProps> = ({
               <button
                 type="button"
                 onClick={() => setPageSize((s) => s + 24)}
-                className="rounded-xl border border-slate-300 bg-white px-6 py-2.5 text-xs font-bold text-[#0B1228] shadow-xs hover:border-[#0B1228]"
+                className="rounded-xl border border-[#B9C9FF] bg-white px-6 py-2.5 text-xs font-bold text-[#243B70] shadow-xs hover:bg-[#DDF3FF]/50"
               >
                 Load More Products ({filteredProducts.length - visibleProducts.length} remaining)
               </button>

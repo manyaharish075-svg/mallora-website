@@ -254,28 +254,28 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
   return (
     <div className="mx-auto max-w-5xl space-y-8 pb-20 pt-2">
       {/* Header Bar */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl bg-[#0B1228] p-6 text-white sm:flex-row sm:items-center sm:p-7">
+      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[#B9C9FF]/70 bg-gradient-to-br from-[#DDF3FF] via-[#F3F0FF] to-[#FFE0EC] p-6 text-[#243B70] shadow-xs sm:flex-row sm:items-center sm:p-7">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onBackToCart}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-300 hover:bg-white/15 hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#B9C9FF] bg-white/90 text-[#243B70] hover:bg-white"
             aria-label="Back to Cart"
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
           <div>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-white">
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-[#243B70]">
               MALLORA Express Checkout
             </h1>
-            <p className="text-xs text-slate-300">
+            <p className="text-xs text-[#243B70]/75">
               Multi-Store Order Verification · In-Mall Pickup or City Express Delivery
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <span className="flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3.5 py-2 text-xs font-semibold text-cyan-200">
-            <ShieldCheck className="h-4 w-4 text-cyan-400" />
+          <span className="flex items-center gap-1.5 rounded-xl border border-[#B9C9FF] bg-white/90 px-3.5 py-2 text-xs font-bold text-[#243B70]">
+            <ShieldCheck className="h-4 w-4 text-[#4F46E5]" />
             Verified Store Handoff
           </span>
         </div>
@@ -293,44 +293,44 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
         <div className="space-y-6 lg:col-span-7">
           {/* Section 1: Customer Contact Details */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-            <h2 className="flex items-center gap-2 font-display text-base font-bold text-[#0B1228] border-b border-slate-100 pb-3">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0B1228] text-xs font-bold text-white">
+            <h2 className="flex items-center gap-2 font-display text-base font-bold text-[#243B70] border-b border-slate-100 pb-3">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#243B70] text-xs font-bold text-white">
                 1
               </span>
               Customer Contact & Identity
             </h2>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-bold text-[#0B1228]">Full Name *</label>
+                <label className="block text-xs font-bold text-[#243B70]">Full Name *</label>
                 <input
                   type="text"
                   required
                   value={customer.name}
                   onChange={(e) => setCustomer({ ...customer, name: e.target.value })}
                   placeholder="e.g. Aditi Sharma"
-                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs text-[#0B1228] focus:border-violet-500 focus:outline-none"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs text-[#243B70] focus:border-violet-500 focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#0B1228]">Phone Number *</label>
+                <label className="block text-xs font-bold text-[#243B70]">Phone Number *</label>
                 <input
                   type="tel"
                   required
                   value={customer.phone}
                   onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
                   placeholder="10-digit mobile number"
-                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs text-[#0B1228] focus:border-violet-500 focus:outline-none font-mono-tabular"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs text-[#243B70] focus:border-violet-500 focus:outline-none font-mono-tabular"
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-xs font-bold text-[#0B1228]">Email Address *</label>
+                <label className="block text-xs font-bold text-[#243B70]">Email Address *</label>
                 <input
                   type="email"
                   required
                   value={customer.email}
                   onChange={(e) => setCustomer({ ...customer, email: e.target.value })}
                   placeholder="name@example.com"
-                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs text-[#0B1228] focus:border-violet-500 focus:outline-none"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs text-[#243B70] focus:border-violet-500 focus:outline-none"
                 />
                 <p className="mt-1 text-[11px] text-slate-500">
                   Pickup confirmation codes and order invoices will be sent to this email.
@@ -341,8 +341,8 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
 
           {/* Section 2: Fulfilment Selection */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-            <h2 className="flex items-center gap-2 font-display text-base font-bold text-[#0B1228] border-b border-slate-100 pb-3">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0B1228] text-xs font-bold text-white">
+            <h2 className="flex items-center gap-2 font-display text-base font-bold text-[#243B70] border-b border-slate-100 pb-3">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#243B70] text-xs font-bold text-white">
                 2
               </span>
               Fulfilment Method
@@ -357,7 +357,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-2 text-xs font-bold text-[#0B1228]">
+                    <span className="flex items-center gap-2 text-xs font-bold text-[#243B70]">
                       <StoreIcon className="h-4 w-4 text-violet-700" />
                       In-Mall Store Pickup
                     </span>
@@ -387,11 +387,11 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-2 text-xs font-bold text-[#0B1228]">
+                    <span className="flex items-center gap-2 text-xs font-bold text-[#243B70]">
                       <Building className="h-4 w-4 text-cyan-600" />
                       City Express Delivery
                     </span>
-                    <span className="font-mono-tabular text-xs font-bold text-[#0B1228]">₹99</span>
+                    <span className="font-mono-tabular text-xs font-bold text-[#243B70]">₹99</span>
                   </div>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                     Same-day direct delivery from the mall stores to your city address.
@@ -410,7 +410,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
             {/* Address fields if home delivery */}
             {fulfilmentType === 'HOME_DELIVERY' && (
               <div className="mt-4 space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-                <h4 className="text-xs font-bold text-[#0B1228]">Delivery Street Address</h4>
+                <h4 className="text-xs font-bold text-[#243B70]">Delivery Street Address</h4>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="sm:col-span-2">
                     <input
@@ -424,7 +424,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                           address: { ...customer.address!, street: e.target.value },
                         })
                       }
-                      className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs text-[#0B1228] focus:border-violet-500 focus:outline-none"
+                      className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs text-[#243B70] focus:border-violet-500 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -439,7 +439,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                           address: { ...customer.address!, area: e.target.value },
                         })
                       }
-                      className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs text-[#0B1228] focus:border-violet-500 focus:outline-none"
+                      className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs text-[#243B70] focus:border-violet-500 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -454,7 +454,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                           address: { ...customer.address!, pincode: e.target.value },
                         })
                       }
-                      className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs text-[#0B1228] focus:border-violet-500 focus:outline-none font-mono-tabular"
+                      className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs text-[#243B70] focus:border-violet-500 focus:outline-none font-mono-tabular"
                     />
                   </div>
                 </div>
@@ -465,8 +465,8 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
           {/* Section 3: Store Pickup Locations Breakdown */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h2 className="flex items-center gap-2 font-display text-base font-bold text-[#0B1228]">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0B1228] text-xs font-bold text-white">
+              <h2 className="flex items-center gap-2 font-display text-base font-bold text-[#243B70]">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#243B70] text-xs font-bold text-white">
                   3
                 </span>
                 Store-Wise Pickup Desks ({storeGroups.length} Stores)
@@ -486,7 +486,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                       <StoreIcon className="h-3.5 w-3.5" />
                     </div>
                     <div className="min-w-0">
-                      <h4 className="truncate font-display text-xs font-bold text-[#0B1228]">
+                      <h4 className="truncate font-display text-xs font-bold text-[#243B70]">
                         {g.storeName}
                       </h4>
                       <p className="flex items-center gap-1 text-[11px] text-slate-500">
@@ -512,8 +512,8 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
 
           {/* Section 4: Payment Method Selection */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-            <h2 className="flex items-center gap-2 font-display text-base font-bold text-[#0B1228] border-b border-slate-100 pb-3">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0B1228] text-xs font-bold text-white">
+            <h2 className="flex items-center gap-2 font-display text-base font-bold text-[#243B70] border-b border-slate-100 pb-3">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#243B70] text-xs font-bold text-white">
                 4
               </span>
               Payment Method
@@ -548,7 +548,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                 />
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-xs font-bold text-[#0B1228]">
+                    <span className="font-display text-xs font-bold text-[#243B70]">
                       Pay at Store Pickup Counter (Cash / UPI / Card)
                     </span>
                     <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
@@ -578,7 +578,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                 />
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-xs font-bold text-[#0B1228]">
+                    <span className="font-display text-xs font-bold text-[#243B70]">
                       Pay Online via Razorpay / UPI / NetBanking / Cards
                     </span>
                     <span className="font-mono-tabular text-[10px] font-bold text-slate-500">
@@ -599,7 +599,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
         {/* Right Column: Order Summary, Coupon & Submit Button */}
         <div className="space-y-6 lg:col-span-5">
           <div className="sticky top-20 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5">
-            <h3 className="font-display text-base font-bold text-[#0B1228] border-b border-slate-100 pb-3">
+            <h3 className="font-display text-base font-bold text-[#243B70] border-b border-slate-100 pb-3">
               Order Summary ({totalItemCount} items)
             </h3>
 
@@ -617,13 +617,13 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                       className="h-10 w-10 shrink-0 rounded-lg border border-slate-100"
                     />
                     <div className="min-w-0">
-                      <p className="truncate font-semibold text-[#0B1228]">{i.product.name}</p>
+                      <p className="truncate font-semibold text-[#243B70]">{i.product.name}</p>
                       <p className="text-[11px] text-slate-500">
                         Qty: {i.quantity} · {i.product.storeName}
                       </p>
                     </div>
                   </div>
-                  <span className="font-mono-tabular font-bold text-[#0B1228] shrink-0">
+                  <span className="font-mono-tabular font-bold text-[#243B70] shrink-0">
                     {formatINR(i.product.price * i.quantity)}
                   </span>
                 </div>
@@ -632,19 +632,19 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
 
             {/* Coupon Code Input */}
             <div className="border-t border-slate-100 pt-3">
-              <label className="block text-xs font-bold text-[#0B1228] mb-1.5">Have a Mall Coupon?</label>
+              <label className="block text-xs font-bold text-[#243B70] mb-1.5">Have a Mall Coupon?</label>
               <div className="flex gap-2">
                 <input
                   type="text"
                   value={promoCodeInput}
                   onChange={(e) => setPromoCodeInput(e.target.value)}
                   placeholder="e.g. TITAN10, CROMA3K"
-                  className="h-9 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-[#0B1228] uppercase focus:border-violet-500 focus:outline-none"
+                  className="h-9 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-[#243B70] uppercase focus:border-violet-500 focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={handleApplyCoupon}
-                  className="h-9 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-[#0B1228] hover:border-violet-400"
+                  className="h-9 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-[#243B70] hover:border-violet-400"
                 >
                   Apply
                 </button>
@@ -657,7 +657,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
             <div className="space-y-1.5 border-t border-slate-100 pt-3 text-xs">
               <div className="flex justify-between text-slate-600">
                 <span>Subtotal ({totalItemCount} items)</span>
-                <span className="font-mono-tabular font-medium text-[#0B1228]">{formatINR(rawSubtotal)}</span>
+                <span className="font-mono-tabular font-medium text-[#243B70]">{formatINR(rawSubtotal)}</span>
               </div>
               {promoDiscount > 0 && (
                 <div className="flex justify-between text-emerald-700 font-semibold">
@@ -667,11 +667,11 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
               )}
               <div className="flex justify-between text-slate-600">
                 <span>Fulfilment Fee ({fulfilmentType === 'STORE_PICKUP' ? 'Store Pickup' : 'City Express'})</span>
-                <span className="font-mono-tabular font-medium text-[#0B1228]">
+                <span className="font-mono-tabular font-medium text-[#243B70]">
                   {deliveryFee === 0 ? 'FREE' : formatINR(deliveryFee)}
                 </span>
               </div>
-              <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-[#0B1228]">
+              <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-[#243B70]">
                 <span>Total Payable</span>
                 <span className="font-mono-tabular text-lg text-violet-950">{formatINR(finalPayable)}</span>
               </div>

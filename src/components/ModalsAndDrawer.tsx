@@ -70,26 +70,26 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#243B70]/35 p-4 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="pdp-title"
     >
       <div
-        className="relative grid max-h-[92vh] w-full max-w-4xl grid-cols-1 overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl md:grid-cols-2"
+        className="relative grid max-h-[92vh] w-full max-w-4xl grid-cols-1 overflow-y-auto rounded-3xl border border-[#B9C9FF] bg-white shadow-2xl md:grid-cols-2"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white/90 text-slate-600 transition-colors hover:bg-slate-100 hover:text-[#0B1228]"
+          className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-lg border border-[#B9C9FF]/70 bg-white/95 text-[#243B70] transition-colors hover:bg-[#DDF3FF]"
           aria-label="Close product details"
         >
           <X className="h-4 w-4" />
         </button>
 
         {/* Left: Product Visual & Quick Actions */}
-        <div className="flex flex-col justify-between bg-[#F8FAFC] p-6">
+        <div className="flex flex-col justify-between bg-gradient-to-br from-[#F5F9FF] via-[#F9F6FF] to-[#FFF5F9] p-6">
           <div>
             <ProductVisual
               image={product.image}
@@ -97,7 +97,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               colorHex={product.colorHex}
               secondaryHex={product.secondaryHex}
               alt={product.name}
-              className="aspect-[4/3] w-full rounded-xl border border-slate-200"
+              className="aspect-[4/3] w-full rounded-2xl border border-[#B9C9FF]/60 bg-white"
             />
             <div className="mt-4 flex items-center justify-between gap-2">
               <button
@@ -131,7 +131,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             <span>
               {product.storeName} · Floor {product.floor} · {product.storeLocation}
             </span>
-            <span className="flex items-center gap-1 font-mono-tabular font-semibold text-[#0B1228]">
+            <span className="flex items-center gap-1 font-mono-tabular font-semibold text-[#243B70]">
               <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
               {product.rating.toFixed(1)} ({product.reviewCount})
             </span>
@@ -144,12 +144,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             <p className="text-xs font-semibold text-violet-700">
               {product.brand} · {product.category}
             </p>
-            <h2 id="pdp-title" className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#0B1228]">
+            <h2 id="pdp-title" className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#243B70]">
               {product.name}
             </h2>
 
             <div className="mt-3 flex items-baseline gap-3">
-              <span className="font-mono-tabular text-2xl font-bold text-[#0B1228]">
+              <span className="font-mono-tabular text-2xl font-bold text-[#243B70]">
                 {formatINR(product.price)}
               </span>
               {product.originalPrice && (
@@ -168,7 +168,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
             {/* Variant Selector */}
             <div className="mt-5">
-              <span className="block text-xs font-semibold text-[#0B1228]">Select Option</span>
+              <span className="block text-xs font-semibold text-[#243B70]">Select Option</span>
               <div className="mt-2 flex flex-wrap gap-2">
                 {product.variants.map((variant) => {
                   const selected = variant === activeVariant;
@@ -179,7 +179,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       onClick={() => setSelectedVariant(variant)}
                       className={`min-h-[38px] rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                         selected
-                          ? 'border-[#0B1228] bg-[#0B1228] text-white'
+                          ? 'border-[#243B70] bg-[#243B70] text-white'
                           : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-400'
                       }`}
                     >
@@ -192,7 +192,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
             {/* Key Specs */}
             <div className="mt-5 border-t border-slate-100 pt-4">
-              <span className="block text-xs font-semibold text-[#0B1228]">Key Details</span>
+              <span className="block text-xs font-semibold text-[#243B70]">Key Details</span>
               <ul className="mt-2 grid grid-cols-1 gap-1.5 text-xs text-slate-600 sm:grid-cols-2">
                 {product.specs.map((spec) => (
                   <li key={spec} className="flex items-center gap-2">
@@ -220,7 +220,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         setListFeedback(list.name);
                         setTimeout(() => setListFeedback(null), 1500);
                       }}
-                      className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-[#0B1228] hover:border-violet-400"
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-[#243B70] hover:border-violet-400"
                     >
                       + {list.name}
                     </button>
@@ -239,7 +239,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             <button
               type="button"
               onClick={handleAdd}
-              className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#0B1228] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1E293B] whitespace-nowrap"
+              className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#243B70] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1b2d56] whitespace-nowrap"
             >
               {addedFeedback ? (
                 <Check className="h-4 w-4 text-emerald-400" />
@@ -254,7 +254,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 onClose();
                 onLocateStore(product.storeId, product.floor, product.id);
               }}
-              className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-[#0B1228] transition-colors hover:border-cyan-500 whitespace-nowrap shrink-0"
+              className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-[#243B70] transition-colors hover:border-cyan-500 whitespace-nowrap shrink-0"
             >
               <MapPin className="h-4 w-4 text-cyan-600" />
               View Store (F{product.floor})
@@ -354,33 +354,33 @@ export const ShoppingBagDrawer: React.FC<ShoppingBagDrawerProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex justify-end bg-[#243B70]/35 backdrop-blur-sm" onClick={onClose}>
       <aside
-        className="flex h-full w-full max-w-md flex-col border-l border-slate-200 bg-white shadow-2xl"
+        className="flex h-full w-full max-w-md flex-col border-l border-[#B9C9FF] bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
         aria-label="MALLORA Shopping Cart"
       >
-        <div className="flex items-center justify-between bg-[#0B1228] px-6 py-5 text-white">
+        <div className="flex items-center justify-between border-b border-[#B9C9FF]/60 bg-gradient-to-r from-[#DDF3FF] via-[#F3F0FF] to-[#FFE0EC] px-6 py-5 text-[#243B70]">
           <div>
-            <h2 className="font-display text-lg font-bold">MALLORA Shopping Cart</h2>
-            <p className="text-xs text-slate-300">Demo express in-mall pickup reservation</p>
+            <h2 className="font-display text-lg font-extrabold text-[#243B70]">MALLORA Shopping Cart</h2>
+            <p className="text-xs text-[#243B70]/75">Demo express in-mall pickup reservation</p>
           </div>
           <button
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#B9C9FF] bg-white/85 text-[#243B70] hover:bg-white"
             aria-label="Close cart"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto bg-[#F8FAFC] px-6 py-5">
+        <div className="flex-1 overflow-y-auto bg-[#F8FAFF] px-6 py-5">
           {orderConfirmedId ? (
             <div className="rounded-2xl border border-emerald-200 bg-white p-6 text-center shadow-xs">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
                 <Check className="h-6 w-6" />
               </div>
-              <h3 className="mt-4 font-display text-lg font-bold text-[#0B1228]">
+              <h3 className="mt-4 font-display text-lg font-bold text-[#243B70]">
                 Demo Reservation #{orderConfirmedId} Confirmed
               </h3>
               <p className="mt-2 text-sm text-slate-600">
@@ -392,7 +392,7 @@ export const ShoppingBagDrawer: React.FC<ShoppingBagDrawerProps> = ({
                   setOrderConfirmedId(null);
                   onClose();
                 }}
-                className="mt-6 w-full rounded-xl bg-[#0B1228] px-4 py-2.5 text-sm font-semibold text-white"
+                className="mt-6 w-full rounded-xl bg-[#243B70] px-4 py-2.5 text-sm font-semibold text-white"
               >
                 Continue Shopping
               </button>
@@ -400,7 +400,7 @@ export const ShoppingBagDrawer: React.FC<ShoppingBagDrawerProps> = ({
           ) : items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
               <ShoppingBag className="h-10 w-10 text-slate-300" />
-              <p className="mt-4 font-display text-base font-bold text-[#0B1228]">Your cart is empty</p>
+              <p className="mt-4 font-display text-base font-bold text-[#243B70]">Your cart is empty</p>
               <p className="mt-1 text-sm text-slate-500">
                 Explore 155+ products across 42 stores or ask MALLORA AI for picks.
               </p>
@@ -423,7 +423,7 @@ export const ShoppingBagDrawer: React.FC<ShoppingBagDrawerProps> = ({
                   <div className="flex min-w-0 flex-1 flex-col justify-between">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <h3 className="truncate text-sm font-bold text-[#0B1228]">{item.product.name}</h3>
+                        <h3 className="truncate text-sm font-bold text-[#243B70]">{item.product.name}</h3>
                         <p className="text-xs text-slate-500">
                           {item.variant} · {item.product.storeName} (F{item.product.floor})
                         </p>
@@ -445,7 +445,7 @@ export const ShoppingBagDrawer: React.FC<ShoppingBagDrawerProps> = ({
                         >
                           <Minus className="h-3.5 w-3.5" />
                         </button>
-                        <span className="w-5 text-center font-mono-tabular text-xs font-bold text-[#0B1228]">
+                        <span className="w-5 text-center font-mono-tabular text-xs font-bold text-[#243B70]">
                           {item.quantity}
                         </span>
                         <button
@@ -465,7 +465,7 @@ export const ShoppingBagDrawer: React.FC<ShoppingBagDrawerProps> = ({
                           Map
                         </button>
                       </div>
-                      <span className="font-mono-tabular text-sm font-bold text-[#0B1228]">
+                      <span className="font-mono-tabular text-sm font-bold text-[#243B70]">
                         {formatINR(item.product.price * item.quantity)}
                       </span>
                     </div>
@@ -486,12 +486,12 @@ export const ShoppingBagDrawer: React.FC<ShoppingBagDrawerProps> = ({
                   value={promoInput}
                   onChange={(e) => setPromoInput(e.target.value)}
                   placeholder="Promo code (e.g. NIKE15, CROMA3K, DESK20)"
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-xs text-[#0B1228] placeholder:text-slate-400 focus:border-violet-500 focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-xs text-[#243B70] placeholder:text-slate-400 focus:border-violet-500 focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
-                className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-4 text-xs font-semibold text-[#0B1228] hover:border-violet-400 whitespace-nowrap"
+                className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-4 text-xs font-semibold text-[#243B70] hover:border-violet-400 whitespace-nowrap"
               >
                 Apply
               </button>
@@ -506,7 +506,7 @@ export const ShoppingBagDrawer: React.FC<ShoppingBagDrawerProps> = ({
             <div className="mt-4 space-y-1.5 text-sm">
               <div className="flex justify-between text-slate-500">
                 <span>Subtotal ({totalCount} items)</span>
-                <span className="font-mono-tabular font-medium text-[#0B1228]">{formatINR(subtotal)}</span>
+                <span className="font-mono-tabular font-medium text-[#243B70]">{formatINR(subtotal)}</span>
               </div>
               {discount > 0 && (
                 <div className="flex justify-between text-emerald-700">
@@ -514,7 +514,7 @@ export const ShoppingBagDrawer: React.FC<ShoppingBagDrawerProps> = ({
                   <span className="font-mono-tabular font-semibold">-{formatINR(discount)}</span>
                 </div>
               )}
-              <div className="flex justify-between border-t border-slate-100 pt-2 text-base font-bold text-[#0B1228]">
+              <div className="flex justify-between border-t border-slate-100 pt-2 text-base font-bold text-[#243B70]">
                 <span>Demo Total</span>
                 <span className="font-mono-tabular">{formatINR(finalTotal)}</span>
               </div>

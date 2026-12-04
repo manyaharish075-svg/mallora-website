@@ -31,6 +31,7 @@ import {
 } from '../data/mallData';
 import { MALL_PRODUCTS, Product } from '../data/productsData';
 import { ProductVisual } from './ProductVisual';
+import { StoreBrandLogo } from './BrandLogo';
 
 interface MallMapViewProps {
   focusedStoreId?: string | null;
@@ -391,6 +392,16 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
         setActiveFloor(store.floor);
         setSelectedStoreId(store.id);
         setDestinationId(store.id);
+      } else {
+        const amenity = MAP_AMENITIES.find((a) => a.id === focusedStoreId);
+        if (amenity) {
+          if (amenity.floor !== 'all') {
+            setActiveFloor(amenity.floor);
+          } else if (focusedFloor) {
+            setActiveFloor(focusedFloor);
+          }
+          setDestinationId(amenity.id);
+        }
       }
     } else if (focusedFloor) {
       setActiveFloor(focusedFloor);
@@ -688,15 +699,15 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
       }
     >
       {/* Top Header + Stacked Floor Switcher */}
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 lg:flex-row lg:items-end">
+      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[#B9C9FF]/70 bg-gradient-to-r from-[#DDF3FF] via-[#F3F0FF] to-[#FFE0EC] p-5 shadow-xs lg:flex-row lg:items-end">
         <div>
-          <p className="text-xs font-semibold text-violet-700">
+          <p className="inline-block rounded-full bg-white/90 px-3 py-0.5 text-xs font-bold text-[#3B267D] border border-[#C6BAFF]">
             MALLORA 2.5D Indoor Wayfinding · Demo Blueprint
           </p>
-          <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#0B1228] sm:text-3xl">
+          <h1 className="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-[#243B70] sm:text-3xl">
             Interactive Isometric Mall Navigation
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[#243B70]/80">
             Explore 42 stores across Levels F1–F3, inspect storefronts, and preview multi-floor walking routes.
           </p>
         </div>
@@ -704,7 +715,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Interactive Floor Selector (F1, F2, F3 matching dataset) */}
           <div
-            className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xs"
+            className="flex items-center gap-1.5 rounded-2xl border border-[#C6BAFF] bg-white/95 p-1.5 shadow-xs"
             role="tablist"
             aria-label="Mall Floor Selector"
           >
@@ -720,17 +731,17 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveFloor(fl)}
-                  className={`flex items-center gap-2 rounded-lg px-3.5 py-2 text-left transition-all whitespace-nowrap ${
+                  className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-left transition-all whitespace-nowrap ${
                     isActive
-                      ? 'bg-[#0B1228] text-white shadow-sm'
+                      ? 'bg-[#243B70] text-white shadow-sm'
                       : hasRouteLeg
-                      ? 'bg-cyan-50 text-cyan-900 ring-1 ring-cyan-400'
-                      : 'text-slate-700 hover:bg-slate-100 hover:text-[#0B1228]'
+                      ? 'bg-[#DDF3FF] text-[#164E8A] ring-1 ring-[#6CC4FA]'
+                      : 'text-[#243B70] hover:bg-[#F3F0FF]'
                   }`}
                 >
                   <span
                     className={`font-mono-tabular text-xs font-bold ${
-                      isActive ? 'text-cyan-300' : 'text-violet-700'
+                      isActive ? 'text-[#DDF3FF]' : 'text-[#4F46E5]'
                     }`}
                   >
                     {meta.code}
@@ -744,17 +755,17 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
           <button
             type="button"
             onClick={() => setIsFullscreen((f) => !f)}
-            className="flex h-[42px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-[#0B1228] shadow-xs hover:border-violet-400 whitespace-nowrap"
+            className="flex h-[42px] items-center gap-1.5 rounded-2xl border border-[#C6BAFF] bg-white/95 px-3.5 text-xs font-bold text-[#243B70] shadow-xs hover:bg-[#DCD5FF] whitespace-nowrap"
             aria-label={isFullscreen ? 'Exit fullscreen map' : 'Open fullscreen map'}
           >
             {isFullscreen ? (
               <>
-                <Minimize2 className="h-4 w-4 text-violet-700" />
+                <Minimize2 className="h-4 w-4 text-[#4F46E5]" />
                 <span>Exit Fullscreen</span>
               </>
             ) : (
               <>
-                <Maximize2 className="h-4 w-4 text-violet-700" />
+                <Maximize2 className="h-4 w-4 text-[#4F46E5]" />
                 <span>Fullscreen</span>
               </>
             )}
@@ -778,7 +789,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
               <p className="text-[11px] font-bold text-violet-700">
                 Finding Product in Mall · Floor {focusedProduct.floor}
               </p>
-              <p className="text-xs font-bold text-[#0B1228]">
+              <p className="text-xs font-bold text-[#243B70]">
                 {focusedProduct.name} ({formatINR(focusedProduct.price)}) — Available at{' '}
                 <span className="text-cyan-800">{focusedProduct.storeName}</span>
               </p>
@@ -788,7 +799,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
             <button
               type="button"
               onClick={onClearFocusedProduct}
-              className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-[#0B1228]"
+              className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-[#243B70]"
             >
               <X className="h-3.5 w-3.5" /> Dismiss
             </button>
@@ -806,12 +817,12 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
               value={storeSearch}
               onChange={(e) => setStoreSearch(e.target.value)}
               placeholder="Search any of 42 stores, unit code (F2-205), or category..."
-              className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 text-xs font-medium text-[#0B1228] placeholder:text-slate-400 focus:border-violet-500 focus:outline-none"
+              className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 text-xs font-medium text-[#243B70] placeholder:text-slate-400 focus:border-violet-500 focus:outline-none"
             />
           </div>
 
           <div className="flex items-center gap-2 text-xs text-slate-500">
-            <span className="font-mono-tabular font-semibold text-[#0B1228]">
+            <span className="font-mono-tabular font-semibold text-[#243B70]">
               {filteredDirectory.length}/{MALL_STORES.length} stores
             </span>
             {hasActiveFilter && (
@@ -829,16 +840,16 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
           </div>
         </div>
 
-        <div className="no-scrollbar flex gap-1.5 overflow-x-auto border-t border-slate-100 pt-2.5 pb-0.5">
+        <div className="no-scrollbar flex gap-1.5 overflow-x-auto border-t border-[#EEF2FF] pt-2.5 pb-0.5">
           {SECTORS.map((sec) => (
             <button
               key={sec}
               type="button"
               onClick={() => setSectorFilter(sec)}
-              className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+              className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
                 sectorFilter === sec
-                  ? 'bg-[#0B1228] text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  ? 'bg-[#243B70] text-white shadow-2xs'
+                  : 'bg-[#F0F9FF] text-[#243B70] hover:bg-[#DDF3FF]'
               }`}
             >
               {sec}
@@ -851,11 +862,11 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-8">
           {/* Smart Multi-Floor Route Planner & Live GPS Navigation */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
+          <div className="rounded-2xl border border-[#B9C9FF] bg-white p-4 shadow-xs sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#0B1228]">
-                <Navigation className="h-4 w-4 text-violet-600" />
-                <span>Live Indoor Wayfinding & GPS Navigation</span>
+              <div className="flex items-center gap-2 text-xs font-bold text-[#243B70]">
+                <Navigation className="h-4 w-4 text-[#4F46E5]" />
+                <span>Live Indoor Wayfinding &amp; GPS Navigation</span>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -864,12 +875,12 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                   onClick={isLiveGpsActive ? stopLiveGps : startLiveGps}
                   className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors ${
                     isLiveGpsActive
-                      ? 'bg-emerald-600 text-white animate-pulse'
-                      : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                      ? 'bg-[#0F5D42] text-white'
+                      : 'border border-[#9EE7C6] bg-[#EEFCF5] text-[#0F5D42] hover:bg-[#D7F7E8]'
                   }`}
                 >
-                  <MapPin className="h-3.5 w-3.5 text-cyan-300" />
-                  <span>{isLiveGpsActive ? 'Live GPS Active' : '📍 Use Live GPS'}</span>
+                  <MapPin className="h-3.5 w-3.5" />
+                  <span>{isLiveGpsActive ? 'Live GPS Active' : 'Use Live GPS'}</span>
                 </button>
 
                 {routePlan && !isNavigatingHUDActive && (
@@ -879,7 +890,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                       setIsNavigatingHUDActive(true);
                       setNavStatus('navigating');
                     }}
-                    className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 px-3.5 py-1.5 text-xs font-bold text-slate-950 shadow-md hover:opacity-95"
+                    className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#6366F1] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm hover:opacity-95"
                   >
                     <span>▶ Start Navigation</span>
                   </button>
@@ -890,14 +901,14 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setNavStatus(navStatus === 'navigating' ? 'paused' : 'navigating')}
-                      className="rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs font-bold text-amber-900"
+                      className="rounded-xl border border-[#F7DA82] bg-[#FFF0C2] px-2.5 py-1.5 text-xs font-bold text-[#7A4B00]"
                     >
                       {navStatus === 'navigating' ? '⏸ Pause' : '▶ Resume'}
                     </button>
                     <button
                       type="button"
                       onClick={() => setIsNavigatingHUDActive(false)}
-                      className="rounded-xl border border-rose-300 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-rose-900"
+                      className="rounded-xl border border-[#FFC0D8] bg-[#FFE0EC] px-2.5 py-1.5 text-xs font-bold text-[#8F1D4E]"
                     >
                       ⏹ End
                     </button>
@@ -907,33 +918,33 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
             </div>
 
             {gpsMessage && (
-              <div className="mb-3 rounded-xl border border-cyan-200 bg-cyan-50/70 p-2.5 text-xs font-medium text-cyan-950">
+              <div className="mb-3 rounded-xl border border-[#A9DCFF] bg-[#DDF3FF]/70 p-2.5 text-xs font-medium text-[#164E8A]">
                 {gpsMessage}
               </div>
             )}
 
-            {/* Google Maps-Inspired Navigation HUD Overlay Banner */}
+            {/* Luminous Pastel Navigation HUD Overlay Banner */}
             {isNavigatingHUDActive && routePlan && (
-              <div className="mb-4 rounded-2xl border-2 border-cyan-400 bg-[#0B1228] p-4 text-white shadow-xl">
+              <div className="mb-4 rounded-2xl border-2 border-[#6366F1] bg-gradient-to-r from-[#DDF3FF] via-[#DCD5FF] to-[#FFE0EC] p-4 text-[#243B70] shadow-md">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-400 font-display text-lg font-extrabold text-slate-950 shadow-md">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#243B70] font-display text-lg font-extrabold text-white shadow-sm">
                       ↑
                     </div>
                     <div>
-                      <p className="text-[11px] font-semibold text-cyan-300">
+                      <p className="text-[11px] font-bold text-[#3B267D]">
                         Heading towards {routePlan.destLabel}
                       </p>
-                      <h3 className="font-display text-sm font-bold">
+                      <h3 className="font-display text-sm font-extrabold text-[#243B70]">
                         {routePlan.steps[0]}
                       </h3>
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="font-mono-tabular text-lg font-extrabold text-cyan-300">
+                    <p className="font-mono-tabular text-lg font-extrabold text-[#243B70]">
                       ~{routePlan.meters} m
                     </p>
-                    <p className="text-[11px] font-medium text-slate-400">
+                    <p className="text-[11px] font-semibold text-[#243B70]/75">
                       ~{routePlan.mins} min walk ({navStatus})
                     </p>
                   </div>
@@ -950,7 +961,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                   id="map-start"
                   value={startLocationId}
                   onChange={(e) => setStartLocationId(e.target.value)}
-                  className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-[#0B1228] focus:border-violet-500 focus:outline-none"
+                  className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-[#243B70] focus:border-violet-500 focus:outline-none"
                 >
                   <optgroup label="Entrances & Vertical Hubs">
                     <option value="main-entrance">Main Boulevard Entrance (F1)</option>
@@ -976,7 +987,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                 <button
                   type="button"
                   onClick={handleSwapRoute}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:border-violet-400 hover:text-[#0B1228]"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:border-violet-400 hover:text-[#243B70]"
                   aria-label="Swap starting point and destination"
                   title="Swap origin & destination"
                 >
@@ -1004,7 +1015,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                       setActiveFloor(targetAmenity.floor);
                     }
                   }}
-                  className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-[#0B1228] focus:border-violet-500 focus:outline-none"
+                  className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-[#243B70] focus:border-violet-500 focus:outline-none"
                 >
                   <optgroup label="All 42 Stores">
                     {MALL_STORES.map((s) => (
@@ -1031,7 +1042,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                   id="transfer-mode"
                   value={transferMode}
                   onChange={(e) => setTransferMode(e.target.value as TransferMode)}
-                  className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-[#0B1228] focus:border-violet-500 focus:outline-none"
+                  className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-[#243B70] focus:border-violet-500 focus:outline-none"
                 >
                   <option value="auto">Auto Best</option>
                   <option value="elevator">Elevator</option>
@@ -1064,7 +1075,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                   <span className="font-mono-tabular text-xs font-bold text-violet-700">
                     {FLOOR_META[activeFloor].code}
                   </span>
-                  <h2 className="font-display text-base font-bold text-[#0B1228]">
+                  <h2 className="font-display text-base font-bold text-[#243B70]">
                     {FLOOR_META[activeFloor].name}
                   </h2>
                   <span className="text-xs text-slate-400">· {FLOOR_META[activeFloor].countLabel}</span>
@@ -1150,7 +1161,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                     onClick={() => setActiveFloor(fl)}
                     className={`rounded-md px-2.5 py-1 font-mono-tabular text-[11px] font-bold transition-colors ${
                       activeFloor === fl
-                        ? 'bg-[#0B1228] text-cyan-300'
+                        ? 'bg-[#243B70] text-[#DDF3FF]'
                         : 'text-slate-600 hover:bg-slate-100'
                     }`}
                   >
@@ -1188,7 +1199,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                       <path d="M 0 20 L 20 10 L 40 20 L 20 30 Z" fill="none" stroke="#CBD5E1" strokeWidth="0.6" strokeOpacity="0.45" />
                     </pattern>
                     <filter id="slab-shadow" x="-10%" y="-10%" width="120%" height="130%">
-                      <feDropShadow dx="0" dy="14" stdDeviation="10" floodColor="#0B1228" floodOpacity="0.16" />
+                      <feDropShadow dx="0" dy="14" stdDeviation="10" floodColor="#243B70" floodOpacity="0.16" />
                     </filter>
                   </defs>
 
@@ -1204,7 +1215,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                       '#FFFFFF',
                       '#CBD5E1',
                       '#94A3B8',
-                      '#0B1228',
+                      '#243B70',
                       2.2,
                       22
                     )}
@@ -1306,7 +1317,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                         am.type === 'foodcourt'
                           ? { roof: '#FEF3C7', wl: '#FDE68A', wr: '#F59E0B', stroke: '#B45309', txt: '#78350F' }
                           : am.type === 'entrance'
-                          ? { roof: '#0B1228', wl: '#1E293B', wr: '#334155', stroke: '#06B6D4', txt: '#FFFFFF' }
+                          ? { roof: '#243B70', wl: '#334E8E', wr: '#4765AD', stroke: '#06B6D4', txt: '#FFFFFF' }
                           : am.type === 'escalator'
                           ? { roof: '#E0F2FE', wl: '#BAE6FD', wr: '#7DD3FC', stroke: '#0284C7', txt: '#0369A1' }
                           : am.type === 'elevator'
@@ -1383,7 +1394,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                             fontWeight="700"
                             style={{
                               paintOrder: 'stroke',
-                              stroke: am.type === 'entrance' ? '#0B1228' : '#FFFFFF',
+                              stroke: am.type === 'entrance' ? '#243B70' : '#FFFFFF',
                               strokeWidth: am.type === 'entrance' ? '2px' : '2.5px',
                             }}
                           >
@@ -1404,7 +1415,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
 
                     const height = isSelected || isDest ? 38 : isHovered ? 32 : 26;
                     const roofFill = isSelected
-                      ? '#0B1228'
+                      ? '#243B70'
                       : isDest
                       ? '#1E1B4B'
                       : palette.roof;
@@ -1415,7 +1426,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                       : isDest
                       ? '#7C3AED'
                       : isHovered
-                      ? '#0B1228'
+                      ? '#243B70'
                       : palette.stroke;
 
                     const centerTop = iso(x + w / 2, y + h / 2, 1 + height);
@@ -1514,12 +1525,12 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                           x={centerTop.x}
                           y={centerTop.y + 8}
                           textAnchor="middle"
-                          fill={isSelected || isDest ? '#FFFFFF' : '#0B1228'}
+                          fill={isSelected || isDest ? '#FFFFFF' : '#243B70'}
                           fontSize="11"
                           fontWeight="700"
                           style={{
                             paintOrder: 'stroke',
-                            stroke: isSelected || isDest ? '#0B1228' : '#FFFFFF',
+                            stroke: isSelected || isDest ? '#243B70' : '#FFFFFF',
                             strokeWidth: '3px',
                             strokeLinejoin: 'round',
                           }}
@@ -1590,7 +1601,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                             key={`arrow-${idx}`}
                             transform={`translate(${mx}, ${my}) rotate(${deg})`}
                           >
-                            <circle r="9" fill="#0B1228" stroke="#FFFFFF" strokeWidth="1.5" />
+                            <circle r="9" fill="#243B70" stroke="#FFFFFF" strokeWidth="1.5" />
                             <polygon points="-3,-4 5,0 -3,4 -1,0" fill="#22D3EE" />
                           </g>
                         );
@@ -1601,7 +1612,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                         transform={`translate(${activeIsoRoutePoints[0].x}, ${activeIsoRoutePoints[0].y})`}
                       >
                         <circle r="8" fill="#06B6D4" stroke="#FFFFFF" strokeWidth="2.5" />
-                        <rect x="-22" y="-26" width="44" height="16" rx="6" fill="#0B1228" />
+                        <rect x="-22" y="-26" width="44" height="16" rx="6" fill="#243B70" />
                         <text
                           x="0"
                           y="-15"
@@ -1672,7 +1683,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                 <span className="h-2.5 w-2.5 rounded bg-emerald-100 ring-1 ring-emerald-600" /> ATM
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded bg-[#0B1228]" /> Entrances
+                <span className="h-2.5 w-2.5 rounded bg-[#243B70]" /> Entrances
               </span>
               <span className="flex items-center gap-1.5">
                 <Coffee className="h-3.5 w-3.5 text-amber-600" /> SkyDeck Food Court (F3)
@@ -1683,26 +1694,27 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
 
         {/* Right Column: Rich Store Information Panel + Searchable 42-Store Directory */}
         <div className="space-y-4 lg:col-span-4">
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-2xl border border-[#B9C9FF]/70 bg-white shadow-sm">
             {/* Storefront Visual Banner */}
-            <div className="relative h-32 w-full bg-[#0B1228]">
+            <div className="relative h-32 w-full bg-[#243B70]">
               <img
                 src={selectedStyle.photo}
                 alt={selectedStore.name}
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover opacity-85"
+                className="h-full w-full object-cover opacity-90"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1228] via-[#0B1228]/45 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#243B70]/95 via-[#243B70]/45 to-transparent" />
               <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl font-display text-sm font-bold text-white shadow-md ring-2 ring-white/30"
-                    style={{ backgroundColor: selectedStore.accentColor }}
-                  >
-                    {selectedStore.emblemCode}
-                  </div>
+                  <StoreBrandLogo
+                    storeId={selectedStore.id}
+                    name={selectedStore.name}
+                    accentColor={selectedStore.accentColor}
+                    size="md"
+                    className="shadow-md ring-2 ring-white/90"
+                  />
                   <div className="min-w-0 text-white">
-                    <p className="text-[11px] font-semibold text-cyan-300">
+                    <p className="text-[11px] font-semibold text-[#DDF3FF]">
                       Floor {selectedStore.floor} · {selectedStore.wing} · {selectedStore.unit}
                     </p>
                     <h2 className="truncate font-display text-lg font-bold leading-tight">
@@ -1710,7 +1722,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                     </h2>
                   </div>
                 </div>
-                <span className="shrink-0 font-mono-tabular text-xs font-bold text-amber-300">
+                <span className="shrink-0 font-mono-tabular text-xs font-bold text-[#FFF0C2]">
                   ★ {selectedStore.rating.toFixed(1)}
                 </span>
               </div>
@@ -1722,11 +1734,11 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                 <span>{selectedStore.hours}</span>
               </div>
 
-              <p className="mt-2.5 text-xs leading-relaxed text-slate-600">{selectedStore.description}</p>
+              <p className="mt-2.5 text-xs leading-relaxed text-[#243B70]/85">{selectedStore.description}</p>
 
               {selectedStore.featuredOffer && (
-                <div className="mt-3 flex items-center gap-1.5 rounded-xl border border-cyan-200 bg-cyan-50/70 px-3 py-2 text-xs font-semibold text-cyan-950">
-                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-cyan-600" />
+                <div className="mt-3 flex items-center gap-1.5 rounded-xl border border-[#B9C9FF] bg-[#DDF3FF]/50 px-3 py-2 text-xs font-semibold text-[#243B70]">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#4F46E5]" />
                   <span>{selectedStore.featuredOffer}</span>
                 </div>
               )}
@@ -1738,7 +1750,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                     setDestinationId(selectedStore.id);
                     setActiveFloor(selectedStore.floor);
                   }}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 px-3 py-2.5 text-xs font-bold text-slate-950 transition-opacity hover:opacity-95 whitespace-nowrap"
+                  className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#DDF3FF] via-[#DCD5FF] to-[#FFE0EC] border border-[#B9C9FF] px-3 py-2.5 text-xs font-bold text-[#243B70] shadow-xs transition-all hover:brightness-95 whitespace-nowrap"
                 >
                   <Navigation className="h-3.5 w-3.5" />
                   Find Route
@@ -1746,9 +1758,9 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onFilterStoreInFinder(selectedStore.id)}
-                  className="flex items-center justify-center gap-1.5 rounded-xl bg-[#0B1228] px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-[#1E293B] whitespace-nowrap"
+                  className="flex items-center justify-center gap-1.5 rounded-xl bg-[#243B70] px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-[#1b2d56] whitespace-nowrap"
                 >
-                  <ShoppingBag className="h-3.5 w-3.5 text-cyan-300" />
+                  <ShoppingBag className="h-3.5 w-3.5 text-[#DDF3FF]" />
                   Products ({storeProducts.length})
                 </button>
               </div>
@@ -1766,7 +1778,7 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                         onClick={() => onSelectProduct(p)}
                         className="flex w-full items-center justify-between rounded-xl border border-slate-200/80 bg-slate-50 px-3 py-2 text-left transition-colors hover:border-violet-400 hover:bg-white"
                       >
-                        <span className="truncate pr-2 text-xs font-medium text-[#0B1228]">{p.name}</span>
+                        <span className="truncate pr-2 text-xs font-medium text-[#243B70]">{p.name}</span>
                         <span className="font-mono-tabular text-xs font-bold text-violet-700 whitespace-nowrap">
                           {formatINR(p.price)}
                         </span>
@@ -1779,13 +1791,13 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
           </div>
 
           {/* Searchable Directory List */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <div className="rounded-2xl border border-[#B9C9FF] bg-white p-5 shadow-xs">
             <div className="flex items-center justify-between">
-              <h3 className="flex items-center gap-1.5 font-display text-sm font-bold text-[#0B1228]">
-                <StoreIcon className="h-4 w-4 text-violet-600" />
+              <h3 className="flex items-center gap-1.5 font-display text-sm font-bold text-[#243B70]">
+                <StoreIcon className="h-4 w-4 text-[#4F46E5]" />
                 Directory ({filteredDirectory.length})
               </h3>
-              <span className="font-mono-tabular text-[11px] text-slate-400">
+              <span className="font-mono-tabular text-[11px] font-semibold text-[#243B70]/60">
                 F1 · F2 · F3
               </span>
             </div>
@@ -1802,14 +1814,22 @@ export const MallMapView: React.FC<MallMapViewProps> = ({
                   }}
                   className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs transition-colors ${
                     store.id === selectedStore.id
-                      ? 'bg-[#0B1228] font-semibold text-white'
-                      : 'text-slate-700 hover:bg-slate-100'
+                      ? 'bg-[#243B70] font-bold text-white'
+                      : 'text-[#243B70] hover:bg-[#F0F9FF]'
                   }`}
                 >
-                  <span className="truncate">{store.name}</span>
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <StoreBrandLogo
+                      storeId={store.id}
+                      name={store.name}
+                      accentColor={store.accentColor}
+                      size="xs"
+                    />
+                    <span className="truncate">{store.name}</span>
+                  </div>
                   <span
                     className={`ml-2 shrink-0 font-mono-tabular text-[11px] ${
-                      store.id === selectedStore.id ? 'text-cyan-300' : 'text-slate-400'
+                      store.id === selectedStore.id ? 'text-[#DDF3FF]' : 'text-[#243B70]/60'
                     }`}
                   >
                     F{store.floor} · {store.unit}

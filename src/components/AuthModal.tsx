@@ -129,19 +129,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#243B70]/35 p-4 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-8"
+        className="w-full max-w-md rounded-3xl border border-[#B9C9FF] bg-white p-6 shadow-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div className="flex items-center justify-between border-b border-[#B9C9FF]/50 pb-4">
           <div>
-            <span className="font-display text-lg font-extrabold text-[#0B1228]">MALLORA</span>
-            <p className="text-xs text-slate-500">
+            <span className="font-display text-lg font-extrabold text-[#243B70]">MALLORA</span>
+            <p className="text-xs text-[#243B70]/70">
               {mode === 'login' && 'Secure Multi-Role Account Login'}
               {mode === 'signup' && 'Create Your MALLORA Account'}
               {mode === 'forgot' && 'Recover Account Password'}
@@ -151,7 +151,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-100"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#B9C9FF]/70 text-[#243B70] hover:bg-[#DDF3FF]/50"
             aria-label="Close modal"
           >
             <X className="h-4 w-4" />
@@ -208,7 +208,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     onClick={() => setRole('CUSTOMER')}
                     className={`flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-bold transition-all ${
                       role === 'CUSTOMER'
-                        ? 'border-[#0B1228] bg-[#0B1228] text-white shadow-md'
+                        ? 'border-[#243B70] bg-[#243B70] text-white shadow-md'
                         : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
                     }`}
                   >
@@ -250,7 +250,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter your name"
-                  className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-[#0B1228] focus:border-violet-500 focus:outline-none"
+                  className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-[#243B70] focus:border-violet-500 focus:outline-none"
                 />
               </div>
 
@@ -260,7 +260,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   <select
                     value={storeId}
                     onChange={(e) => setStoreId(e.target.value)}
-                    className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-[#0B1228] focus:border-violet-500 focus:outline-none"
+                    className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-[#243B70] focus:border-violet-500 focus:outline-none"
                   >
                     {MALL_STORES.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -284,7 +284,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-xs text-[#0B1228] focus:border-violet-500 focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-xs text-[#243B70] focus:border-violet-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -312,7 +312,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-xs text-[#0B1228] focus:border-violet-500 focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-xs text-[#243B70] focus:border-violet-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -328,7 +328,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   value={resetTokenInput}
                   onChange={(e) => setResetTokenInput(e.target.value)}
                   placeholder="Enter reset token"
-                  className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-[#0B1228]"
+                  className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-[#243B70]"
                 />
               </div>
               <div>
@@ -339,7 +339,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Enter new password"
-                  className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-[#0B1228]"
+                  className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-[#243B70]"
                 />
               </div>
             </>

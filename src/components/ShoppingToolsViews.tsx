@@ -72,34 +72,36 @@ export const GiftFinderView: React.FC<GiftFinderViewProps> = ({
 
   return (
     <div className="space-y-6 pb-16 pt-2">
-      <div className="flex flex-col justify-between gap-4 rounded-2xl bg-[#0B1228] p-6 text-white sm:flex-row sm:items-center sm:p-8">
+      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[#B9C9FF]/70 bg-gradient-to-br from-[#FFE0EC] via-[#F3F0FF] to-[#FFF0C2] p-6 text-[#243B70] shadow-xs sm:flex-row sm:items-center sm:p-8">
         <div>
-          <p className="text-xs font-semibold text-cyan-300">MALLORA Gift Studio · Demo Recommendations</p>
-          <h1 className="mt-1 font-display text-2xl font-bold sm:text-3xl">Curated Gift Finder</h1>
-          <p className="mt-1 max-w-xl text-sm text-slate-300">
+          <p className="text-xs font-bold text-[#4F46E5]">MALLORA Gift Studio · Demo Recommendations</p>
+          <h1 className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">Curated Gift Finder</h1>
+          <p className="mt-1 max-w-xl text-sm text-[#243B70]/80">
             Find birthday, anniversary, and festive gifts across 42 stores by occasion and rupee budget.
           </p>
         </div>
         <button
           type="button"
           onClick={() => onAskAi(`Suggest 3 thoughtful gifts under ₹${maxBudget} with store locations`)}
-          className="flex shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 px-5 py-2.5 text-xs font-bold text-slate-950"
+          className="flex shrink-0 items-center gap-2 rounded-xl bg-[#243B70] px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#1b2d56]"
         >
-          <Gift className="h-4 w-4" />
+          <Gift className="h-4 w-4 text-[#FFE0EC]" />
           Ask AI Gift Advisor
         </button>
       </div>
 
       {/* Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#B9C9FF]/70 bg-white p-4 shadow-xs">
         <div className="flex flex-wrap gap-1.5">
           {RECIPIENTS.map((r) => (
             <button
               key={r.id}
               type="button"
               onClick={() => setRecipient(r.id)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                recipient === r.id ? 'bg-[#0B1228] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+                recipient === r.id
+                  ? 'bg-gradient-to-r from-[#DDF3FF] via-[#DCD5FF] to-[#FFE0EC] border border-[#B9C9FF] text-[#243B70]'
+                  : 'bg-[#F5F9FF] text-[#243B70]/80 hover:bg-[#DDF3FF]/50'
               }`}
             >
               {r.label}
@@ -107,8 +109,8 @@ export const GiftFinderView: React.FC<GiftFinderViewProps> = ({
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-semibold text-slate-600">Max Budget:</span>
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="text-xs font-semibold text-[#243B70]/75">Max Budget:</span>
           {[1000, 1500, 2500, 5000, 15000].map((amt) => (
             <button
               key={amt}
@@ -116,8 +118,8 @@ export const GiftFinderView: React.FC<GiftFinderViewProps> = ({
               onClick={() => setMaxBudget(amt)}
               className={`rounded-lg px-2.5 py-1 font-mono-tabular text-xs font-bold ${
                 maxBudget === amt
-                  ? 'bg-violet-600 text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  ? 'bg-[#243B70] text-white'
+                  : 'bg-[#F5F9FF] text-[#243B70]/80 hover:bg-[#DCD5FF]/50'
               }`}
             >
               {formatINR(amt)}
@@ -189,19 +191,19 @@ export const WishlistAndListsView: React.FC<WishlistAndListsViewProps> = ({
 
   return (
     <div className="space-y-6 pb-16 pt-2">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-5">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#B9C9FF]/50 pb-5">
         <div>
-          <p className="text-xs font-semibold text-violet-700">Saved Items & Trip Checklists</p>
-          <h1 className="mt-1 font-display text-2xl font-bold text-[#0B1228] sm:text-3xl">
-            Wishlist & Shopping Lists
+          <p className="text-xs font-bold text-[#4F46E5]">Saved Items &amp; Trip Checklists</p>
+          <h1 className="mt-1 font-display text-2xl font-bold text-[#243B70] sm:text-3xl">
+            Wishlist &amp; Shopping Lists
           </h1>
         </div>
-        <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1">
+        <div className="flex items-center gap-1 rounded-xl border border-[#B9C9FF]/70 bg-white p-1">
           <button
             type="button"
             onClick={() => setTab('wishlist')}
             className={`flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold ${
-              tab === 'wishlist' ? 'bg-[#0B1228] text-white' : 'text-slate-600'
+              tab === 'wishlist' ? 'bg-[#243B70] text-white' : 'text-[#243B70]/75'
             }`}
           >
             <Heart className="h-3.5 w-3.5" />
@@ -211,7 +213,7 @@ export const WishlistAndListsView: React.FC<WishlistAndListsViewProps> = ({
             type="button"
             onClick={() => setTab('lists')}
             className={`flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold ${
-              tab === 'lists' ? 'bg-[#0B1228] text-white' : 'text-slate-600'
+              tab === 'lists' ? 'bg-[#243B70] text-white' : 'text-[#243B70]/75'
             }`}
           >
             <ListChecks className="h-3.5 w-3.5" />
@@ -222,10 +224,10 @@ export const WishlistAndListsView: React.FC<WishlistAndListsViewProps> = ({
 
       {tab === 'wishlist' ? (
         wishlistedProducts.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center">
-            <Heart className="mx-auto h-9 w-9 text-slate-300" />
-            <p className="mt-3 font-display text-lg font-bold text-[#0B1228]">Your wishlist is empty</p>
-            <p className="mt-1 text-sm text-slate-500">Tap the heart icon on any product to save it here.</p>
+          <div className="rounded-2xl border border-[#B9C9FF]/70 bg-white p-12 text-center">
+            <Heart className="mx-auto h-9 w-9 text-[#FFBFA8]" />
+            <p className="mt-3 font-display text-lg font-bold text-[#243B70]">Your wishlist is empty</p>
+            <p className="mt-1 text-sm text-[#243B70]/70">Tap the heart icon on any product to save it here.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -252,11 +254,11 @@ export const WishlistAndListsView: React.FC<WishlistAndListsViewProps> = ({
               value={newListName}
               onChange={(e) => setNewListName(e.target.value)}
               placeholder="New list name (e.g., Diwali Gifts, Tech Upgrade)..."
-              className="h-10 flex-1 rounded-xl border border-slate-200 bg-white px-3.5 text-xs text-[#0B1228] focus:border-violet-500 focus:outline-none"
+              className="h-10 flex-1 rounded-xl border border-[#B9C9FF] bg-white px-3.5 text-xs text-[#243B70] focus:border-[#4F46E5] focus:outline-none"
             />
             <button
               type="submit"
-              className="flex items-center gap-1.5 rounded-xl bg-[#0B1228] px-4 text-xs font-semibold text-white"
+              className="flex items-center gap-1.5 rounded-xl bg-[#243B70] px-4 text-xs font-semibold text-white hover:bg-[#1b2d56]"
             >
               <Plus className="h-3.5 w-3.5" /> Create List
             </button>
@@ -270,19 +272,19 @@ export const WishlistAndListsView: React.FC<WishlistAndListsViewProps> = ({
               const listTotal = items.reduce((s, p) => s + p.price, 0);
 
               return (
-                <div key={list.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                  <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div key={list.id} className="rounded-2xl border border-[#B9C9FF]/70 bg-white p-5 shadow-xs">
+                  <div className="flex items-center justify-between border-b border-[#B9C9FF]/40 pb-3">
                     <div>
-                      <h2 className="font-display text-base font-bold text-[#0B1228]">{list.name}</h2>
-                      <p className="text-xs text-slate-500">
+                      <h2 className="font-display text-base font-bold text-[#243B70]">{list.name}</h2>
+                      <p className="text-xs text-[#243B70]/65">
                         {items.length} items · Est. {formatINR(listTotal)}
                       </p>
                     </div>
                   </div>
 
                   {items.length === 0 ? (
-                    <p className="py-6 text-center text-xs text-slate-400">
-                      Open any product detail modal and click "Add to List" to populate this checklist.
+                    <p className="py-6 text-center text-xs text-[#243B70]/55">
+                      Open any product detail modal and click &quot;Add to List&quot; to populate this checklist.
                     </p>
                   ) : (
                     <div className="mt-3 space-y-2">
@@ -291,7 +293,7 @@ export const WishlistAndListsView: React.FC<WishlistAndListsViewProps> = ({
                         return (
                           <div
                             key={p.id}
-                            className="flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50 p-2.5"
+                            className="flex items-center justify-between gap-2 rounded-xl border border-[#B9C9FF]/40 bg-[#F5F9FF] p-2.5"
                           >
                             <div className="flex min-w-0 items-center gap-2.5">
                               <button
@@ -300,7 +302,7 @@ export const WishlistAndListsView: React.FC<WishlistAndListsViewProps> = ({
                                 className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
                                   checked
                                     ? 'border-emerald-600 bg-emerald-600 text-white'
-                                    : 'border-slate-300 bg-white'
+                                    : 'border-[#B9C9FF] bg-white'
                                 }`}
                               >
                                 {checked && <Check className="h-3 w-3" />}
@@ -310,12 +312,12 @@ export const WishlistAndListsView: React.FC<WishlistAndListsViewProps> = ({
                                   type="button"
                                   onClick={() => onSelectProduct(p)}
                                   className={`truncate text-left text-xs font-semibold ${
-                                    checked ? 'text-slate-400 line-through' : 'text-[#0B1228]'
+                                    checked ? 'text-[#243B70]/45 line-through' : 'text-[#243B70]'
                                   }`}
                                 >
                                   {p.name}
                                 </button>
-                                <p className="text-[11px] text-slate-500">
+                                <p className="text-[11px] text-[#243B70]/65">
                                   {p.storeName} · Floor {p.floor} · {formatINR(p.price)}
                                 </p>
                               </div>
@@ -324,7 +326,7 @@ export const WishlistAndListsView: React.FC<WishlistAndListsViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onAddToCart(p)}
-                                className="rounded-lg bg-[#0B1228] p-1.5 text-white"
+                                className="rounded-lg bg-[#243B70] p-1.5 text-white hover:bg-[#1b2d56]"
                                 title="Add to Cart"
                               >
                                 <ShoppingBag className="h-3.5 w-3.5" />
@@ -379,45 +381,45 @@ export const CompareModal: React.FC<CompareModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#243B70]/35 p-4 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+        className="max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-3xl border border-[#B9C9FF] bg-white p-6 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+        <div className="flex items-center justify-between border-b border-[#B9C9FF]/50 pb-4">
           <div className="flex items-center gap-2">
-            <Scale className="h-5 w-5 text-violet-600" />
-            <h2 className="font-display text-xl font-bold text-[#0B1228]">
+            <Scale className="h-5 w-5 text-[#4F46E5]" />
+            <h2 className="font-display text-xl font-bold text-[#243B70]">
               Product Comparison ({products.length}/3)
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#B9C9FF]/70 text-[#243B70] hover:bg-[#DDF3FF]/50"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {products.length === 0 ? (
-          <p className="py-12 text-center text-sm text-slate-500">
+          <p className="py-12 text-center text-sm text-[#243B70]/65">
             Select up to 3 products using the compare icon on any product card.
           </p>
         ) : (
           <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
             {products.map((p) => (
-              <div key={p.id} className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <div key={p.id} className="flex flex-col justify-between rounded-2xl border border-[#B9C9FF]/60 bg-[#F5F9FF]/70 p-4">
                 <div>
                   <div className="flex justify-end">
                     <button
                       type="button"
                       onClick={() => onRemoveCompare(p.id)}
-                      className="text-xs font-medium text-slate-500 hover:text-rose-600"
+                      className="text-xs font-semibold text-[#243B70]/60 hover:text-rose-600"
                     >
                       Remove
                     </button>
@@ -430,30 +432,30 @@ export const CompareModal: React.FC<CompareModalProps> = ({
                     alt={p.name}
                     className="mt-2 aspect-[4/3] w-full rounded-xl"
                   />
-                  <p className="mt-3 text-[11px] font-semibold text-violet-700">{p.brand}</p>
-                  <h3 className="mt-0.5 font-display text-sm font-bold text-[#0B1228]">{p.name}</h3>
-                  <p className="mt-2 font-mono-tabular text-lg font-bold text-[#0B1228]">
+                  <p className="mt-3 text-[11px] font-bold text-[#4F46E5]">{p.brand}</p>
+                  <h3 className="mt-0.5 font-display text-sm font-bold text-[#243B70]">{p.name}</h3>
+                  <p className="mt-2 font-mono-tabular text-lg font-bold text-[#243B70]">
                     {formatINR(p.price)}
                   </p>
 
-                  <dl className="mt-3 space-y-2 border-t border-slate-200 pt-3 text-xs">
+                  <dl className="mt-3 space-y-2 border-t border-[#B9C9FF]/40 pt-3 text-xs">
                     <div className="flex justify-between">
-                      <dt className="text-slate-500">Store</dt>
-                      <dd className="font-semibold text-[#0B1228]">{p.storeName}</dd>
+                      <dt className="text-[#243B70]/65">Store</dt>
+                      <dd className="font-semibold text-[#243B70]">{p.storeName}</dd>
                     </div>
                     <div className="flex justify-between">
-                      <dt className="text-slate-500">Floor</dt>
-                      <dd className="font-semibold text-[#0B1228]">Floor {p.floor}</dd>
+                      <dt className="text-[#243B70]/65">Floor</dt>
+                      <dd className="font-semibold text-[#243B70]">Floor {p.floor}</dd>
                     </div>
                     <div className="flex justify-between">
-                      <dt className="text-slate-500">Rating</dt>
-                      <dd className="font-mono-tabular font-semibold text-[#0B1228]">
+                      <dt className="text-[#243B70]/65">Rating</dt>
+                      <dd className="font-mono-tabular font-semibold text-[#243B70]">
                         ★ {p.rating.toFixed(1)} ({p.reviewCount})
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-slate-500">Key Specs</dt>
-                      <dd className="mt-1 space-y-0.5 text-slate-700">
+                      <dt className="text-[#243B70]/65">Key Specs</dt>
+                      <dd className="mt-1 space-y-0.5 text-[#243B70]/85">
                         {p.specs.map((sp) => (
                           <p key={sp}>· {sp}</p>
                         ))}
@@ -462,11 +464,11 @@ export const CompareModal: React.FC<CompareModalProps> = ({
                   </dl>
                 </div>
 
-                <div className="mt-4 flex gap-2 border-t border-slate-200 pt-3">
+                <div className="mt-4 flex gap-2 border-t border-[#B9C9FF]/40 pt-3">
                   <button
                     type="button"
                     onClick={() => onAddToCart(p)}
-                    className="flex-1 rounded-lg bg-[#0B1228] py-2 text-xs font-semibold text-white"
+                    className="flex-1 rounded-lg bg-[#243B70] py-2 text-xs font-semibold text-white hover:bg-[#1b2d56]"
                   >
                     Add to Cart
                   </button>
@@ -476,10 +478,10 @@ export const CompareModal: React.FC<CompareModalProps> = ({
                       onClose();
                       onLocateStore(p.storeId, p.floor, p.id);
                     }}
-                    className="flex items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-[#0B1228] hover:border-cyan-500"
+                    className="flex items-center justify-center gap-1 rounded-lg border border-[#B9C9FF] bg-white px-3 text-xs font-semibold text-[#243B70] hover:bg-[#DDF3FF]/50"
                     title="Find in Mall"
                   >
-                    <MapPin className="h-3.5 w-3.5 text-cyan-600" />
+                    <MapPin className="h-3.5 w-3.5 text-[#4F46E5]" />
                     Find in Mall
                   </button>
                 </div>
@@ -517,53 +519,53 @@ export const CustomerAccountModal: React.FC<AccountModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#243B70]/35 p-4 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+        className="w-full max-w-lg rounded-3xl border border-[#B9C9FF] bg-white p-6 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+        <div className="flex items-center justify-between border-b border-[#B9C9FF]/50 pb-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0B1228] text-cyan-300">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#DDF3FF] via-[#DCD5FF] to-[#FFE0EC] border border-[#B9C9FF] text-[#243B70]">
               <User className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="font-display text-lg font-bold text-[#0B1228]">Ananya Sharma (Demo Account)</h2>
-              <p className="text-xs text-slate-500">MALLORA Insider · Preferred Mall: {mall.name}</p>
+              <h2 className="font-display text-lg font-bold text-[#243B70]">Ananya Sharma (Demo Account)</h2>
+              <p className="text-xs text-[#243B70]/65">MALLORA Insider · Preferred Mall: {mall.name}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-100"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#B9C9FF]/70 text-[#243B70]/70 hover:bg-[#DDF3FF]/50"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="mt-4 grid grid-cols-3 gap-3">
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center">
-            <p className="font-mono-tabular text-lg font-bold text-[#0B1228]">1,450</p>
-            <p className="text-[11px] text-slate-500">Demo Points</p>
+          <div className="rounded-xl border border-[#B9C9FF]/60 bg-[#DDF3FF]/50 p-3 text-center">
+            <p className="font-mono-tabular text-lg font-bold text-[#243B70]">1,450</p>
+            <p className="text-[11px] font-medium text-[#243B70]/75">Demo Points</p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center">
-            <p className="font-mono-tabular text-lg font-bold text-[#0B1228]">{wishlistCount}</p>
-            <p className="text-[11px] text-slate-500">Wishlisted</p>
+          <div className="rounded-xl border border-[#FBCFE8] bg-[#FFE0EC]/50 p-3 text-center">
+            <p className="font-mono-tabular text-lg font-bold text-[#243B70]">{wishlistCount}</p>
+            <p className="text-[11px] font-medium text-[#243B70]/75">Wishlisted</p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center">
-            <p className="font-mono-tabular text-lg font-bold text-[#0B1228]">{cartCount}</p>
-            <p className="text-[11px] text-slate-500">In Cart</p>
+          <div className="rounded-xl border border-[#A7F3D0] bg-[#D7F7E8]/50 p-3 text-center">
+            <p className="font-mono-tabular text-lg font-bold text-[#243B70]">{cartCount}</p>
+            <p className="text-[11px] font-medium text-[#243B70]/75">In Cart</p>
           </div>
         </div>
 
         <div className="mt-5">
           <div className="flex items-center justify-between">
-            <p className="flex items-center gap-1.5 text-xs font-bold text-[#0B1228]">
-              <Award className="h-4 w-4 text-violet-600" />
+            <p className="flex items-center gap-1.5 text-xs font-bold text-[#243B70]">
+              <Award className="h-4 w-4 text-[#4F46E5]" />
               Recent Mall Orders ({orders.length})
             </p>
             {onOpenOrders && (
@@ -573,7 +575,7 @@ export const CustomerAccountModal: React.FC<AccountModalProps> = ({
                   onClose();
                   onOpenOrders();
                 }}
-                className="text-xs font-semibold text-cyan-700 hover:text-cyan-800 hover:underline"
+                className="text-xs font-bold text-[#4F46E5] hover:underline"
               >
                 Track Live Orders &rarr;
               </button>
@@ -581,7 +583,7 @@ export const CustomerAccountModal: React.FC<AccountModalProps> = ({
           </div>
           <div className="mt-2 space-y-2 max-h-56 overflow-y-auto pr-1">
             {orders.length === 0 ? (
-              <p className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center text-xs text-slate-500">
+              <p className="rounded-xl border border-[#B9C9FF]/50 bg-[#F5F9FF] p-4 text-center text-xs text-[#243B70]/70">
                 No orders yet. Add products to cart and proceed to checkout!
               </p>
             ) : (
@@ -594,15 +596,15 @@ export const CustomerAccountModal: React.FC<AccountModalProps> = ({
                       onOpenOrders();
                     }
                   }}
-                  className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs transition-colors hover:border-cyan-400 hover:bg-cyan-50/20"
+                  className="flex cursor-pointer items-center justify-between rounded-xl border border-[#B9C9FF]/60 bg-[#F5F9FF] px-3.5 py-2.5 text-xs transition-colors hover:border-[#4F46E5] hover:bg-[#DDF3FF]/40"
                 >
                   <div>
-                    <p className="font-mono-tabular font-bold text-[#0B1228]">#{ord.id}</p>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="font-mono-tabular font-bold text-[#243B70]">#{ord.id}</p>
+                    <p className="text-[11px] text-[#243B70]/65">
                       {ord.date} · {ord.itemsCount} items · Tap to Track
                     </p>
                   </div>
-                  <span className="font-mono-tabular font-bold text-violet-700">
+                  <span className="font-mono-tabular font-bold text-[#4F46E5]">
                     {formatINR(ord.total)}
                   </span>
                 </div>
@@ -611,7 +613,7 @@ export const CustomerAccountModal: React.FC<AccountModalProps> = ({
           </div>
         </div>
 
-        <p className="mt-4 text-[11px] text-slate-400">
+        <p className="mt-4 text-[11px] text-[#243B70]/55">
           Note: Account points, orders, and stock statuses represent local demo data for MALLORA.
         </p>
       </div>

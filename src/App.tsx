@@ -101,6 +101,8 @@ export default function App() {
   const [mapFocusFloor, setMapFocusFloor] = useState<FloorNumber | null>(null);
   const [mapFocusProductId, setMapFocusProductId] = useState<string | null>(null);
   const [pendingAiPrompt, setPendingAiPrompt] = useState<string | null>(null);
+  const [pendingDiningVenueId, setPendingDiningVenueId] = useState<string | null>(null);
+  const [pendingMovieId, setPendingMovieId] = useState<string | null>(null);
 
   // Header Search Bar & Live Autocomplete
   const [globalSearchInput, setGlobalSearchInput] = useState('');
@@ -495,13 +497,13 @@ export default function App() {
   ];
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0F172A]">
-      {/* Top Utility Strip */}
-      <div className="border-b border-white/10 bg-[#070C1B] text-[11px] text-slate-300">
+    <div className="flex min-h-screen flex-col bg-white text-[#243B70]">
+      {/* Top Pastel Utility Strip */}
+      <div className="border-b border-[#B9C9FF]/50 bg-gradient-to-r from-[#DDF3FF] via-[#DCD5FF]/70 to-[#FFE0EC] text-[11px] text-[#243B70]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 sm:px-6">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-cyan-400" />
+              <MapPin className="h-3.5 w-3.5 text-[#3B5BDB]" />
               <label htmlFor="mall-selector" className="sr-only">
                 Select Mall Location
               </label>
@@ -509,56 +511,56 @@ export default function App() {
                 id="mall-selector"
                 value={selectedMallId}
                 onChange={(e) => setSelectedMallId(e.target.value)}
-                className="cursor-pointer bg-transparent font-semibold text-white focus:outline-none"
+                className="cursor-pointer bg-transparent font-bold text-[#243B70] focus:outline-none"
               >
                 {DEMO_MALLS.map((m) => (
-                  <option key={m.id} value={m.id} className="bg-[#0B1228] text-white">
+                  <option key={m.id} value={m.id} className="bg-white text-[#243B70]">
                     {m.name} ({m.city})
                   </option>
                 ))}
               </select>
             </div>
-            <span className="hidden text-slate-500 md:inline">·</span>
-            <span className="hidden text-slate-400 md:inline">Open {selectedMall.hours}</span>
+            <span className="hidden text-[#243B70]/40 md:inline">·</span>
+            <span className="hidden font-medium text-[#243B70]/80 md:inline">Open {selectedMall.hours}</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             {currentUser?.role === 'ADMIN' && (
               <button
                 type="button"
                 onClick={() => navigateTo('admin')}
-                className="flex items-center gap-1 rounded-md bg-cyan-950 hover:bg-cyan-900 px-2.5 py-0.5 text-[11px] font-bold text-cyan-300 border border-cyan-500/40 transition-colors"
+                className="flex items-center gap-1 rounded-lg bg-white/90 hover:bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#243B70] border border-[#B9C9FF] shadow-2xs transition-colors whitespace-nowrap"
               >
-                <ShieldCheck className="h-3 w-3 text-cyan-400" />
+                <ShieldCheck className="h-3 w-3 text-[#4F46E5]" />
                 <span>Admin Control Center</span>
               </button>
             )}
             <button
               type="button"
               onClick={() => navigateTo('store-portal')}
-              className="flex items-center gap-1 rounded-md bg-violet-900/60 hover:bg-violet-800 px-2.5 py-0.5 text-[11px] font-semibold text-cyan-300 border border-violet-500/30 transition-colors"
+              className="flex items-center gap-1 rounded-lg bg-white/85 hover:bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#243B70] border border-[#C6BAFF] shadow-2xs transition-colors whitespace-nowrap"
             >
-              <StoreIcon className="h-3 w-3 text-cyan-400" />
+              <StoreIcon className="h-3 w-3 text-[#6366F1]" />
               <span>Store Owner Portal</span>
             </button>
             <button
               type="button"
               onClick={() => navigateTo('orders')}
-              className="flex items-center gap-1 hover:text-white px-2 py-0.5 text-[11px] font-semibold text-slate-300"
+              className="flex items-center gap-1 rounded-lg bg-white/75 hover:bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#243B70] transition-colors whitespace-nowrap"
             >
-              <Package className="h-3 w-3 text-cyan-400" />
+              <Package className="h-3 w-3 text-[#0284C7]" />
               <span>My Orders ({orders.length})</span>
             </button>
 
             {currentUser ? (
-              <div className="flex items-center gap-2 border-l border-slate-700 pl-3">
-                <span className="font-semibold text-cyan-300">
-                  {currentUser.name} <span className="text-[10px] text-slate-400">({currentUser.role})</span>
+              <div className="flex items-center gap-2 border-l border-[#243B70]/20 pl-2.5">
+                <span className="font-bold text-[#243B70]">
+                  {currentUser.name} <span className="text-[10px] font-medium text-[#243B70]/70">({currentUser.role})</span>
                 </span>
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="rounded-md bg-white/10 hover:bg-white/20 px-2 py-0.5 text-[10px] font-bold text-white transition-colors"
+                  className="rounded-lg bg-white hover:bg-[#FFF0F6] px-2.5 py-0.5 text-[10px] font-bold text-[#243B70] border border-[#FFC0D8] transition-colors whitespace-nowrap"
                 >
                   Sign Out
                 </button>
@@ -570,9 +572,9 @@ export default function App() {
                   setAuthModalMode('login');
                   setAuthModalOpen(true);
                 }}
-                className="flex items-center gap-1 rounded-md bg-gradient-to-r from-cyan-400 to-violet-500 px-2.5 py-0.5 text-[11px] font-bold text-slate-950 transition-opacity hover:opacity-95"
+                className="flex items-center gap-1 rounded-lg bg-[#243B70] px-3 py-0.5 text-[11px] font-bold text-white shadow-2xs transition-colors hover:bg-[#1B2D58] whitespace-nowrap"
               >
-                <User className="h-3 w-3" />
+                <User className="h-3 w-3 text-[#DDF3FF]" />
                 <span>Sign In / Sign Up</span>
               </button>
             )}
@@ -580,8 +582,8 @@ export default function App() {
         </div>
       </div>
 
-      {/* Main Deep Navy Retail Header */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-[#0B1228] text-white shadow-md">
+      {/* Main Bright White Luxury Retail Header */}
+      <header className="sticky top-0 z-40 border-b border-[#B9C9FF]/50 bg-white/95 text-[#243B70] shadow-[0_8px_24px_-12px_rgba(36,59,112,0.12)] backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:gap-5 sm:px-6">
           {/* Brand Logo + Wordmark */}
           <button
@@ -589,23 +591,23 @@ export default function App() {
             onClick={() => navigateTo('home')}
             className="flex shrink-0 items-center gap-2.5 text-left focus:outline-none"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-sky-400 to-violet-600 shadow-sm">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#DDF3FF] via-[#B9C9FF] to-[#FFE0EC] border border-[#B9C9FF] shadow-sm">
               <svg viewBox="0 0 32 32" className="h-6 w-6" fill="none" aria-hidden="true">
                 <path
                   d="M6 23V9L16 17L26 9V23"
-                  stroke="#0B1228"
+                  stroke="#243B70"
                   strokeWidth="3.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                <circle cx="16" cy="7.5" r="2.2" fill="#0B1228" />
+                <circle cx="16" cy="7.5" r="2.2" fill="#4F46E5" />
               </svg>
             </div>
             <div>
-              <span className="block font-display text-xl font-extrabold tracking-tight text-white leading-none">
+              <span className="block font-display text-xl font-extrabold tracking-tight text-[#243B70] leading-none">
                 MALLORA
               </span>
-              <span className="mt-0.5 hidden text-[10px] font-medium tracking-wide text-cyan-300 sm:block">
+              <span className="mt-0.5 hidden text-[10px] font-semibold tracking-wide text-[#4F6BFF] sm:block">
                 Your Entire Mall. One Intelligent Destination.
               </span>
             </div>
@@ -613,8 +615,11 @@ export default function App() {
 
           {/* Intelligent Product & AI Search Bar */}
           <div ref={searchBoxRef} className="relative hidden flex-1 md:block">
-            <form onSubmit={handleGlobalSearchSubmit} className="flex items-center overflow-hidden rounded-xl bg-white ring-2 ring-transparent focus-within:ring-cyan-400">
-              <Search className="ml-3.5 h-4 w-4 shrink-0 text-slate-400" />
+            <form
+              onSubmit={handleGlobalSearchSubmit}
+              className="flex items-center overflow-hidden rounded-2xl border border-[#B9C9FF] bg-[#F5F9FF] transition-all focus-within:border-[#6366F1] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#DDF3FF]"
+            >
+              <Search className="ml-3.5 h-4 w-4 shrink-0 text-[#4F6BFF]" />
               <input
                 type="text"
                 value={globalSearchInput}
@@ -624,7 +629,7 @@ export default function App() {
                   setSearchFocused(true);
                 }}
                 placeholder="Search 155+ products, 42 stores, or ask MALLORA AI..."
-                className="h-11 flex-1 bg-transparent px-3 text-sm text-[#0B1228] placeholder:text-slate-400 focus:outline-none"
+                className="h-11 flex-1 bg-transparent px-3 text-sm text-[#243B70] placeholder:text-[#243B70]/45 focus:outline-none"
               />
               <button
                 type="button"
@@ -632,15 +637,15 @@ export default function App() {
                   setOpenVisualSearch(true);
                   navigateTo('finder');
                 }}
-                className="flex h-11 items-center gap-1.5 border-l border-slate-200 px-3 text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-violet-700"
+                className="flex h-11 items-center gap-1.5 border-l border-[#DDF3FF] bg-[#F3F0FF]/80 px-3.5 text-xs font-semibold text-[#243B70] transition-colors hover:bg-[#DCD5FF]/70 whitespace-nowrap"
                 title="Visual AI Photo Search"
               >
-                <Camera className="h-4 w-4 text-violet-600" />
+                <Camera className="h-4 w-4 text-[#6366F1]" />
                 <span className="hidden lg:inline">Visual Search</span>
               </button>
               <button
                 type="submit"
-                className="h-11 bg-gradient-to-r from-cyan-400 to-violet-500 px-4 text-xs font-bold text-slate-950 transition-opacity hover:opacity-95"
+                className="h-11 bg-gradient-to-r from-[#3B82F6] via-[#6366F1] to-[#8B5CF6] px-5 text-xs font-bold text-white transition-opacity hover:opacity-95 whitespace-nowrap"
               >
                 Search
               </button>
@@ -648,28 +653,28 @@ export default function App() {
 
             {/* Live Autocomplete Dropdown */}
             {searchFocused && globalSearchInput.trim().length > 0 && (
-              <div className="absolute left-0 right-0 top-12 z-50 overflow-hidden rounded-2xl border border-slate-200 bg-white text-[#0B1228] shadow-2xl">
-                <div className="border-b border-slate-100 bg-slate-50 px-4 py-2.5">
+              <div className="absolute left-0 right-0 top-12 z-50 overflow-hidden rounded-2xl border border-[#B9C9FF] bg-white text-[#243B70] shadow-2xl">
+                <div className="border-b border-[#DCD5FF]/60 bg-gradient-to-r from-[#DDF3FF]/60 to-[#DCD5FF]/60 px-4 py-2.5">
                   <button
                     type="button"
                     onClick={() => {
                       setSearchFocused(false);
                       handleAskAi(globalSearchInput.trim());
                     }}
-                    className="flex w-full items-center justify-between text-left text-xs font-bold text-violet-700 hover:underline"
+                    className="flex w-full items-center justify-between text-left text-xs font-bold text-[#243B70] hover:underline"
                   >
                     <span className="flex items-center gap-1.5">
-                      <Sparkles className="h-3.5 w-3.5 text-cyan-600" />
+                      <Sparkles className="h-3.5 w-3.5 text-[#6366F1]" />
                       Ask MALLORA AI about &ldquo;{globalSearchInput.trim()}&rdquo;
                     </span>
-                    <span>Launch AI →</span>
+                    <span className="text-[#4F46E5]">Launch AI →</span>
                   </button>
                 </div>
 
                 <div className="max-h-80 overflow-y-auto p-2">
                   {autocomplete.categories.length > 0 && (
                     <div className="mb-2">
-                      <p className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      <p className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#243B70]/50">
                         Categories
                       </p>
                       {autocomplete.categories.map((cat) => (
@@ -680,10 +685,10 @@ export default function App() {
                             setSearchFocused(false);
                             handleSelectCategory(cat);
                           }}
-                          className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold hover:bg-slate-100"
+                          className="flex w-full items-center justify-between rounded-xl px-2.5 py-1.5 text-left text-xs font-semibold hover:bg-[#F0F9FF]"
                         >
                           <span>{cat}</span>
-                          <span className="text-[11px] text-violet-700">Browse Category</span>
+                          <span className="text-[11px] font-bold text-[#4F46E5]">Browse Category</span>
                         </button>
                       ))}
                     </div>
@@ -691,7 +696,7 @@ export default function App() {
 
                   {autocomplete.stores.length > 0 && (
                     <div className="mb-2">
-                      <p className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      <p className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#243B70]/50">
                         Mall Stores
                       </p>
                       {autocomplete.stores.map((st) => (
@@ -702,10 +707,10 @@ export default function App() {
                             setSearchFocused(false);
                             handleFilterStoreInFinder(st.id);
                           }}
-                          className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-xs hover:bg-slate-100"
+                          className="flex w-full items-center justify-between rounded-xl px-2.5 py-1.5 text-left text-xs hover:bg-[#F3F0FF]"
                         >
                           <span className="font-semibold">{st.name}</span>
-                          <span className="font-mono-tabular text-[11px] text-slate-500">
+                          <span className="font-mono-tabular text-[11px] text-[#243B70]/70">
                             Floor {st.floor} · {st.unit}
                           </span>
                         </button>
@@ -715,7 +720,7 @@ export default function App() {
 
                   {autocomplete.products.length > 0 ? (
                     <div>
-                      <p className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      <p className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#243B70]/50">
                         Matching Products
                       </p>
                       {autocomplete.products.map((prod) => (
@@ -726,13 +731,13 @@ export default function App() {
                             setSearchFocused(false);
                             handleSelectProduct(prod);
                           }}
-                          className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs hover:bg-slate-100"
+                          className="flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs hover:bg-[#EEFCF5]"
                         >
                           <span className="truncate pr-3 font-medium">
                             {prod.name}{' '}
-                            <span className="text-slate-400">· {prod.storeName}</span>
+                            <span className="text-[#243B70]/55">· {prod.storeName}</span>
                           </span>
-                          <span className="shrink-0 font-mono-tabular font-bold text-[#0B1228]">
+                          <span className="shrink-0 font-mono-tabular font-bold text-[#243B70]">
                             {formatINR(prod.price)}
                           </span>
                         </button>
@@ -741,7 +746,7 @@ export default function App() {
                   ) : (
                     autocomplete.stores.length === 0 &&
                     autocomplete.categories.length === 0 && (
-                      <p className="px-3 py-4 text-center text-xs text-slate-500">
+                      <p className="px-3 py-4 text-center text-xs text-[#243B70]/60">
                         No direct name match — press Enter to search full descriptions or click Ask MALLORA AI above.
                       </p>
                     )
@@ -751,19 +756,19 @@ export default function App() {
             )}
           </div>
 
-          {/* Header Action Icons */}
+          {/* Header Action Icons (Pastel Accents) */}
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             {/* Notification Bell */}
             <button
               type="button"
               onClick={() => setNotificationsOpen(true)}
-              className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 hover:bg-white/15 transition-colors"
+              className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-[#B6E2FC] bg-[#DDF3FF]/70 text-[#243B70] transition-colors hover:bg-[#DDF3FF]"
               aria-label="Order Notifications"
               title="Order Notifications"
             >
-              <Bell className="h-4 w-4 text-cyan-300" />
+              <Bell className="h-4 w-4 text-[#164E8A]" />
               {notifications.filter((n) => !n.read).length > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-cyan-400 px-1 font-mono-tabular text-[10px] font-extrabold text-slate-950">
+                <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#243B70] px-1 font-mono-tabular text-[10px] font-extrabold text-white">
                   {notifications.filter((n) => !n.read).length}
                 </span>
               )}
@@ -773,17 +778,17 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateTo('orders')}
-              className={`relative flex h-10 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-semibold transition-colors ${
+              className={`relative flex h-10 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 section === 'orders'
-                  ? 'border-cyan-400 bg-white/20 text-white'
-                  : 'border-white/15 bg-white/5 text-slate-200 hover:bg-white/15'
+                  ? 'border-[#5CD39E] bg-[#D7F7E8] text-[#0F5D42]'
+                  : 'border-[#A7E9CA] bg-[#EEFCF5] text-[#243B70] hover:bg-[#D7F7E8]'
               }`}
               aria-label="My Orders"
             >
-              <Package className="h-4 w-4 text-cyan-300" />
+              <Package className="h-4 w-4 text-[#0F5D42]" />
               <span className="hidden xl:inline">My Orders</span>
               {orders.length > 0 && (
-                <span className="rounded-md bg-white/20 px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-white">
+                <span className="rounded-md bg-white px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-[#0F5D42] border border-[#A7E9CA]">
                   {orders.length}
                 </span>
               )}
@@ -792,23 +797,23 @@ export default function App() {
             <button
               type="button"
               onClick={() => setAccountOpen(true)}
-              className="flex h-10 items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-2.5 text-xs font-semibold text-slate-200 hover:bg-white/15"
+              className="flex h-10 items-center gap-1.5 rounded-xl border border-[#C6BAFF] bg-[#F3F0FF] px-2.5 text-xs font-semibold text-[#243B70] transition-colors hover:bg-[#DCD5FF] whitespace-nowrap"
               aria-label="Customer Account"
             >
-              <User className="h-4 w-4 text-cyan-300" />
+              <User className="h-4 w-4 text-[#3B267D]" />
               <span className="hidden xl:inline">Account</span>
             </button>
 
             <button
               type="button"
               onClick={() => navigateTo('lists')}
-              className="relative flex h-10 items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-2.5 text-xs font-semibold text-slate-200 hover:bg-white/15"
+              className="relative flex h-10 items-center gap-1.5 rounded-xl border border-[#FFC0D8] bg-[#FFF2F7] px-2.5 text-xs font-semibold text-[#243B70] transition-colors hover:bg-[#FFE0EC] whitespace-nowrap"
               aria-label="Wishlist and Shopping Lists"
             >
-              <Heart className="h-4 w-4 text-rose-400" />
+              <Heart className="h-4 w-4 text-[#E11D48]" />
               <span className="hidden xl:inline">Wishlist</span>
               {wishlistIds.length > 0 && (
-                <span className="rounded-md bg-rose-500 px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-white">
+                <span className="rounded-md bg-[#E11D48] px-1.5 py-0.5 font-mono-tabular text-[10px] font-bold text-white">
                   {wishlistIds.length}
                 </span>
               )}
@@ -817,12 +822,12 @@ export default function App() {
             <button
               type="button"
               onClick={() => setBagOpen(true)}
-              className="relative flex h-10 items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3 text-xs font-semibold text-white hover:bg-white/20"
+              className="relative flex h-10 items-center gap-1.5 rounded-xl border border-[#F7DA82] bg-[#FFF0C2]/80 px-3 text-xs font-bold text-[#243B70] transition-colors hover:bg-[#FFF0C2] whitespace-nowrap"
               aria-label="Open Shopping Cart"
             >
-              <ShoppingBag className="h-4 w-4 text-cyan-300" />
+              <ShoppingBag className="h-4 w-4 text-[#7A4B00]" />
               <span className="hidden sm:inline">Cart</span>
-              <span className="rounded-md bg-cyan-400 px-1.5 py-0.5 font-mono-tabular text-[10px] font-extrabold text-slate-950">
+              <span className="rounded-md bg-[#243B70] px-1.5 py-0.5 font-mono-tabular text-[10px] font-extrabold text-white">
                 {totalCartCount}
               </span>
             </button>
@@ -830,16 +835,16 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateTo('assistant')}
-              className="hidden h-10 items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 px-3.5 text-xs font-bold text-slate-950 transition-opacity hover:opacity-95 sm:flex"
+              className="hidden h-10 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#DDF3FF] via-[#DCD5FF] to-[#FFE0EC] border border-[#B9C9FF] px-3.5 text-xs font-bold text-[#243B70] shadow-xs transition-all hover:shadow-md sm:flex whitespace-nowrap"
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <Sparkles className="h-3.5 w-3.5 text-[#4F46E5]" />
               <span>AI Assistant</span>
             </button>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#B9C9FF] bg-[#F5F8FF] text-[#243B70] md:hidden"
               aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -848,15 +853,15 @@ export default function App() {
         </div>
 
         {/* Mobile Search Bar */}
-        <div className="border-t border-white/10 px-4 py-2.5 md:hidden">
-          <form onSubmit={handleGlobalSearchSubmit} className="flex items-center overflow-hidden rounded-xl bg-white">
-            <Search className="ml-3 h-4 w-4 shrink-0 text-slate-400" />
+        <div className="border-t border-[#DDF3FF] bg-[#F8FBFF] px-4 py-2.5 md:hidden">
+          <form onSubmit={handleGlobalSearchSubmit} className="flex items-center overflow-hidden rounded-xl border border-[#B9C9FF] bg-white">
+            <Search className="ml-3 h-4 w-4 shrink-0 text-[#4F6BFF]" />
             <input
               type="text"
               value={globalSearchInput}
               onChange={(e) => setGlobalSearchInput(e.target.value)}
               placeholder="Search products, stores or brands..."
-              className="h-10 flex-1 bg-transparent px-2.5 text-xs text-[#0B1228] focus:outline-none"
+              className="h-10 flex-1 bg-transparent px-2.5 text-xs text-[#243B70] focus:outline-none"
             />
             <button
               type="button"
@@ -864,20 +869,20 @@ export default function App() {
                 setOpenVisualSearch(true);
                 navigateTo('finder');
               }}
-              className="px-2.5 text-violet-700"
+              className="px-2.5 text-[#6366F1]"
               aria-label="Visual AI Search"
             >
               <Camera className="h-4 w-4" />
             </button>
-            <button type="submit" className="h-10 bg-cyan-400 px-3 text-xs font-bold text-slate-950">
+            <button type="submit" className="h-10 bg-gradient-to-r from-[#3B82F6] to-[#6366F1] px-3 text-xs font-bold text-white">
               Go
             </button>
           </form>
         </div>
 
-        {/* White Sub-Navbar */}
-        <nav className="border-t border-slate-200 bg-white text-[#0B1228]" aria-label="Primary Mall Navigation">
-          <div className="no-scrollbar mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4 py-1.5 sm:px-6">
+        {/* Pastel-Accented Sub-Navbar */}
+        <nav className="border-t border-[#E6EEFF] bg-gradient-to-r from-white via-[#F7FAFF] to-white text-[#243B70]" aria-label="Primary Mall Navigation">
+          <div className="no-scrollbar mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4 py-2 sm:px-6">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = section === item.id;
@@ -891,13 +896,13 @@ export default function App() {
                     }
                     navigateTo(item.id);
                   }}
-                  className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                  className={`flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap ${
                     active
-                      ? 'bg-[#0B1228] text-white'
-                      : 'text-slate-700 hover:bg-slate-100 hover:text-[#0B1228]'
+                      ? 'bg-gradient-to-r from-[#DDF3FF] via-[#DCD5FF] to-[#FFE0EC] text-[#243B70] border border-[#B9C9FF] shadow-2xs font-bold'
+                      : 'text-[#243B70]/80 hover:bg-[#EEF4FF] hover:text-[#243B70]'
                   }`}
                 >
-                  <Icon className={`h-3.5 w-3.5 ${active ? 'text-cyan-300' : 'text-violet-600'}`} />
+                  <Icon className={`h-3.5 w-3.5 ${active ? 'text-[#4F46E5]' : 'text-[#6366F1]'}`} />
                   <span>{item.label}</span>
                 </button>
               );
@@ -907,7 +912,7 @@ export default function App() {
 
         {/* Mobile Dropdown Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="border-t border-slate-200 bg-white px-4 py-3 text-[#0B1228] md:hidden">
+          <div className="border-t border-[#DDF3FF] bg-white px-4 py-3 text-[#243B70] md:hidden">
             <div className="grid grid-cols-2 gap-2">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
@@ -915,14 +920,19 @@ export default function App() {
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => navigateTo(item.id)}
+                    onClick={() => {
+                      if (item.id === 'finder') {
+                        setOpenVisualSearch(false);
+                      }
+                      navigateTo(item.id);
+                    }}
                     className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold ${
                       section === item.id
-                        ? 'border-[#0B1228] bg-[#0B1228] text-white'
-                        : 'border-slate-200 bg-slate-50 text-[#0B1228]'
+                        ? 'border-[#B9C9FF] bg-gradient-to-r from-[#DDF3FF] to-[#DCD5FF] text-[#243B70] font-bold'
+                        : 'border-[#E6EEFF] bg-[#F8FBFF] text-[#243B70]'
                     }`}
                   >
-                    <Icon className="h-3.5 w-3.5 text-cyan-600" />
+                    <Icon className="h-3.5 w-3.5 text-[#4F46E5]" />
                     <span>{item.label}</span>
                   </button>
                 );
@@ -933,7 +943,7 @@ export default function App() {
       </header>
 
       {/* Main Content Container */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-4 sm:px-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-5 sm:px-6">
         {section === 'home' && (
           <HomeView
             wishlistIds={wishlistIds}
@@ -948,6 +958,14 @@ export default function App() {
             onToggleCompare={handleToggleCompare}
             onLocateStore={handleLocateStore}
             onFilterStoreInFinder={handleFilterStoreInFinder}
+            onOpenDiningVenue={(venueId) => {
+              setPendingDiningVenueId(venueId || null);
+              navigateTo('dining');
+            }}
+            onOpenMovie={(movieId) => {
+              setPendingMovieId(movieId);
+              navigateTo('dining');
+            }}
           />
         )}
 
@@ -1019,7 +1037,15 @@ export default function App() {
           />
         )}
 
-        {section === 'dining' && <DiningView onLocateStore={handleLocateStore} />}
+        {section === 'dining' && (
+          <DiningView
+            onLocateStore={handleLocateStore}
+            initialVenueId={pendingDiningVenueId}
+            onConsumeInitialVenue={() => setPendingDiningVenueId(null)}
+            initialMovieId={pendingMovieId}
+            onConsumeInitialMovie={() => setPendingMovieId(null)}
+          />
+        )}
 
         {section === 'gifts' && (
           <GiftFinderView
@@ -1086,22 +1112,22 @@ export default function App() {
 
       {/* Floating Compare Bar */}
       {compareIds.length > 0 && (
-        <div className="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-2xl border border-slate-700 bg-[#0B1228] px-4 py-2.5 text-white shadow-2xl">
-          <Scale className="h-4 w-4 text-cyan-300" />
-          <span className="text-xs font-semibold">
+        <div className="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-2xl border border-[#B9C9FF] bg-white/95 px-4 py-2.5 text-[#243B70] shadow-[0_14px_34px_-10px_rgba(36,59,112,0.28)] backdrop-blur-md">
+          <Scale className="h-4 w-4 text-[#4F46E5]" />
+          <span className="text-xs font-bold whitespace-nowrap">
             {compareIds.length}/3 Products Selected to Compare
           </span>
           <button
             type="button"
             onClick={() => setCompareOpen(true)}
-            className="rounded-lg bg-gradient-to-r from-cyan-400 to-violet-500 px-3 py-1.5 text-xs font-bold text-slate-950"
+            className="rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#6366F1] px-3 py-1.5 text-xs font-bold text-white whitespace-nowrap"
           >
             Compare Now
           </button>
           <button
             type="button"
             onClick={() => setCompareIds([])}
-            className="text-xs text-slate-400 hover:text-white"
+            className="text-xs font-semibold text-[#243B70]/70 hover:text-[#243B70]"
           >
             Clear
           </button>
@@ -1110,83 +1136,83 @@ export default function App() {
 
       {/* Toast Notification */}
       {toastMsg && (
-        <div className="fixed bottom-4 right-4 z-50 rounded-xl bg-[#0B1228] px-4 py-2.5 text-xs font-semibold text-white shadow-xl ring-1 ring-cyan-400/40">
+        <div className="fixed bottom-4 right-4 z-50 rounded-2xl border border-[#A7E9CA] bg-[#EEFCF5] px-4 py-2.5 text-xs font-bold text-[#0F5D42] shadow-[0_12px_28px_-8px_rgba(16,185,129,0.35)]">
           {toastMsg}
         </div>
       )}
 
-      {/* Footer */}
-      <footer className="mt-12 border-t border-slate-200 bg-[#0B1228] text-slate-300">
+      {/* Bright Luxury Pastel Footer */}
+      <footer className="mt-14 border-t border-[#B9C9FF]/50 bg-gradient-to-br from-[#F0F9FF] via-[#F5F2FF] to-[#FFF2F7] text-[#243B70]">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-10 sm:px-6 md:grid-cols-4">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2.5">
-              <span className="font-display text-xl font-extrabold text-white">MALLORA</span>
-              <span className="text-xs text-cyan-300">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="font-display text-xl font-extrabold text-[#243B70]">MALLORA</span>
+              <span className="rounded-full bg-white/90 px-3 py-0.5 text-xs font-semibold text-[#4F46E5] border border-[#C6BAFF]">
                 Your Entire Mall. One Intelligent Destination.
               </span>
             </div>
-            <p className="mt-3 max-w-md text-xs leading-relaxed text-slate-400">
+            <p className="mt-3 max-w-md text-xs leading-relaxed text-[#243B70]/80">
               {selectedMall.name} · {selectedMall.address}. Open daily {selectedMall.hours}. Store listings, products, ₹ prices, offers, and inventory shown in MALLORA are simulated demo previews, not official brand partnerships or live stock.
             </p>
           </div>
 
           <div>
-            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-white">
+            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#243B70]">
               Explore Mall
             </h3>
-            <ul className="mt-3 space-y-2 text-xs">
+            <ul className="mt-3 space-y-2 text-xs font-medium text-[#243B70]/85">
               <li>
-                <button type="button" onClick={() => navigateTo('finder')} className="hover:text-cyan-300">
+                <button type="button" onClick={() => navigateTo('finder')} className="hover:text-[#4F46E5]">
                   155+ Products Catalogue
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => navigateTo('stores')} className="hover:text-cyan-300">
+                <button type="button" onClick={() => navigateTo('stores')} className="hover:text-[#4F46E5]">
                   42-Store Directory
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => navigateTo('map')} className="hover:text-cyan-300">
+                <button type="button" onClick={() => navigateTo('map')} className="hover:text-[#4F46E5]">
                   3-Floor Interactive Map
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => navigateTo('dining')} className="hover:text-cyan-300">
-                  Food Court, Cafes & IMAX
+                <button type="button" onClick={() => navigateTo('dining')} className="hover:text-[#4F46E5]">
+                  Food Court, Cafes &amp; IMAX
                 </button>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-white">
+            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#243B70]">
               Smart Tools
             </h3>
-            <ul className="mt-3 space-y-2 text-xs">
+            <ul className="mt-3 space-y-2 text-xs font-medium text-[#243B70]/85">
               <li>
-                <button type="button" onClick={() => navigateTo('assistant')} className="hover:text-cyan-300">
+                <button type="button" onClick={() => navigateTo('assistant')} className="hover:text-[#4F46E5]">
                   MALLORA AI Shopping Assistant
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => navigateTo('itinerary')} className="hover:text-cyan-300">
-                  AI Budget & Route Planner
+                <button type="button" onClick={() => navigateTo('itinerary')} className="hover:text-[#4F46E5]">
+                  AI Budget &amp; Route Planner
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => navigateTo('gifts')} className="hover:text-cyan-300">
+                <button type="button" onClick={() => navigateTo('gifts')} className="hover:text-[#4F46E5]">
                   Curated Gift Finder
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => navigateTo('offers')} className="hover:text-cyan-300">
+                <button type="button" onClick={() => navigateTo('offers')} className="hover:text-[#4F46E5]">
                   Exclusive Mall Deals
                 </button>
               </li>
             </ul>
           </div>
         </div>
-        <div className="border-t border-white/10 py-4 text-center text-[11px] text-slate-500">
+        <div className="border-t border-[#B9C9FF]/40 bg-white/50 py-4 text-center text-[11px] font-medium text-[#243B70]/70">
           MALLORA Smart Shopping Mall Platform · Demo Retail Experience
         </div>
       </footer>

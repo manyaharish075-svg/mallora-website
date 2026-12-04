@@ -183,30 +183,30 @@ export const SmartMultiStoreCart: React.FC<SmartMultiStoreCartProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs transition-opacity"
+      className="fixed inset-0 z-50 flex justify-end bg-[#243B70]/35 backdrop-blur-xs transition-opacity"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="MALLORA Smart Shopping Cart"
     >
       <aside
-        className="flex h-full w-full max-w-xl flex-col border-l border-slate-200 bg-white shadow-2xl"
+        className="flex h-full w-full max-w-xl flex-col border-l border-[#B9C9FF] bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cart Header */}
-        <div className="flex items-center justify-between border-b border-white/10 bg-[#0B1228] px-6 py-4.5 text-white">
+        <div className="flex items-center justify-between border-b border-[#B9C9FF]/60 bg-gradient-to-r from-[#DDF3FF] via-[#F3F0FF] to-[#FFE0EC] px-6 py-4.5 text-[#243B70]">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-violet-600 text-slate-950 font-bold">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#243B70] text-[#DDF3FF] font-bold shadow-xs">
               <ShoppingBag className="h-4 w-4" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="font-display text-base font-bold text-white">Smart Shopping Cart</h2>
-                <span className="rounded-full bg-cyan-400/20 px-2 py-0.5 font-mono-tabular text-xs font-bold text-cyan-300">
+                <h2 className="font-display text-base font-extrabold text-[#243B70]">Smart Shopping Cart</h2>
+                <span className="rounded-full bg-white/90 border border-[#B9C9FF] px-2 py-0.5 font-mono-tabular text-xs font-bold text-[#4F46E5]">
                   {totalItemCount} {totalItemCount === 1 ? 'item' : 'items'}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-300">
+              <p className="text-[11px] text-[#243B70]/75">
                 Multi-Store In-Mall Fulfilment · {storeGroups.length} {storeGroups.length === 1 ? 'Store' : 'Stores'}
               </p>
             </div>
@@ -214,7 +214,7 @@ export const SmartMultiStoreCart: React.FC<SmartMultiStoreCartProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#B9C9FF] bg-white/85 text-[#243B70] hover:bg-white"
             aria-label="Close cart drawer"
           >
             <X className="h-4 w-4" />
@@ -222,20 +222,20 @@ export const SmartMultiStoreCart: React.FC<SmartMultiStoreCartProps> = ({
         </div>
 
         {/* Scrollable Content Body */}
-        <div className="flex-1 overflow-y-auto bg-[#F8FAFC] px-5 py-5 sm:px-6">
+        <div className="flex-1 overflow-y-auto bg-[#F8FAFF] px-5 py-5 sm:px-6">
           {items.length === 0 ? (
             <div className="flex min-h-[380px] flex-col items-center justify-center py-12 text-center">
               <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
                 <ShoppingBag className="h-8 w-8 text-slate-400" />
               </div>
-              <h3 className="mt-4 font-display text-lg font-bold text-[#0B1228]">Your Cart is Empty</h3>
+              <h3 className="mt-4 font-display text-lg font-bold text-[#243B70]">Your Cart is Empty</h3>
               <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-slate-500">
                 Add products from Max, Reliance Trends, Westside, Croma, Reliance Digital, Shoppers Stop, and 42 mall stores.
               </p>
               <button
                 type="button"
                 onClick={onContinueShopping}
-                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0B1228] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#1E293B]"
+                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#243B70] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#1b2d56]"
               >
                 <span>Continue Shopping Mall</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -256,7 +256,7 @@ export const SmartMultiStoreCart: React.FC<SmartMultiStoreCartProps> = ({
                         <StoreIcon className="h-3.5 w-3.5" />
                       </div>
                       <div className="min-w-0">
-                        <h4 className="truncate font-display text-xs font-bold text-[#0B1228]">
+                        <h4 className="truncate font-display text-xs font-bold text-[#243B70]">
                           {group.storeName}
                         </h4>
                         <p className="flex items-center gap-1 text-[11px] text-slate-500">
@@ -266,7 +266,7 @@ export const SmartMultiStoreCart: React.FC<SmartMultiStoreCartProps> = ({
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono-tabular text-xs font-bold text-[#0B1228]">
+                      <span className="font-mono-tabular text-xs font-bold text-[#243B70]">
                         Subtotal: {formatINR(group.subtotal)}
                       </span>
                       <button
@@ -308,7 +308,7 @@ export const SmartMultiStoreCart: React.FC<SmartMultiStoreCartProps> = ({
                                     <p className="truncate text-[10px] font-bold uppercase tracking-wider text-violet-700">
                                       {item.product.brand}
                                     </p>
-                                    <h5 className="line-clamp-1 font-display text-xs font-bold text-[#0B1228]">
+                                    <h5 className="line-clamp-1 font-display text-xs font-bold text-[#243B70]">
                                       {item.product.name}
                                     </h5>
                                     <p className="text-[11px] text-slate-500">
@@ -337,7 +337,7 @@ export const SmartMultiStoreCart: React.FC<SmartMultiStoreCartProps> = ({
                                   >
                                     <Minus className="h-3 w-3" />
                                   </button>
-                                  <span className="w-5 text-center font-mono-tabular text-xs font-bold text-[#0B1228]">
+                                  <span className="w-5 text-center font-mono-tabular text-xs font-bold text-[#243B70]">
                                     {item.quantity}
                                   </span>
                                   <button
@@ -352,7 +352,7 @@ export const SmartMultiStoreCart: React.FC<SmartMultiStoreCartProps> = ({
 
                                 {/* Line Price */}
                                 <div className="text-right">
-                                  <span className="font-mono-tabular text-xs font-bold text-[#0B1228]">
+                                  <span className="font-mono-tabular text-xs font-bold text-[#243B70]">
                                     {formatINR(lineCost)}
                                   </span>
                                   {hasLineSavings && (
@@ -398,7 +398,7 @@ export const SmartMultiStoreCart: React.FC<SmartMultiStoreCartProps> = ({
                   <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
                     <div className="flex items-center gap-2">
                       <Bookmark className="h-4 w-4 text-violet-700" />
-                      <h4 className="font-display text-xs font-bold text-[#0B1228]">
+                      <h4 className="font-display text-xs font-bold text-[#243B70]">
                         Saved for Later ({savedForLater.length})
                       </h4>
                     </div>
@@ -416,7 +416,7 @@ export const SmartMultiStoreCart: React.FC<SmartMultiStoreCartProps> = ({
                             className="h-12 w-12 shrink-0 rounded-lg border border-slate-100"
                           />
                           <div className="min-w-0">
-                            <h5 className="truncate text-xs font-bold text-[#0B1228]">{item.product.name}</h5>
+                            <h5 className="truncate text-xs font-bold text-[#243B70]">{item.product.name}</h5>
                             <p className="text-[11px] text-slate-500">
                               {item.variant} · {formatINR(item.product.price)} · {item.product.storeName}
                             </p>
@@ -426,7 +426,7 @@ export const SmartMultiStoreCart: React.FC<SmartMultiStoreCartProps> = ({
                           <button
                             type="button"
                             onClick={() => onMoveToCartFromSaved(item)}
-                            className="rounded-lg bg-[#0B1228] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#1E293B]"
+                            className="rounded-lg bg-[#243B70] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#1b2d56]"
                           >
                             Move to Cart
                           </button>
@@ -461,7 +461,7 @@ export const SmartMultiStoreCart: React.FC<SmartMultiStoreCartProps> = ({
                     value={promoInput}
                     onChange={(e) => setPromoInput(e.target.value)}
                     placeholder="Enter coupon (e.g. NIKE15, CROMA3K, TITAN10)"
-                    className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-8 pr-3 text-xs text-[#0B1228] placeholder:text-slate-400 focus:border-violet-500 focus:outline-none uppercase"
+                    className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-8 pr-3 text-xs text-[#243B70] placeholder:text-slate-400 focus:border-violet-500 focus:outline-none uppercase"
                   />
                 </div>
                 {appliedPromoCode ? (
@@ -475,7 +475,7 @@ export const SmartMultiStoreCart: React.FC<SmartMultiStoreCartProps> = ({
                 ) : (
                   <button
                     type="submit"
-                    className="h-9 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs font-semibold text-[#0B1228] hover:border-violet-400"
+                    className="h-9 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs font-semibold text-[#243B70] hover:border-violet-400"
                   >
                     Apply
                   </button>
@@ -489,7 +489,7 @@ export const SmartMultiStoreCart: React.FC<SmartMultiStoreCartProps> = ({
             <div className="space-y-1.5 border-t border-slate-100 pt-3 text-xs">
               <div className="flex justify-between text-slate-600">
                 <span>Items Subtotal ({totalItemCount} items across {storeGroups.length} stores)</span>
-                <span className="font-mono-tabular font-medium text-[#0B1228]">{formatINR(rawSubtotal)}</span>
+                <span className="font-mono-tabular font-medium text-[#243B70]">{formatINR(rawSubtotal)}</span>
               </div>
               {catalogSavings > 0 && (
                 <div className="flex justify-between text-emerald-700">
@@ -507,9 +507,9 @@ export const SmartMultiStoreCart: React.FC<SmartMultiStoreCartProps> = ({
                 <span>In-Mall Store Pickup Fee</span>
                 <span className="font-semibold text-emerald-700">FREE</span>
               </div>
-              <div className="flex justify-between border-t border-slate-200 pt-2 text-sm font-bold text-[#0B1228]">
+              <div className="flex justify-between border-t border-slate-200 pt-2 text-sm font-bold text-[#243B70]">
                 <span>Total Payable</span>
-                <span className="font-mono-tabular text-base text-[#0B1228]">{formatINR(totalPayable)}</span>
+                <span className="font-mono-tabular text-base text-[#243B70]">{formatINR(totalPayable)}</span>
               </div>
             </div>
 
@@ -518,7 +518,7 @@ export const SmartMultiStoreCart: React.FC<SmartMultiStoreCartProps> = ({
               <button
                 type="button"
                 onClick={onContinueShopping}
-                className="flex h-11 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 text-xs font-semibold text-[#0B1228] hover:border-violet-400 sm:w-1/3"
+                className="flex h-11 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 text-xs font-semibold text-[#243B70] hover:border-violet-400 sm:w-1/3"
               >
                 <span>Continue Shopping</span>
               </button>

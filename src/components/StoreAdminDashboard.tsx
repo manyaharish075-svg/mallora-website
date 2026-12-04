@@ -19,6 +19,7 @@ import {
 import { MALL_STORES, FloorNumber, formatINR } from '../data/mallData';
 import { ProductVisual } from './ProductVisual';
 import { StoreSubOrder, CustomerInfo, PaymentStatus } from '../types/orderTypes';
+import { StoreBrandLogo } from './BrandLogo';
 
 interface StorePortalOrderEntry {
   orderId: string;
@@ -217,24 +218,27 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
   return (
     <div className="mx-auto max-w-6xl space-y-6 pb-20 pt-2">
       {/* Header with Store Selector & Staff Badge */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl bg-[#0B1228] p-6 text-white sm:flex-row sm:items-center sm:p-7">
-        <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-600 text-white font-bold">
-            <StoreIcon className="h-6 w-6" />
-          </div>
+      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[#B9C9FF]/70 bg-gradient-to-br from-[#DDF3FF] via-[#F3F0FF] to-[#FFE0EC] p-6 text-[#243B70] shadow-xs sm:flex-row sm:items-center sm:p-7">
+        <div className="flex items-center gap-3.5">
+          <StoreBrandLogo
+            storeId={currentStore.id}
+            name={currentStore.name}
+            accentColor={currentStore.accentColor}
+            size="md"
+          />
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#4F46E5]">
                 Authorised Store Staff Portal
               </span>
-              <span className="rounded-md bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+              <span className="rounded-md bg-[#D7F7E8] border border-[#A7F3D0] px-2 py-0.5 text-[10px] font-bold text-[#14532D]">
                 Store Verified
               </span>
             </div>
-            <h1 className="mt-0.5 font-display text-2xl font-bold tracking-tight text-white">
+            <h1 className="mt-0.5 font-display text-2xl font-extrabold tracking-tight text-[#243B70]">
               {currentStore.name} Desk
             </h1>
-            <p className="text-xs text-slate-300">
+            <p className="text-xs text-[#243B70]/75">
               Floor {currentStore.floor} · {currentStore.wing} · {currentStore.unit}
             </p>
           </div>
@@ -242,29 +246,29 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
 
         {/* Store Selector & Staff Identity Controls */}
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3 py-1.5">
-            <span className="text-xs text-slate-400">Switch Store:</span>
+          <div className="flex items-center gap-1.5 rounded-xl border border-[#B9C9FF] bg-white/90 px-3 py-1.5">
+            <span className="text-xs font-medium text-[#243B70]/65">Switch Store:</span>
             <select
               value={selectedStoreId}
               onChange={(e) => setSelectedStoreId(e.target.value)}
-              className="cursor-pointer bg-transparent text-xs font-bold text-white focus:outline-none"
+              className="cursor-pointer bg-transparent text-xs font-bold text-[#243B70] focus:outline-none"
               aria-label="Select store to manage"
             >
               {MALL_STORES.map((s) => (
-                <option key={s.id} value={s.id} className="bg-[#0B1228] text-white">
+                <option key={s.id} value={s.id} className="bg-white text-[#243B70]">
                   {s.name} (F{s.floor})
                 </option>
               ))}
             </select>
           </div>
 
-          <div className="flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-slate-300">
-            <span className="text-slate-400">Staff:</span>
+          <div className="flex items-center gap-1.5 rounded-xl border border-[#B9C9FF] bg-white/80 px-3 py-1.5 text-xs text-[#243B70]">
+            <span className="text-[#243B70]/65">Staff:</span>
             <input
               type="text"
               value={staffName}
               onChange={(e) => setStaffName(e.target.value)}
-              className="w-36 bg-transparent font-medium text-white focus:outline-none"
+              className="w-36 bg-transparent font-semibold text-[#243B70] focus:outline-none"
               placeholder="Staff Name / ID"
               title="Staff Name"
             />
@@ -273,10 +277,10 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
           <button
             type="button"
             onClick={fetchStoreData}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white hover:bg-white/20"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#B9C9FF] bg-white/90 text-[#243B70] hover:bg-white"
             title="Refresh Store Data"
           >
-            <RotateCcw className="h-4 w-4 text-cyan-300" />
+            <RotateCcw className="h-4 w-4 text-[#4F46E5]" />
           </button>
         </div>
       </div>
@@ -302,7 +306,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
           onClick={() => setActiveTab('INCOMING')}
           className={`flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-colors ${
             activeTab === 'INCOMING'
-              ? 'bg-[#0B1228] text-white'
+              ? 'bg-[#243B70] text-white'
               : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
           }`}
         >
@@ -317,7 +321,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
           onClick={() => setActiveTab('PROCESSING')}
           className={`flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-colors ${
             activeTab === 'PROCESSING'
-              ? 'bg-[#0B1228] text-white'
+              ? 'bg-[#243B70] text-white'
               : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
           }`}
         >
@@ -332,7 +336,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
           onClick={() => setActiveTab('VERIFY_PICKUP')}
           className={`flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-colors ${
             activeTab === 'VERIFY_PICKUP'
-              ? 'bg-[#0B1228] text-white'
+              ? 'bg-[#243B70] text-white'
               : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
           }`}
         >
@@ -345,7 +349,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
           onClick={() => setActiveTab('INVENTORY')}
           className={`flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-colors ${
             activeTab === 'INVENTORY'
-              ? 'bg-[#0B1228] text-white'
+              ? 'bg-[#243B70] text-white'
               : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
           }`}
         >
@@ -358,7 +362,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
           onClick={() => setActiveTab('COMPLETED')}
           className={`flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-colors ${
             activeTab === 'COMPLETED'
-              ? 'bg-[#0B1228] text-white'
+              ? 'bg-[#243B70] text-white'
               : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
           }`}
         >
@@ -370,7 +374,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
       {activeTab === 'INCOMING' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-sm font-bold text-[#0B1228]">
+            <h2 className="font-display text-sm font-bold text-[#243B70]">
               New Incoming Orders Assigned to {currentStore.name} ({incomingOrders.length})
             </h2>
             <p className="text-xs text-slate-500">Confirm stock availability to start processing.</p>
@@ -379,7 +383,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
           {incomingOrders.length === 0 ? (
             <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center text-slate-500">
               <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-500" />
-              <p className="mt-2 text-sm font-bold text-[#0B1228]">No Pending Incoming Orders</p>
+              <p className="mt-2 text-sm font-bold text-[#243B70]">No Pending Incoming Orders</p>
               <p className="mt-1 text-xs text-slate-400">All assigned orders have been accepted or packaged.</p>
             </div>
           ) : (
@@ -392,7 +396,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
                   <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-mono-tabular text-sm font-bold text-[#0B1228]">
+                        <span className="font-mono-tabular text-sm font-bold text-[#243B70]">
                           Order #{entry.orderId}
                         </span>
                         <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
@@ -403,7 +407,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
                         Placed by {entry.customer.name} ({entry.customer.phone})
                       </p>
                     </div>
-                    <span className="font-mono-tabular text-sm font-bold text-[#0B1228]">
+                    <span className="font-mono-tabular text-sm font-bold text-[#243B70]">
                       {formatINR(entry.subOrder.subtotal)}
                     </span>
                   </div>
@@ -416,19 +420,19 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
                           <ProductVisual
                             image={item.image}
                             artworkType={item.artworkType}
-                            colorHex="#0B1228"
+                            colorHex="#243B70"
                             secondaryHex="#38BDF8"
                             alt={item.name}
                             className="h-10 w-10 shrink-0 rounded-lg border border-slate-100"
                           />
                           <div className="min-w-0">
-                            <p className="truncate font-semibold text-[#0B1228]">{item.name}</p>
+                            <p className="truncate font-semibold text-[#243B70]">{item.name}</p>
                             <p className="text-[10px] text-slate-500">
                               Variant: {item.variant} · Qty: {item.quantity}
                             </p>
                           </div>
                         </div>
-                        <span className="font-mono-tabular font-bold text-[#0B1228]">
+                        <span className="font-mono-tabular font-bold text-[#243B70]">
                           {formatINR(item.price * item.quantity)}
                         </span>
                       </div>
@@ -438,14 +442,14 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
                   {/* Pickup Code Preview */}
                   <div className="rounded-xl border border-slate-100 bg-slate-50 p-2.5 text-xs flex justify-between items-center">
                     <span className="text-slate-500 text-[11px]">Assigned Pickup Code:</span>
-                    <span className="font-mono-tabular font-bold text-[#0B1228]">{entry.subOrder.pickupCode}</span>
+                    <span className="font-mono-tabular font-bold text-[#243B70]">{entry.subOrder.pickupCode}</span>
                   </div>
 
                   <div className="flex gap-2 pt-1">
                     <button
                       type="button"
                       onClick={() => handleAcceptOrder(entry.orderId)}
-                      className="flex-1 rounded-xl bg-[#0B1228] py-2.5 text-xs font-semibold text-white hover:bg-[#1E293B]"
+                      className="flex-1 rounded-xl bg-[#243B70] py-2.5 text-xs font-semibold text-white hover:bg-[#1b2d56]"
                     >
                       Accept Order & Start Packing
                     </button>
@@ -462,7 +466,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
         <div className="space-y-6">
           {/* Packing in Progress */}
           <div>
-            <h3 className="font-display text-sm font-bold text-[#0B1228] mb-3">
+            <h3 className="font-display text-sm font-bold text-[#243B70] mb-3">
               Packing in Progress ({processingOrders.length})
             </h3>
             {processingOrders.length === 0 ? (
@@ -475,7 +479,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
                   <div key={entry.orderId} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
                     <div className="flex justify-between items-start border-b border-slate-100 pb-2">
                       <div>
-                        <span className="font-mono-tabular font-bold text-xs text-[#0B1228]">
+                        <span className="font-mono-tabular font-bold text-xs text-[#243B70]">
                           Order #{entry.orderId}
                         </span>
                         <p className="text-[11px] text-slate-500">Customer: {entry.customer.name}</p>
@@ -495,7 +499,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
 
                     <div className="rounded-xl bg-slate-50 p-2.5 text-xs flex justify-between items-center">
                       <span className="text-slate-500">Expected Customer Code:</span>
-                      <span className="font-mono-tabular font-bold text-[#0B1228]">{entry.subOrder.pickupCode}</span>
+                      <span className="font-mono-tabular font-bold text-[#243B70]">{entry.subOrder.pickupCode}</span>
                     </div>
 
                     <button
@@ -513,7 +517,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
 
           {/* Ready for Customer Collection */}
           <div>
-            <h3 className="font-display text-sm font-bold text-[#0B1228] mb-3">
+            <h3 className="font-display text-sm font-bold text-[#243B70] mb-3">
               Waiting at Counter for Customer Pickup ({readyOrders.length})
             </h3>
             {readyOrders.length === 0 ? (
@@ -526,7 +530,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
                   <div key={entry.orderId} className="rounded-2xl border border-cyan-200 bg-cyan-50/40 p-5 shadow-xs space-y-3">
                     <div className="flex justify-between items-start border-b border-cyan-100 pb-2">
                       <div>
-                        <span className="font-mono-tabular font-bold text-xs text-[#0B1228]">
+                        <span className="font-mono-tabular font-bold text-xs text-[#243B70]">
                           Order #{entry.orderId}
                         </span>
                         <p className="text-[11px] text-slate-500">Customer: {entry.customer.name} ({entry.customer.phone})</p>
@@ -539,7 +543,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
                     <div className="rounded-xl bg-white p-3 text-xs flex justify-between items-center border border-cyan-200">
                       <div>
                         <p className="text-[10px] font-bold uppercase text-slate-400">Required Pickup Code</p>
-                        <p className="font-mono-tabular font-extrabold text-sm text-[#0B1228]">{entry.subOrder.pickupCode}</p>
+                        <p className="font-mono-tabular font-extrabold text-sm text-[#243B70]">{entry.subOrder.pickupCode}</p>
                       </div>
                       <button
                         type="button"
@@ -548,7 +552,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
                           setVerificationOrderId(entry.orderId);
                           setVerificationCodeInput(entry.subOrder.pickupCode);
                         }}
-                        className="rounded-lg bg-[#0B1228] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#1E293B]"
+                        className="rounded-lg bg-[#243B70] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#1b2d56]"
                       >
                         Enter Code to Collect
                       </button>
@@ -568,7 +572,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100 text-violet-700">
               <KeyRound className="h-6 w-6" />
             </div>
-            <h2 className="mt-3 font-display text-lg font-bold text-[#0B1228]">
+            <h2 className="mt-3 font-display text-lg font-bold text-[#243B70]">
               Verify Customer Pickup Code
             </h2>
             <p className="mt-1 text-xs text-slate-500">
@@ -578,7 +582,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
 
           <form onSubmit={handleVerifyPickupCode} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-[#0B1228] mb-1">
+              <label className="block text-xs font-bold text-[#243B70] mb-1">
                 Order ID (e.g. MLR-ORD-2026-7914) *
               </label>
               <input
@@ -587,12 +591,12 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
                 value={verificationOrderId}
                 onChange={(e) => setVerificationOrderId(e.target.value)}
                 placeholder="MLR-ORD-2026-XXXX"
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs text-[#0B1228] focus:border-violet-500 focus:outline-none font-mono-tabular uppercase"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs text-[#243B70] focus:border-violet-500 focus:outline-none font-mono-tabular uppercase"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#0B1228] mb-1">
+              <label className="block text-xs font-bold text-[#243B70] mb-1">
                 Customer Unique Pickup Code *
               </label>
               <input
@@ -601,7 +605,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
                 value={verificationCodeInput}
                 onChange={(e) => setVerificationCodeInput(e.target.value)}
                 placeholder="e.g. PK-TW-7914"
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-[#0B1228] focus:border-violet-500 focus:outline-none font-mono-tabular font-bold uppercase tracking-wider"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-[#243B70] focus:border-violet-500 focus:outline-none font-mono-tabular font-bold uppercase tracking-wider"
               />
             </div>
 
@@ -659,7 +663,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
                     className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs text-left hover:bg-slate-100"
                   >
                     <div>
-                      <span className="font-bold font-mono-tabular text-[#0B1228]">{o.orderId}</span>
+                      <span className="font-bold font-mono-tabular text-[#243B70]">{o.orderId}</span>
                       <span className="text-slate-500 ml-2">({o.customer.name})</span>
                     </div>
                     <span className="font-mono-tabular font-bold text-violet-700">{o.subOrder.pickupCode}</span>
@@ -676,7 +680,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-display text-sm font-bold text-[#0B1228]">
+              <h2 className="font-display text-sm font-bold text-[#243B70]">
                 {currentStore.name} Inventory Management ({inventoryData.length} Products)
               </h2>
               <p className="text-xs text-slate-500">
@@ -693,9 +697,9 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
                     <span className="text-[10px] font-bold uppercase text-violet-700 tracking-wider">
                       {item.category}
                     </span>
-                    <h4 className="font-display text-xs font-bold text-[#0B1228]">{item.name}</h4>
+                    <h4 className="font-display text-xs font-bold text-[#243B70]">{item.name}</h4>
                     <p className="text-xs text-slate-500">
-                      Catalogue Price: <span className="font-bold text-[#0B1228]">{formatINR(item.price)}</span>
+                      Catalogue Price: <span className="font-bold text-[#243B70]">{formatINR(item.price)}</span>
                     </p>
                   </div>
 
@@ -764,7 +768,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
       {/* Tab 5: Completed Orders History */}
       {activeTab === 'COMPLETED' && (
         <div className="space-y-4">
-          <h2 className="font-display text-sm font-bold text-[#0B1228]">
+          <h2 className="font-display text-sm font-bold text-[#243B70]">
             Completed Order Handoffs for {currentStore.name} ({completedOrders.length})
           </h2>
           {completedOrders.length === 0 ? (
@@ -777,7 +781,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
                 <div key={entry.orderId} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono-tabular font-bold text-xs text-[#0B1228]">{entry.orderId}</span>
+                      <span className="font-mono-tabular font-bold text-xs text-[#243B70]">{entry.orderId}</span>
                       <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
                         COLLECTED
                       </span>
@@ -790,7 +794,7 @@ export const StoreAdminDashboard: React.FC<StoreAdminDashboardProps> = ({
                       {entry.subOrder.collectedAt ? new Date(entry.subOrder.collectedAt).toLocaleString('en-IN') : 'Recent'}
                     </p>
                   </div>
-                  <span className="font-mono-tabular font-bold text-xs text-[#0B1228]">
+                  <span className="font-mono-tabular font-bold text-xs text-[#243B70]">
                     {formatINR(entry.subOrder.subtotal)}
                   </span>
                 </div>
