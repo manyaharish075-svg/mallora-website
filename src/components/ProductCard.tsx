@@ -30,7 +30,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     : 0;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-violet-300 hover:shadow-xl">
       {/* Studio Image Area */}
       <div className="relative border-b border-slate-100 bg-white">
         <button
@@ -45,13 +45,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             colorHex={product.colorHex}
             secondaryHex={product.secondaryHex}
             alt={product.name}
-            className="aspect-[4/3] w-full"
+            className="aspect-[4/3] w-full transition-transform duration-300 group-hover:scale-105"
           />
         </button>
 
         {/* Top-Left Discount Percentage Badge */}
         {discountPct > 0 && (
-          <span className="absolute left-2.5 top-2.5 z-10 rounded-md bg-emerald-600 px-2 py-0.5 font-mono-tabular text-[11px] font-bold text-white shadow-xs">
+          <span className="absolute left-2.5 top-2.5 z-10 rounded-lg bg-gradient-to-r from-pink-500 to-purple-600 px-2.5 py-1 font-mono-tabular text-[11px] font-extrabold text-white shadow-md">
             {discountPct}% OFF
           </span>
         )}
@@ -138,9 +138,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <button
               type="button"
               onClick={() => onAddToCart(product)}
-              className="flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#0B1228] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1E293B] whitespace-nowrap"
+              className="flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600 px-3 py-2 text-xs font-bold text-white shadow-md transition-all hover:opacity-95 hover:shadow-lg whitespace-nowrap"
             >
-              <ShoppingBag className="h-3.5 w-3.5 text-cyan-300" />
+              <ShoppingBag className="h-4 w-4 text-cyan-200" />
               Add to Cart
             </button>
             <div className="grid grid-cols-2 gap-2">
