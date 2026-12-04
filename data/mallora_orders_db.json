@@ -1,0 +1,802 @@
+{
+  "orders": [
+    {
+      "id": "MLR-ORD-2026-6178",
+      "createdAt": "2026-12-03T17:03:36.003Z",
+      "updatedAt": "2026-12-03T17:03:36.003Z",
+      "customer": {
+        "name": "Rohan Verma",
+        "phone": "+91 98765 43210",
+        "email": "rohan.v@example.com"
+      },
+      "fulfilmentType": "STORE_PICKUP",
+      "paymentMethod": "PAY_AT_COUNTER",
+      "paymentStatus": "PAID",
+      "subtotal": 4390,
+      "discount": 0,
+      "totalAmount": 4390,
+      "overallStatus": "READY_FOR_PICKUP",
+      "storeOrders": [
+        {
+          "storeId": "shoppers-stop",
+          "storeName": "Shoppers Stop",
+          "floor": 1,
+          "unit": "F1-107",
+          "wing": "West Wing",
+          "pickupCode": "PK-SS-5933",
+          "status": "COLLECTED",
+          "items": [
+            {
+              "productId": "gl-01",
+              "name": "Shoppers Stop Cacao Royale Truffle Box (16 pcs)",
+              "brand": "Shoppers Stop",
+              "category": "Gifts and lifestyle",
+              "variant": "Assorted Dark",
+              "price": 950,
+              "quantity": 2,
+              "image": "/src/assets/images/products/gl-01.jpg",
+              "artworkType": "chocolate",
+              "storeId": "shoppers-stop",
+              "storeName": "Shoppers Stop",
+              "floor": 1,
+              "storeLocation": "Floor 1 · West Wing · F1-107"
+            }
+          ],
+          "subtotal": 1900,
+          "pickupInstructions": "Collect items at Shoppers Stop (Floor 1, West Wing, F1-107). Present pickup code PK-SS-5933.",
+          "statusHistory": [
+            {
+              "status": "PENDING_ACCEPTANCE",
+              "timestamp": "2026-12-03T17:03:36.003Z",
+              "note": "Sub-order created with 1 product(s). Pickup code: PK-SS-5933",
+              "actor": "System"
+            },
+            {
+              "status": "PROCESSING",
+              "timestamp": "2026-12-03T17:03:36.020Z",
+              "note": "Order accepted by Store Staff. Packaging items in progress.",
+              "actor": "Store Staff"
+            },
+            {
+              "status": "READY_FOR_PICKUP",
+              "timestamp": "2026-12-03T17:03:36.028Z",
+              "note": "Packed and placed at pickup counter. Customer code: PK-SS-5933",
+              "actor": "Store Staff"
+            },
+            {
+              "status": "COLLECTED",
+              "timestamp": "2026-12-03T17:03:36.031Z",
+              "note": "Pickup code PK-SS-5933 verified by Store Staff. Order handed over to customer.",
+              "actor": "Store Staff"
+            }
+          ],
+          "acceptedAt": "2026-12-03T17:03:36.020Z",
+          "readyAt": "2026-12-03T17:03:36.028Z",
+          "collectedAt": "2026-12-03T17:03:36.031Z",
+          "verifiedByStaff": "Store Staff"
+        },
+        {
+          "storeId": "reliance-digital",
+          "storeName": "Reliance Digital",
+          "floor": 2,
+          "unit": "F2-202",
+          "wing": "North Promenade",
+          "pickupCode": "PK-RD-3941",
+          "status": "PENDING_ACCEPTANCE",
+          "items": [
+            {
+              "productId": "el-09",
+              "name": "Reliance Digital Ergonomic Vertical Wireless Mouse",
+              "brand": "Reliance Digital",
+              "category": "Electronics",
+              "variant": "Graphite Matte",
+              "price": 2490,
+              "quantity": 1,
+              "image": "/src/assets/images/products/el-09.jpg",
+              "artworkType": "keyboard",
+              "storeId": "reliance-digital",
+              "storeName": "Reliance Digital",
+              "floor": 2,
+              "storeLocation": "Floor 2 · North Promenade · F2-202"
+            }
+          ],
+          "subtotal": 2490,
+          "pickupInstructions": "Collect items at Reliance Digital (Floor 2, North Promenade, F2-202). Present pickup code PK-RD-3941.",
+          "statusHistory": [
+            {
+              "status": "PENDING_ACCEPTANCE",
+              "timestamp": "2026-12-03T17:03:36.003Z",
+              "note": "Sub-order created with 1 product(s). Pickup code: PK-RD-3941",
+              "actor": "System"
+            }
+          ]
+        }
+      ],
+      "statusHistory": [
+        {
+          "status": "ORDER_PLACED",
+          "timestamp": "2026-12-03T17:03:36.003Z",
+          "note": "Multi-store order confirmed across 2 store(s). Total: ₹4,390",
+          "actor": "Customer"
+        },
+        {
+          "status": "STORE_PROCESSING",
+          "timestamp": "2026-12-03T17:03:36.020Z",
+          "note": "Shoppers Stop is processing the items.",
+          "actor": "Store Staff"
+        },
+        {
+          "status": "READY_FOR_PICKUP",
+          "timestamp": "2026-12-03T17:03:36.028Z",
+          "note": "Shoppers Stop order is ready for pickup!",
+          "actor": "Store Staff"
+        }
+      ]
+    },
+    {
+      "id": "MLR-ORD-2026-2112",
+      "createdAt": "2026-12-03T17:03:19.818Z",
+      "updatedAt": "2026-12-03T17:03:19.818Z",
+      "customer": {
+        "name": "Rohan Verma",
+        "phone": "+91 98765 43210",
+        "email": "rohan.v@example.com"
+      },
+      "fulfilmentType": "STORE_PICKUP",
+      "paymentMethod": "PAY_AT_COUNTER",
+      "paymentStatus": "PAY_AT_COUNTER",
+      "subtotal": 4390,
+      "discount": 0,
+      "totalAmount": 4390,
+      "overallStatus": "ORDER_PLACED",
+      "storeOrders": [
+        {
+          "storeId": "shoppers-stop",
+          "storeName": "Shoppers Stop",
+          "floor": 1,
+          "unit": "F1-107",
+          "wing": "West Wing",
+          "pickupCode": "PK-SS-4054",
+          "status": "PENDING_ACCEPTANCE",
+          "items": [
+            {
+              "productId": "gl-01",
+              "name": "Shoppers Stop Cacao Royale Truffle Box (16 pcs)",
+              "brand": "Shoppers Stop",
+              "category": "Gifts and lifestyle",
+              "variant": "Assorted Dark",
+              "price": 950,
+              "quantity": 2,
+              "image": "/src/assets/images/products/gl-01.jpg",
+              "artworkType": "chocolate",
+              "storeId": "shoppers-stop",
+              "storeName": "Shoppers Stop",
+              "floor": 1,
+              "storeLocation": "Floor 1 · West Wing · F1-107"
+            }
+          ],
+          "subtotal": 1900,
+          "pickupInstructions": "Collect items at Shoppers Stop (Floor 1, West Wing, F1-107). Present pickup code PK-SS-4054.",
+          "statusHistory": [
+            {
+              "status": "PENDING_ACCEPTANCE",
+              "timestamp": "2026-12-03T17:03:19.818Z",
+              "note": "Sub-order created with 1 product(s). Pickup code: PK-SS-4054",
+              "actor": "System"
+            }
+          ]
+        },
+        {
+          "storeId": "reliance-digital",
+          "storeName": "Reliance Digital",
+          "floor": 2,
+          "unit": "F2-202",
+          "wing": "North Promenade",
+          "pickupCode": "PK-RD-7649",
+          "status": "PENDING_ACCEPTANCE",
+          "items": [
+            {
+              "productId": "el-09",
+              "name": "Reliance Digital Ergonomic Vertical Wireless Mouse",
+              "brand": "Reliance Digital",
+              "category": "Electronics",
+              "variant": "Graphite Matte",
+              "price": 2490,
+              "quantity": 1,
+              "image": "/src/assets/images/products/el-09.jpg",
+              "artworkType": "keyboard",
+              "storeId": "reliance-digital",
+              "storeName": "Reliance Digital",
+              "floor": 2,
+              "storeLocation": "Floor 2 · North Promenade · F2-202"
+            }
+          ],
+          "subtotal": 2490,
+          "pickupInstructions": "Collect items at Reliance Digital (Floor 2, North Promenade, F2-202). Present pickup code PK-RD-7649.",
+          "statusHistory": [
+            {
+              "status": "PENDING_ACCEPTANCE",
+              "timestamp": "2026-12-03T17:03:19.818Z",
+              "note": "Sub-order created with 1 product(s). Pickup code: PK-RD-7649",
+              "actor": "System"
+            }
+          ]
+        }
+      ],
+      "statusHistory": [
+        {
+          "status": "ORDER_PLACED",
+          "timestamp": "2026-12-03T17:03:19.818Z",
+          "note": "Multi-store order confirmed across 2 store(s). Total: ₹4,390",
+          "actor": "Customer"
+        }
+      ]
+    },
+    {
+      "id": "MLR-ORD-2026-3011",
+      "createdAt": "2026-12-03T17:03:14.875Z",
+      "updatedAt": "2026-12-03T17:03:14.875Z",
+      "customer": {
+        "name": "Rohan Verma",
+        "phone": "+91 98765 43210",
+        "email": "rohan.v@example.com"
+      },
+      "fulfilmentType": "STORE_PICKUP",
+      "paymentMethod": "PAY_AT_COUNTER",
+      "paymentStatus": "PAY_AT_COUNTER",
+      "subtotal": 4390,
+      "discount": 0,
+      "totalAmount": 4390,
+      "overallStatus": "ORDER_PLACED",
+      "storeOrders": [
+        {
+          "storeId": "shoppers-stop",
+          "storeName": "Shoppers Stop",
+          "floor": 1,
+          "unit": "F1-107",
+          "wing": "West Wing",
+          "pickupCode": "PK-SS-1053",
+          "status": "PENDING_ACCEPTANCE",
+          "items": [
+            {
+              "productId": "gl-01",
+              "name": "Shoppers Stop Cacao Royale Truffle Box (16 pcs)",
+              "brand": "Shoppers Stop",
+              "category": "Gifts and lifestyle",
+              "variant": "Assorted Dark",
+              "price": 950,
+              "quantity": 2,
+              "image": "/src/assets/images/products/gl-01.jpg",
+              "artworkType": "chocolate",
+              "storeId": "shoppers-stop",
+              "storeName": "Shoppers Stop",
+              "floor": 1,
+              "storeLocation": "Floor 1 · West Wing · F1-107"
+            }
+          ],
+          "subtotal": 1900,
+          "pickupInstructions": "Collect items at Shoppers Stop (Floor 1, West Wing, F1-107). Present pickup code PK-SS-1053.",
+          "statusHistory": [
+            {
+              "status": "PENDING_ACCEPTANCE",
+              "timestamp": "2026-12-03T17:03:14.875Z",
+              "note": "Sub-order created with 1 product(s). Pickup code: PK-SS-1053",
+              "actor": "System"
+            }
+          ]
+        },
+        {
+          "storeId": "reliance-digital",
+          "storeName": "Reliance Digital",
+          "floor": 2,
+          "unit": "F2-202",
+          "wing": "North Promenade",
+          "pickupCode": "PK-RD-5253",
+          "status": "PENDING_ACCEPTANCE",
+          "items": [
+            {
+              "productId": "el-09",
+              "name": "Reliance Digital Ergonomic Vertical Wireless Mouse",
+              "brand": "Reliance Digital",
+              "category": "Electronics",
+              "variant": "Graphite Matte",
+              "price": 2490,
+              "quantity": 1,
+              "image": "/src/assets/images/products/el-09.jpg",
+              "artworkType": "keyboard",
+              "storeId": "reliance-digital",
+              "storeName": "Reliance Digital",
+              "floor": 2,
+              "storeLocation": "Floor 2 · North Promenade · F2-202"
+            }
+          ],
+          "subtotal": 2490,
+          "pickupInstructions": "Collect items at Reliance Digital (Floor 2, North Promenade, F2-202). Present pickup code PK-RD-5253.",
+          "statusHistory": [
+            {
+              "status": "PENDING_ACCEPTANCE",
+              "timestamp": "2026-12-03T17:03:14.875Z",
+              "note": "Sub-order created with 1 product(s). Pickup code: PK-RD-5253",
+              "actor": "System"
+            }
+          ]
+        }
+      ],
+      "statusHistory": [
+        {
+          "status": "ORDER_PLACED",
+          "timestamp": "2026-12-03T17:03:14.875Z",
+          "note": "Multi-store order confirmed across 2 store(s). Total: ₹4,390",
+          "actor": "Customer"
+        }
+      ]
+    },
+    {
+      "id": "MLR-ORD-2026-7914",
+      "createdAt": "2026-12-03T15:03:14.875Z",
+      "updatedAt": "2026-12-03T15:03:14.875Z",
+      "customer": {
+        "name": "Bhanupriya Prakash",
+        "phone": "9845012345",
+        "email": "bbhanupriyaprakash@gmail.com"
+      },
+      "fulfilmentType": "STORE_PICKUP",
+      "paymentMethod": "PAY_AT_COUNTER",
+      "paymentStatus": "PAY_AT_COUNTER",
+      "subtotal": 4189,
+      "discount": 500,
+      "couponCode": "TITAN10",
+      "totalAmount": 3689,
+      "overallStatus": "READY_FOR_PICKUP",
+      "statusHistory": [
+        {
+          "status": "ORDER_PLACED",
+          "timestamp": "2026-12-03T15:03:14.875Z",
+          "note": "Order reserved for In-Mall Store Pickup (Pay at Counter)",
+          "actor": "Customer"
+        },
+        {
+          "status": "STORE_PROCESSING",
+          "timestamp": "2026-12-03T15:03:14.875Z",
+          "note": "Stores confirmed product availability",
+          "actor": "Store Staff"
+        },
+        {
+          "status": "READY_FOR_PICKUP",
+          "timestamp": "2026-12-03T15:03:14.875Z",
+          "note": "Packages prepared at store collection counters",
+          "actor": "System"
+        }
+      ],
+      "storeOrders": [
+        {
+          "storeId": "titan-world",
+          "storeName": "Titan World",
+          "floor": 1,
+          "unit": "Unit 106",
+          "wing": "North Promenade",
+          "pickupCode": "PK-TW-7914",
+          "status": "READY_FOR_PICKUP",
+          "subtotal": 2290,
+          "pickupInstructions": "Present code PK-TW-7914 at Titan Customer Care Counter (Floor 1, Unit 106).",
+          "acceptedAt": "2026-12-03T15:03:14.875Z",
+          "readyAt": "2026-12-03T15:03:14.875Z",
+          "statusHistory": [
+            {
+              "status": "PENDING_ACCEPTANCE",
+              "timestamp": "2026-12-03T15:03:14.875Z",
+              "note": "Order assigned to Titan World",
+              "actor": "System"
+            },
+            {
+              "status": "PROCESSING",
+              "timestamp": "2026-12-03T15:03:14.875Z",
+              "note": "Watch tested and gift-wrapped",
+              "actor": "Vikram S"
+            },
+            {
+              "status": "READY_FOR_PICKUP",
+              "timestamp": "2026-12-03T15:03:14.875Z",
+              "note": "Ready at Floor 1 Counter",
+              "actor": "Vikram S"
+            }
+          ],
+          "items": [
+            {
+              "productId": "wt-04",
+              "name": "Titan Heritage Tan Leather Field Watch",
+              "brand": "Titan",
+              "category": "Watches",
+              "variant": "Tan Leather / 40mm",
+              "price": 2290,
+              "originalPrice": 3290,
+              "quantity": 1,
+              "image": "/images/products/wt-04.webp",
+              "artworkType": "watch",
+              "storeId": "titan-world",
+              "storeName": "Titan World",
+              "floor": 1,
+              "storeLocation": "Floor 1 · North Promenade"
+            }
+          ]
+        },
+        {
+          "storeId": "campus-shoes",
+          "storeName": "Campus Activewear",
+          "floor": 2,
+          "unit": "Unit 208",
+          "wing": "South Promenade",
+          "pickupCode": "PK-CA-7914",
+          "status": "PROCESSING",
+          "subtotal": 1899,
+          "pickupInstructions": "Visit Floor 2 Footwear counter. Code: PK-CA-7914.",
+          "acceptedAt": "2026-12-03T15:03:14.875Z",
+          "statusHistory": [
+            {
+              "status": "PENDING_ACCEPTANCE",
+              "timestamp": "2026-12-03T15:03:14.875Z",
+              "note": "Order assigned to Campus Activewear",
+              "actor": "System"
+            },
+            {
+              "status": "PROCESSING",
+              "timestamp": "2026-12-03T15:03:14.875Z",
+              "note": "Order accepted, boxing size UK 8",
+              "actor": "Anand T"
+            }
+          ],
+          "items": [
+            {
+              "productId": "sn-03",
+              "name": "Campus Aero Low-Top Canvas Sneaker",
+              "brand": "Campus",
+              "category": "Sneakers and footwear",
+              "variant": "UK 8",
+              "price": 1899,
+              "originalPrice": 2499,
+              "quantity": 1,
+              "image": "/images/products/sn-03.webp",
+              "artworkType": "sneakers",
+              "storeId": "campus-shoes",
+              "storeName": "Campus Activewear",
+              "floor": 2,
+              "storeLocation": "Floor 2 · South Promenade"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MLR-ORD-2026-4821",
+      "createdAt": "2026-12-01T17:03:14.875Z",
+      "updatedAt": "2026-12-01T17:03:14.875Z",
+      "customer": {
+        "name": "Aditi Sharma",
+        "phone": "9876543210",
+        "email": "aditi.sharma@example.com",
+        "address": {
+          "street": "Flat 402, Green Glen Layout",
+          "area": "Bellandur",
+          "city": "Bengaluru",
+          "pincode": "560103"
+        }
+      },
+      "fulfilmentType": "STORE_PICKUP",
+      "paymentMethod": "ONLINE_GATEWAY",
+      "paymentStatus": "PAID",
+      "subtotal": 3440,
+      "discount": 0,
+      "totalAmount": 3440,
+      "overallStatus": "COMPLETED",
+      "gatewayPaymentId": "pay_demo_rzp_4821_verified",
+      "statusHistory": [
+        {
+          "status": "ORDER_PLACED",
+          "timestamp": "2026-12-01T17:03:14.875Z",
+          "note": "Order placed by customer via MALLORA Online Gateway",
+          "actor": "Customer"
+        },
+        {
+          "status": "PAYMENT_CONFIRMED",
+          "timestamp": "2026-12-01T17:03:14.875Z",
+          "note": "Payment verified via gateway",
+          "actor": "Payment Gateway"
+        },
+        {
+          "status": "COMPLETED",
+          "timestamp": "2026-12-01T17:03:14.875Z",
+          "note": "All store packages collected by customer",
+          "actor": "Store Staff"
+        }
+      ],
+      "storeOrders": [
+        {
+          "storeId": "shoppers-stop",
+          "storeName": "Shoppers Stop",
+          "floor": 1,
+          "unit": "Unit 101",
+          "wing": "North Promenade",
+          "pickupCode": "PK-SS-4821",
+          "status": "COLLECTED",
+          "subtotal": 950,
+          "pickupInstructions": "Proceed to Ground Floor / Floor 1 Customer Desk near Central Atrium.",
+          "acceptedAt": "2026-12-01T17:03:14.875Z",
+          "readyAt": "2026-12-01T17:03:14.875Z",
+          "collectedAt": "2026-12-01T17:03:14.875Z",
+          "verifiedByStaff": "Rohan K (Staff #102)",
+          "statusHistory": [
+            {
+              "status": "PENDING_ACCEPTANCE",
+              "timestamp": "2026-12-01T17:03:14.875Z",
+              "note": "Order assigned to Shoppers Stop",
+              "actor": "System"
+            },
+            {
+              "status": "PROCESSING",
+              "timestamp": "2026-12-01T17:03:14.875Z",
+              "note": "Staff verified items in stock",
+              "actor": "Rohan K"
+            },
+            {
+              "status": "READY_FOR_PICKUP",
+              "timestamp": "2026-12-01T17:03:14.875Z",
+              "note": "Bagged at Store Counter #2",
+              "actor": "Rohan K"
+            },
+            {
+              "status": "COLLECTED",
+              "timestamp": "2026-12-01T17:03:14.875Z",
+              "note": "Verified pickup code PK-SS-4821",
+              "actor": "Rohan K"
+            }
+          ],
+          "items": [
+            {
+              "productId": "gl-01",
+              "name": "Shoppers Stop Cacao Royale Truffle Box (16 pcs)",
+              "brand": "Shoppers Stop",
+              "category": "Gifts and lifestyle",
+              "variant": "16 Truffles",
+              "price": 950,
+              "originalPrice": 1250,
+              "quantity": 1,
+              "image": "/images/products/gl-01.webp",
+              "artworkType": "chocolate",
+              "storeId": "shoppers-stop",
+              "storeName": "Shoppers Stop",
+              "floor": 1,
+              "storeLocation": "Floor 1 · North Promenade"
+            }
+          ]
+        },
+        {
+          "storeId": "croma",
+          "storeName": "Croma",
+          "floor": 2,
+          "unit": "Unit 201",
+          "wing": "West Wing",
+          "pickupCode": "PK-CR-4821",
+          "status": "COLLECTED",
+          "subtotal": 2490,
+          "pickupInstructions": "Visit Floor 2 Tech Express Pickup Counter beside Escalators.",
+          "acceptedAt": "2026-12-01T17:03:14.875Z",
+          "readyAt": "2026-12-01T17:03:14.875Z",
+          "collectedAt": "2026-12-01T17:03:14.875Z",
+          "verifiedByStaff": "Pooja M (Staff #205)",
+          "statusHistory": [
+            {
+              "status": "PENDING_ACCEPTANCE",
+              "timestamp": "2026-12-01T17:03:14.875Z",
+              "note": "Order assigned to Croma",
+              "actor": "System"
+            },
+            {
+              "status": "PROCESSING",
+              "timestamp": "2026-12-01T17:03:14.875Z",
+              "note": "Item picked from Tech Aisle 4",
+              "actor": "Pooja M"
+            },
+            {
+              "status": "READY_FOR_PICKUP",
+              "timestamp": "2026-12-01T17:03:14.875Z",
+              "note": "Ready at Croma Express Counter",
+              "actor": "Pooja M"
+            },
+            {
+              "status": "COLLECTED",
+              "timestamp": "2026-12-01T17:03:14.875Z",
+              "note": "Verified pickup code PK-CR-4821",
+              "actor": "Pooja M"
+            }
+          ],
+          "items": [
+            {
+              "productId": "el-09",
+              "name": "Reliance Digital Ergonomic Vertical Wireless Mouse",
+              "brand": "Reliance Digital",
+              "category": "Electronics",
+              "variant": "Matte Slate",
+              "price": 2490,
+              "originalPrice": 3290,
+              "quantity": 1,
+              "image": "/images/products/el-09.webp",
+              "artworkType": "keyboard",
+              "storeId": "croma",
+              "storeName": "Croma",
+              "floor": 2,
+              "storeLocation": "Floor 2 · West Wing"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif-1796317416031-collected",
+      "orderId": "MLR-ORD-2026-6178",
+      "title": "Package Collected: Shoppers Stop",
+      "message": "Pickup verified by Store Staff. Thank you for shopping at Shoppers Stop!",
+      "timestamp": "2026-12-03T17:03:36.031Z",
+      "type": "ORDER_COLLECTED",
+      "read": false,
+      "storeId": "shoppers-stop",
+      "storeName": "Shoppers Stop"
+    },
+    {
+      "id": "notif-1796317416028-ready",
+      "orderId": "MLR-ORD-2026-6178",
+      "title": "Ready for Pickup at Shoppers Stop!",
+      "message": "Your package is waiting at Floor 1, F1-107. Present code PK-SS-5933.",
+      "timestamp": "2026-12-03T17:03:36.028Z",
+      "type": "READY_FOR_PICKUP",
+      "read": false,
+      "storeId": "shoppers-stop",
+      "storeName": "Shoppers Stop",
+      "pickupCode": "PK-SS-5933"
+    },
+    {
+      "id": "notif-1796317416020-accepted",
+      "orderId": "MLR-ORD-2026-6178",
+      "title": "Shoppers Stop Accepted Your Order",
+      "message": "Shoppers Stop staff (Store Staff) has confirmed your items and is packing them.",
+      "timestamp": "2026-12-03T17:03:36.020Z",
+      "type": "STORE_ACCEPTED",
+      "read": false,
+      "storeId": "shoppers-stop",
+      "storeName": "Shoppers Stop"
+    },
+    {
+      "id": "notif-1796317416003-confirmed",
+      "orderId": "MLR-ORD-2026-6178",
+      "title": "Order MLR-ORD-2026-6178 Confirmed",
+      "message": "Your order containing 2 item(s) from 2 store(s) is confirmed.",
+      "timestamp": "2026-12-03T17:03:36.003Z",
+      "type": "ORDER_PLACED",
+      "read": false
+    },
+    {
+      "id": "notif-1796317416003-shoppers-stop",
+      "orderId": "MLR-ORD-2026-6178",
+      "title": "Pickup Code Generated for Shoppers Stop",
+      "message": "Your pickup code for Shoppers Stop (Floor 1) is PK-SS-5933. Staff will prepare your items shortly.",
+      "timestamp": "2026-12-03T17:03:36.003Z",
+      "type": "READY_FOR_PICKUP",
+      "read": false,
+      "storeId": "shoppers-stop",
+      "storeName": "Shoppers Stop",
+      "pickupCode": "PK-SS-5933"
+    },
+    {
+      "id": "notif-1796317416003-reliance-digital",
+      "orderId": "MLR-ORD-2026-6178",
+      "title": "Pickup Code Generated for Reliance Digital",
+      "message": "Your pickup code for Reliance Digital (Floor 2) is PK-RD-3941. Staff will prepare your items shortly.",
+      "timestamp": "2026-12-03T17:03:36.003Z",
+      "type": "READY_FOR_PICKUP",
+      "read": false,
+      "storeId": "reliance-digital",
+      "storeName": "Reliance Digital",
+      "pickupCode": "PK-RD-3941"
+    },
+    {
+      "id": "notif-1796317399818-confirmed",
+      "orderId": "MLR-ORD-2026-2112",
+      "title": "Order MLR-ORD-2026-2112 Confirmed",
+      "message": "Your order containing 2 item(s) from 2 store(s) is confirmed.",
+      "timestamp": "2026-12-03T17:03:19.818Z",
+      "type": "ORDER_PLACED",
+      "read": false
+    },
+    {
+      "id": "notif-1796317399818-shoppers-stop",
+      "orderId": "MLR-ORD-2026-2112",
+      "title": "Pickup Code Generated for Shoppers Stop",
+      "message": "Your pickup code for Shoppers Stop (Floor 1) is PK-SS-4054. Staff will prepare your items shortly.",
+      "timestamp": "2026-12-03T17:03:19.818Z",
+      "type": "READY_FOR_PICKUP",
+      "read": false,
+      "storeId": "shoppers-stop",
+      "storeName": "Shoppers Stop",
+      "pickupCode": "PK-SS-4054"
+    },
+    {
+      "id": "notif-1796317399818-reliance-digital",
+      "orderId": "MLR-ORD-2026-2112",
+      "title": "Pickup Code Generated for Reliance Digital",
+      "message": "Your pickup code for Reliance Digital (Floor 2) is PK-RD-7649. Staff will prepare your items shortly.",
+      "timestamp": "2026-12-03T17:03:19.818Z",
+      "type": "READY_FOR_PICKUP",
+      "read": false,
+      "storeId": "reliance-digital",
+      "storeName": "Reliance Digital",
+      "pickupCode": "PK-RD-7649"
+    },
+    {
+      "id": "notif-1796317394881-confirmed",
+      "orderId": "MLR-ORD-2026-3011",
+      "title": "Order MLR-ORD-2026-3011 Confirmed",
+      "message": "Your order containing 2 item(s) from 2 store(s) is confirmed.",
+      "timestamp": "2026-12-03T17:03:14.875Z",
+      "type": "ORDER_PLACED",
+      "read": false
+    },
+    {
+      "id": "notif-1796317394875-shoppers-stop",
+      "orderId": "MLR-ORD-2026-3011",
+      "title": "Pickup Code Generated for Shoppers Stop",
+      "message": "Your pickup code for Shoppers Stop (Floor 1) is PK-SS-1053. Staff will prepare your items shortly.",
+      "timestamp": "2026-12-03T17:03:14.875Z",
+      "type": "READY_FOR_PICKUP",
+      "read": false,
+      "storeId": "shoppers-stop",
+      "storeName": "Shoppers Stop",
+      "pickupCode": "PK-SS-1053"
+    },
+    {
+      "id": "notif-1796317394875-reliance-digital",
+      "orderId": "MLR-ORD-2026-3011",
+      "title": "Pickup Code Generated for Reliance Digital",
+      "message": "Your pickup code for Reliance Digital (Floor 2) is PK-RD-5253. Staff will prepare your items shortly.",
+      "timestamp": "2026-12-03T17:03:14.875Z",
+      "type": "READY_FOR_PICKUP",
+      "read": false,
+      "storeId": "reliance-digital",
+      "storeName": "Reliance Digital",
+      "pickupCode": "PK-RD-5253"
+    },
+    {
+      "id": "notif-1",
+      "orderId": "MLR-ORD-2026-7914",
+      "title": "Order Ready for Pickup at Titan World",
+      "message": "Your Titan watch is ready! Present code PK-TW-7914 at Floor 1, Unit 106.",
+      "timestamp": "2026-12-03T15:03:14.875Z",
+      "type": "READY_FOR_PICKUP",
+      "read": false,
+      "storeId": "titan-world",
+      "storeName": "Titan World",
+      "pickupCode": "PK-TW-7914"
+    },
+    {
+      "id": "notif-2",
+      "orderId": "MLR-ORD-2026-7914",
+      "title": "Store Processing: Campus Activewear",
+      "message": "Campus Activewear has accepted your order and is preparing your sneakers.",
+      "timestamp": "2026-12-03T15:03:14.875Z",
+      "type": "STORE_ACCEPTED",
+      "read": false,
+      "storeId": "campus-shoes",
+      "storeName": "Campus Activewear"
+    },
+    {
+      "id": "notif-3",
+      "orderId": "MLR-ORD-2026-7914",
+      "title": "Order Reserved #MLR-ORD-2026-7914",
+      "message": "Your multi-store order totaling ₹3,689 is confirmed. Pay upon pickup at store counters.",
+      "timestamp": "2026-12-03T15:03:14.875Z",
+      "type": "ORDER_PLACED",
+      "read": true
+    }
+  ],
+  "inventoryOverrides": {}
+}

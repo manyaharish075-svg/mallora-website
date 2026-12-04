@@ -1,0 +1,6 @@
+{
+  "name": "MALLORA",
+  "description": "Your Entire Mall. One Intelligent Destination. An AI-powered smart shopping mall platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
